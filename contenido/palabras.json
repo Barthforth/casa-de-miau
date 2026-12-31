@@ -95,6 +95,381 @@
       "texto": "mano",
       "busqueda": "open hand palm",
       "ilustracion": "ilustraciones/mano.svg"
+    },
+    {
+      "id": "rana",
+      "texto": "rana",
+      "ilustracion": "ilustraciones/rana.svg"
+    },
+    {
+      "id": "campana",
+      "texto": "campana",
+      "ilustracion": "ilustraciones/campana.svg"
+    },
+    {
+      "id": "pelota",
+      "texto": "pelota",
+      "ilustracion": "ilustraciones/pelota.svg"
+    },
+    {
+      "id": "bota",
+      "texto": "bota",
+      "ilustracion": "ilustraciones/bota.svg"
+    },
+    {
+      "id": "botella",
+      "texto": "botella",
+      "ilustracion": "ilustraciones/botella.svg"
+    },
+    {
+      "id": "queso",
+      "texto": "queso",
+      "ilustracion": "ilustraciones/queso.svg"
+    },
+    {
+      "id": "hueso",
+      "texto": "hueso",
+      "ilustracion": "ilustraciones/hueso.svg"
+    },
+    {
+      "id": "silla",
+      "texto": "silla",
+      "ilustracion": "ilustraciones/silla.svg"
+    },
+    {
+      "id": "conejo",
+      "texto": "conejo",
+      "ilustracion": "ilustraciones/conejo.svg"
+    },
+    {
+      "id": "espejo",
+      "texto": "espejo",
+      "ilustracion": "ilustraciones/espejo.svg"
+    },
+    {
+      "id": "corazon",
+      "texto": "corazón",
+      "ilustracion": "ilustraciones/corazon.svg"
+    },
+    {
+      "id": "zapato",
+      "texto": "zapato",
+      "ilustracion": "ilustraciones/zapato.svg"
+    },
+    {
+      "id": "manzana",
+      "texto": "manzana",
+      "ilustracion": "ilustraciones/manzana.svg"
+    },
+    {
+      "id": "vaca",
+      "texto": "vaca",
+      "ilustracion": "ilustraciones/vaca.svg"
+    },
+    {
+      "id": "perro",
+      "texto": "perro",
+      "ilustracion": "ilustraciones/perro.svg"
+    },
+    {
+      "id": "pan",
+      "texto": "pan",
+      "ilustracion": "ilustraciones/pan.svg"
+    },
+    {
+      "id": "leche",
+      "texto": "leche",
+      "ilustracion": "ilustraciones/leche.svg"
+    },
+    {
+      "id": "uva",
+      "texto": "uva",
+      "ilustracion": "ilustraciones/uva.svg"
+    },
+    {
+      "id": "elote",
+      "texto": "elote",
+      "ilustracion": "ilustraciones/elote.svg"
+    },
+    {
+      "id": "nopal",
+      "texto": "nopal",
+      "ilustracion": "ilustraciones/nopal.svg"
+    },
+    {
+      "id": "sandia",
+      "texto": "sandía",
+      "ilustracion": "ilustraciones/sandia.svg"
+    },
+    {
+      "id": "zanahoria",
+      "texto": "zanahoria",
+      "ilustracion": "ilustraciones/zanahoria.svg"
+    },
+    {
+      "id": "mariposa",
+      "texto": "mariposa",
+      "ilustracion": "ilustraciones/mariposa.svg"
+    },
+    {
+      "id": "oruga",
+      "texto": "oruga",
+      "ilustracion": "ilustraciones/oruga.svg"
+    },
+    {
+      "id": "capullo",
+      "texto": "capullo",
+      "ilustracion": "ilustraciones/capullo.svg"
+    },
+    {
+      "id": "huevo",
+      "texto": "huevo",
+      "ilustracion": "ilustraciones/huevo.svg"
+    },
+    {
+      "id": "pollito",
+      "texto": "pollito",
+      "ilustracion": "ilustraciones/pollito.svg"
+    },
+    {
+      "id": "gallina",
+      "texto": "gallina",
+      "ilustracion": "ilustraciones/gallina.svg"
+    },
+    {
+      "id": "pajaro",
+      "texto": "pájaro",
+      "ilustracion": "ilustraciones/pajaro.svg"
+    },
+    {
+      "id": "ajolote",
+      "texto": "ajolote",
+      "ilustracion": "ilustraciones/ajolote.svg"
+    },
+    {
+      "id": "tortuga",
+      "texto": "tortuga",
+      "ilustracion": "ilustraciones/tortuga.svg"
+    },
+    {
+      "id": "pulpo",
+      "texto": "pulpo",
+      "ilustracion": "ilustraciones/pulpo.svg"
+    },
+    {
+      "id": "ballena",
+      "texto": "ballena",
+      "ilustracion": "ilustraciones/ballena.svg"
+    },
+    {
+      "id": "arbol",
+      "texto": "árbol",
+      "ilustracion": "ilustraciones/arbol.svg"
+    },
+    {
+      "id": "semilla",
+      "texto": "semilla",
+      "ilustracion": "ilustraciones/semilla.svg"
+    },
+    {
+      "id": "brote",
+      "texto": "brote",
+      "ilustracion": "ilustraciones/brote.svg"
+    },
+    {
+      "id": "agua",
+      "texto": "agua",
+      "ilustracion": "ilustraciones/agua.svg"
+    },
+    {
+      "id": "suelo",
+      "texto": "tierra",
+      "ilustracion": "ilustraciones/suelo.svg"
+    },
+    {
+      "id": "cielo",
+      "texto": "cielo",
+      "ilustracion": "ilustraciones/cielo.svg"
+    },
+    {
+      "id": "se-come",
+      "texto": "se come",
+      "ilustracion": "ilustraciones/plato.svg"
+    },
+    {
+      "id": "no-se-come",
+      "texto": "no se come",
+      "ilustracion": "ilustraciones/caja.svg"
+    },
+    {
+      "id": "ropa",
+      "texto": "ropa",
+      "ilustracion": "ilustraciones/playera.svg"
+    },
+    {
+      "id": "juguetes",
+      "texto": "juguetes",
+      "ilustracion": "ilustraciones/juguetes.svg"
+    },
+    {
+      "id": "jabon",
+      "texto": "jabón",
+      "ilustracion": "ilustraciones/jabon.svg"
+    },
+    {
+      "id": "toalla",
+      "texto": "toalla",
+      "ilustracion": "ilustraciones/toalla.svg"
+    },
+    {
+      "id": "pasta",
+      "texto": "pasta de dientes",
+      "ilustracion": "ilustraciones/pasta.svg"
+    },
+    {
+      "id": "cepillo",
+      "texto": "cepillo",
+      "ilustracion": "ilustraciones/cepillo.svg"
+    },
+    {
+      "id": "vaso",
+      "texto": "vaso de agua",
+      "ilustracion": "ilustraciones/vaso.svg"
+    },
+    {
+      "id": "sopa",
+      "texto": "sopa",
+      "ilustracion": "ilustraciones/sopa.svg"
+    },
+    {
+      "id": "cama",
+      "texto": "cama",
+      "ilustracion": "ilustraciones/cama.svg"
+    },
+    {
+      "id": "mochila",
+      "texto": "mochila",
+      "ilustracion": "ilustraciones/mochila.svg"
+    },
+    {
+      "id": "calcetin",
+      "texto": "calcetín",
+      "ilustracion": "ilustraciones/calcetin.svg"
+    },
+    {
+      "id": "gorro",
+      "texto": "gorro",
+      "ilustracion": "ilustraciones/gorro.svg"
+    },
+    {
+      "id": "trompo",
+      "texto": "trompo",
+      "ilustracion": "ilustraciones/trompo.svg"
+    },
+    {
+      "id": "ventana",
+      "texto": "ventana",
+      "ilustracion": "ilustraciones/ventana.svg"
+    },
+    {
+      "id": "ojo",
+      "texto": "ojo",
+      "ilustracion": "ilustraciones/ojo.svg"
+    },
+    {
+      "id": "llave",
+      "texto": "llave",
+      "ilustracion": "ilustraciones/llave.svg"
+    },
+    {
+      "id": "circulo",
+      "texto": "círculo",
+      "ilustracion": "ilustraciones/circulo.svg"
+    },
+    {
+      "id": "cuadrado",
+      "texto": "cuadrado",
+      "ilustracion": "ilustraciones/cuadrado.svg"
+    },
+    {
+      "id": "triangulo",
+      "texto": "triángulo",
+      "ilustracion": "ilustraciones/triangulo.svg"
+    },
+    {
+      "id": "rectangulo",
+      "texto": "rectángulo",
+      "ilustracion": "ilustraciones/rectangulo.svg"
+    },
+    {
+      "id": "taco",
+      "texto": "taco",
+      "ilustracion": "ilustraciones/taco.svg"
+    },
+    {
+      "id": "pinata",
+      "texto": "piñata",
+      "ilustracion": "ilustraciones/pinata.svg"
+    },
+    {
+      "id": "feliz",
+      "texto": "feliz",
+      "ilustracion": "ilustraciones/feliz.svg"
+    },
+    {
+      "id": "triste",
+      "texto": "triste",
+      "ilustracion": "ilustraciones/triste.svg"
+    },
+    {
+      "id": "enojado",
+      "texto": "enojada",
+      "ilustracion": "ilustraciones/enojado.svg"
+    },
+    {
+      "id": "asustado",
+      "texto": "asustada",
+      "ilustracion": "ilustraciones/asustado.svg"
+    },
+    {
+      "id": "rojo",
+      "texto": "rojo",
+      "ilustracion": "ilustraciones/rojo.svg"
+    },
+    {
+      "id": "azul",
+      "texto": "azul",
+      "ilustracion": "ilustraciones/azul.svg"
+    },
+    {
+      "id": "amarillo",
+      "texto": "amarillo",
+      "ilustracion": "ilustraciones/amarillo.svg"
+    },
+    {
+      "id": "verde",
+      "texto": "verde",
+      "ilustracion": "ilustraciones/verde.svg"
+    },
+    {
+      "id": "anaranjado",
+      "texto": "anaranjado",
+      "ilustracion": "ilustraciones/anaranjado.svg"
+    },
+    {
+      "id": "morado",
+      "texto": "morado",
+      "ilustracion": "ilustraciones/morado.svg"
+    },
+    {
+      "id": "libro",
+      "texto": "libro",
+      "ilustracion": "img/stickers/libro.webp"
+    },
+    {
+      "id": "estrella",
+      "texto": "estrella",
+      "ilustracion": "img/stickers/estrella.webp"
     }
   ]
 }

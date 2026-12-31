@@ -447,7 +447,7 @@
       "tipo": "fonema",
       "ipa": "a",
       "texto": "/a/",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "id": "fon-e",
@@ -468,7 +468,7 @@
       "tipo": "fonema",
       "ipa": "o",
       "texto": "/o/",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "id": "fon-u",
@@ -496,7 +496,7 @@
       "tipo": "fonema",
       "ipa": "s",
       "texto": "/s/",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "id": "fon-l",
@@ -659,6 +659,1463 @@
       "tipo": "alargada",
       "texto": "Llluna.",
       "palabra": "Luna."
+    },
+    {
+      "id": "pal-rana",
+      "tipo": "palabra",
+      "texto": "Rana.",
+      "guion": "Escucha bien esta palabra... {}",
+      "velocidad": 0.7
+    },
+    {
+      "id": "pal-campana",
+      "tipo": "palabra",
+      "texto": "Campana."
+    },
+    {
+      "id": "pal-pelota",
+      "tipo": "palabra",
+      "texto": "Pelota."
+    },
+    {
+      "id": "pal-bota",
+      "tipo": "palabra",
+      "texto": "Bota."
+    },
+    {
+      "id": "pal-botella",
+      "tipo": "palabra",
+      "texto": "Botella."
+    },
+    {
+      "id": "pal-queso",
+      "tipo": "palabra",
+      "texto": "Queso."
+    },
+    {
+      "id": "pal-hueso",
+      "tipo": "palabra",
+      "texto": "Hueso."
+    },
+    {
+      "id": "pal-silla",
+      "tipo": "palabra",
+      "texto": "Silla."
+    },
+    {
+      "id": "pal-conejo",
+      "tipo": "palabra",
+      "texto": "Conejo."
+    },
+    {
+      "id": "pal-espejo",
+      "tipo": "palabra",
+      "texto": "Espejo."
+    },
+    {
+      "id": "pal-corazon",
+      "tipo": "palabra",
+      "texto": "Corazón."
+    },
+    {
+      "id": "pal-zapato",
+      "tipo": "palabra",
+      "texto": "Zapato."
+    },
+    {
+      "id": "pal-manzana",
+      "tipo": "palabra",
+      "texto": "Manzana."
+    },
+    {
+      "id": "pal-vaca",
+      "tipo": "palabra",
+      "texto": "Vaca.",
+      "guion": "Mira, es una... {}",
+      "velocidad": 0.7
+    },
+    {
+      "id": "pal-perro",
+      "tipo": "palabra",
+      "texto": "Perro."
+    },
+    {
+      "id": "pal-pan",
+      "tipo": "palabra",
+      "texto": "Pan."
+    },
+    {
+      "id": "pal-leche",
+      "tipo": "palabra",
+      "texto": "Leche."
+    },
+    {
+      "id": "pal-uva",
+      "tipo": "palabra",
+      "texto": "Uva."
+    },
+    {
+      "id": "pal-elote",
+      "tipo": "palabra",
+      "texto": "Elote."
+    },
+    {
+      "id": "pal-nopal",
+      "tipo": "palabra",
+      "texto": "Nopal."
+    },
+    {
+      "id": "pal-sandia",
+      "tipo": "palabra",
+      "texto": "Sandía."
+    },
+    {
+      "id": "pal-zanahoria",
+      "tipo": "palabra",
+      "texto": "Zanahoria."
+    },
+    {
+      "id": "pal-mariposa",
+      "tipo": "palabra",
+      "texto": "Mariposa."
+    },
+    {
+      "id": "pal-oruga",
+      "tipo": "palabra",
+      "texto": "Oruga."
+    },
+    {
+      "id": "pal-capullo",
+      "tipo": "palabra",
+      "texto": "Capullo."
+    },
+    {
+      "id": "pal-huevo",
+      "tipo": "palabra",
+      "texto": "Huevo."
+    },
+    {
+      "id": "pal-pollito",
+      "tipo": "palabra",
+      "texto": "Pollito."
+    },
+    {
+      "id": "pal-gallina",
+      "tipo": "palabra",
+      "texto": "Gallina."
+    },
+    {
+      "id": "pal-pajaro",
+      "tipo": "palabra",
+      "texto": "Pájaro."
+    },
+    {
+      "id": "pal-ajolote",
+      "tipo": "palabra",
+      "texto": "Ajolote."
+    },
+    {
+      "id": "pal-tortuga",
+      "tipo": "palabra",
+      "texto": "Tortuga."
+    },
+    {
+      "id": "pal-pulpo",
+      "tipo": "palabra",
+      "texto": "Pulpo."
+    },
+    {
+      "id": "pal-ballena",
+      "tipo": "palabra",
+      "texto": "Ballena."
+    },
+    {
+      "id": "pal-arbol",
+      "tipo": "palabra",
+      "texto": "Árbol."
+    },
+    {
+      "id": "pal-semilla",
+      "tipo": "palabra",
+      "texto": "Semilla."
+    },
+    {
+      "id": "pal-brote",
+      "tipo": "palabra",
+      "texto": "Brote."
+    },
+    {
+      "id": "pal-agua",
+      "tipo": "palabra",
+      "texto": "Agua."
+    },
+    {
+      "id": "pal-suelo",
+      "tipo": "palabra",
+      "texto": "Tierra."
+    },
+    {
+      "id": "pal-cielo",
+      "tipo": "palabra",
+      "texto": "Cielo."
+    },
+    {
+      "id": "pal-se-come",
+      "tipo": "frase",
+      "texto": "Se come."
+    },
+    {
+      "id": "pal-no-se-come",
+      "tipo": "frase",
+      "texto": "No se come."
+    },
+    {
+      "id": "pal-ropa",
+      "tipo": "palabra",
+      "texto": "Ropa."
+    },
+    {
+      "id": "pal-juguetes",
+      "tipo": "palabra",
+      "texto": "Juguetes."
+    },
+    {
+      "id": "pal-jabon",
+      "tipo": "palabra",
+      "texto": "Jabón."
+    },
+    {
+      "id": "pal-toalla",
+      "tipo": "palabra",
+      "texto": "Toalla.",
+      "guion": "Mira, es una... {}",
+      "velocidad": 0.8
+    },
+    {
+      "id": "pal-pasta",
+      "tipo": "frase",
+      "texto": "Pasta de dientes."
+    },
+    {
+      "id": "pal-cepillo",
+      "tipo": "palabra",
+      "texto": "Cepillo."
+    },
+    {
+      "id": "pal-vaso",
+      "tipo": "frase",
+      "texto": "Vaso de agua."
+    },
+    {
+      "id": "pal-sopa",
+      "tipo": "palabra",
+      "texto": "Sopa."
+    },
+    {
+      "id": "pal-cama",
+      "tipo": "palabra",
+      "texto": "Cama."
+    },
+    {
+      "id": "pal-mochila",
+      "tipo": "palabra",
+      "texto": "Mochila."
+    },
+    {
+      "id": "pal-calcetin",
+      "tipo": "palabra",
+      "texto": "Calcetín."
+    },
+    {
+      "id": "pal-gorro",
+      "tipo": "palabra",
+      "texto": "Gorro."
+    },
+    {
+      "id": "pal-trompo",
+      "tipo": "palabra",
+      "texto": "Trompo."
+    },
+    {
+      "id": "pal-ventana",
+      "tipo": "palabra",
+      "texto": "Ventana."
+    },
+    {
+      "id": "pal-ojo",
+      "tipo": "palabra",
+      "texto": "Ojo."
+    },
+    {
+      "id": "pal-llave",
+      "tipo": "palabra",
+      "texto": "Llave."
+    },
+    {
+      "id": "pal-circulo",
+      "tipo": "palabra",
+      "texto": "Círculo."
+    },
+    {
+      "id": "pal-cuadrado",
+      "tipo": "palabra",
+      "texto": "Cuadrado."
+    },
+    {
+      "id": "pal-triangulo",
+      "tipo": "palabra",
+      "texto": "Triángulo."
+    },
+    {
+      "id": "pal-rectangulo",
+      "tipo": "palabra",
+      "texto": "Rectángulo."
+    },
+    {
+      "id": "pal-taco",
+      "tipo": "palabra",
+      "texto": "Taco."
+    },
+    {
+      "id": "pal-pinata",
+      "tipo": "palabra",
+      "texto": "Piñata."
+    },
+    {
+      "id": "pal-feliz",
+      "tipo": "palabra",
+      "texto": "Feliz."
+    },
+    {
+      "id": "pal-triste",
+      "tipo": "palabra",
+      "texto": "Triste."
+    },
+    {
+      "id": "pal-enojado",
+      "tipo": "palabra",
+      "texto": "Enojada."
+    },
+    {
+      "id": "pal-asustado",
+      "tipo": "palabra",
+      "texto": "Asustada."
+    },
+    {
+      "id": "pal-rojo",
+      "tipo": "palabra",
+      "texto": "Rojo."
+    },
+    {
+      "id": "pal-azul",
+      "tipo": "palabra",
+      "texto": "Azul."
+    },
+    {
+      "id": "pal-amarillo",
+      "tipo": "palabra",
+      "texto": "Amarillo."
+    },
+    {
+      "id": "pal-verde",
+      "tipo": "palabra",
+      "texto": "Verde."
+    },
+    {
+      "id": "pal-anaranjado",
+      "tipo": "palabra",
+      "texto": "Anaranjado."
+    },
+    {
+      "id": "pal-morado",
+      "tipo": "palabra",
+      "texto": "Morado."
+    },
+    {
+      "id": "pal-libro",
+      "tipo": "palabra",
+      "texto": "Libro."
+    },
+    {
+      "id": "pal-estrella",
+      "tipo": "palabra",
+      "texto": "Estrella."
+    },
+    {
+      "id": "mundo-letras",
+      "tipo": "frase",
+      "texto": "Letras y palabras."
+    },
+    {
+      "id": "est-arbol",
+      "tipo": "alargada",
+      "texto": "Aaárbol.",
+      "palabra": "Árbol."
+    },
+    {
+      "id": "est-oruga",
+      "tipo": "alargada",
+      "texto": "Oooruga.",
+      "palabra": "Oruga."
+    },
+    {
+      "id": "est-manzana",
+      "tipo": "alargada",
+      "texto": "Mmmanzana.",
+      "palabra": "Manzana."
+    },
+    {
+      "id": "est-silla",
+      "tipo": "alargada",
+      "texto": "Sssilla.",
+      "palabra": "Silla."
+    },
+    {
+      "id": "est-leche",
+      "tipo": "alargada",
+      "texto": "Llleche.",
+      "palabra": "Leche."
+    },
+    {
+      "id": "est-mariposa",
+      "tipo": "alargada",
+      "texto": "Mmmariposa.",
+      "palabra": "Mariposa."
+    },
+    {
+      "id": "est-libro",
+      "tipo": "alargada",
+      "texto": "Lllibro.",
+      "palabra": "Libro."
+    },
+    {
+      "id": "est-sopa",
+      "tipo": "alargada",
+      "texto": "Sssopa.",
+      "palabra": "Sopa."
+    },
+    {
+      "id": "est-ajolote",
+      "tipo": "alargada",
+      "texto": "Aaajolote.",
+      "palabra": "Ajolote."
+    },
+    {
+      "id": "est-ojo",
+      "tipo": "alargada",
+      "texto": "Ooojo.",
+      "palabra": "Ojo."
+    },
+    {
+      "id": "nombre-silabas",
+      "tipo": "frase",
+      "texto": "Armar palabras."
+    },
+    {
+      "id": "nombre-palabras",
+      "tipo": "frase",
+      "texto": "Leer palabras."
+    },
+    {
+      "id": "nombre-letras",
+      "tipo": "frase",
+      "texto": "Jugar con letras."
+    },
+    {
+      "id": "lee-palabra",
+      "tipo": "frase",
+      "texto": "¿Dónde dice esta palabra?"
+    },
+    {
+      "id": "lee-dibujo",
+      "tipo": "frase",
+      "texto": "Mira la palabra escrita. ¿Cuál dibujo es?"
+    },
+    {
+      "id": "cual-letra",
+      "tipo": "frase",
+      "texto": "¿Con qué letra se escribe este sonido?"
+    },
+    {
+      "id": "trazo-camino",
+      "tipo": "frase",
+      "texto": "Sigue el camino con tu dedo hasta la estrella."
+    },
+    {
+      "id": "rima-rana",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con rana?"
+    },
+    {
+      "id": "rima-pelota",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con pelota?"
+    },
+    {
+      "id": "rima-estrella",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con estrella?"
+    },
+    {
+      "id": "rima-queso",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con queso?"
+    },
+    {
+      "id": "rima-conejo",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con conejo?",
+      "velocidad": 0.8
+    },
+    {
+      "id": "rima-corazon",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con corazón?"
+    },
+    {
+      "id": "rima-zapato",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con zapato?"
+    },
+    {
+      "id": "rima-manzana",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con manzana?"
+    },
+    {
+      "id": "rima-jabon",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con jabón?"
+    },
+    {
+      "id": "rima-silla",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con silla?"
+    },
+    {
+      "id": "arma-palabra",
+      "tipo": "frase",
+      "texto": "Toca las partes en orden y arma la palabra."
+    },
+    {
+      "id": "sil-ga",
+      "tipo": "silaba",
+      "texto": "Ga."
+    },
+    {
+      "id": "sil-to",
+      "tipo": "silaba",
+      "texto": "To."
+    },
+    {
+      "id": "sil-lu",
+      "tipo": "silaba",
+      "texto": "Lu."
+    },
+    {
+      "id": "sil-na",
+      "tipo": "silaba",
+      "texto": "Na."
+    },
+    {
+      "id": "sil-me",
+      "tipo": "silaba",
+      "texto": "Me."
+    },
+    {
+      "id": "sil-sa",
+      "tipo": "silaba",
+      "texto": "Sa."
+    },
+    {
+      "id": "sil-pa",
+      "tipo": "silaba",
+      "texto": "Pa."
+    },
+    {
+      "id": "sil-ca",
+      "tipo": "silaba",
+      "texto": "Ca."
+    },
+    {
+      "id": "sil-ra",
+      "tipo": "silaba",
+      "texto": "Ra."
+    },
+    {
+      "id": "sil-va",
+      "tipo": "silaba",
+      "texto": "Va."
+    },
+    {
+      "id": "sil-bo",
+      "tipo": "silaba",
+      "texto": "Bo."
+    },
+    {
+      "id": "sil-ta",
+      "tipo": "silaba",
+      "texto": "Ta."
+    },
+    {
+      "id": "sil-so",
+      "tipo": "silaba",
+      "texto": "So."
+    },
+    {
+      "id": "sil-ma",
+      "tipo": "silaba",
+      "texto": "Ma."
+    },
+    {
+      "id": "sil-za",
+      "tipo": "silaba",
+      "texto": "Za."
+    },
+    {
+      "id": "sil-pe",
+      "tipo": "silaba",
+      "texto": "Pe."
+    },
+    {
+      "id": "sil-lo",
+      "tipo": "silaba",
+      "texto": "Lo."
+    },
+    {
+      "id": "sil-man",
+      "tipo": "silaba",
+      "texto": "Man."
+    },
+    {
+      "id": "sil-co",
+      "tipo": "silaba",
+      "texto": "Co."
+    },
+    {
+      "id": "sil-ne",
+      "tipo": "silaba",
+      "texto": "Ne."
+    },
+    {
+      "id": "sil-jo",
+      "tipo": "silaba",
+      "texto": "Jo."
+    },
+    {
+      "id": "sil-te",
+      "tipo": "silaba",
+      "texto": "Te."
+    },
+    {
+      "id": "sil-lla",
+      "tipo": "silaba",
+      "texto": "Lla."
+    },
+    {
+      "id": "sil-no",
+      "tipo": "silaba",
+      "texto": "No."
+    },
+    {
+      "id": "sil-o",
+      "tipo": "silaba",
+      "texto": "O."
+    },
+    {
+      "id": "sil-u",
+      "tipo": "silaba",
+      "texto": "U."
+    },
+    {
+      "id": "mundo-numeros",
+      "tipo": "frase",
+      "texto": "Números y figuras."
+    },
+    {
+      "id": "nombre-sumar",
+      "tipo": "frase",
+      "texto": "Juntar y sumar."
+    },
+    {
+      "id": "junta",
+      "tipo": "frase",
+      "texto": "Junta los dos grupos. ¿Cuántos son en total?"
+    },
+    {
+      "id": "nombre-comparar",
+      "tipo": "frase",
+      "texto": "Más y menos."
+    },
+    {
+      "id": "donde-mas",
+      "tipo": "frase",
+      "texto": "¿Dónde hay más?"
+    },
+    {
+      "id": "donde-menos",
+      "tipo": "frase",
+      "texto": "¿Dónde hay menos?"
+    },
+    {
+      "id": "nombre-figuras",
+      "tipo": "frase",
+      "texto": "Jugar con figuras."
+    },
+    {
+      "id": "misma-forma",
+      "tipo": "frase",
+      "texto": "¡Tienen la misma forma!"
+    },
+    {
+      "id": "cual-circulo",
+      "tipo": "frase",
+      "texto": "¿Cuál es el círculo?"
+    },
+    {
+      "id": "cual-cuadrado",
+      "tipo": "frase",
+      "texto": "¿Cuál es el cuadrado?"
+    },
+    {
+      "id": "cual-triangulo",
+      "tipo": "frase",
+      "texto": "¿Cuál es el triángulo?"
+    },
+    {
+      "id": "cual-rectangulo",
+      "tipo": "frase",
+      "texto": "¿Cuál es el rectángulo?"
+    },
+    {
+      "id": "cual-estrella",
+      "tipo": "frase",
+      "texto": "¿Cuál es la estrella?"
+    },
+    {
+      "id": "busca-forma",
+      "tipo": "frase",
+      "texto": "¿Qué cosa tiene esta forma?"
+    },
+    {
+      "id": "nombre-series",
+      "tipo": "frase",
+      "texto": "¿Cuál sigue?"
+    },
+    {
+      "id": "que-sigue",
+      "tipo": "frase",
+      "texto": "Mira la fila. ¿Cuál sigue?"
+    },
+    {
+      "id": "se-repite",
+      "tipo": "frase",
+      "texto": "Se repiten siempre en el mismo orden."
+    },
+    {
+      "id": "mas-4-1",
+      "tipo": "frase",
+      "texto": "Cuatro son más que uno."
+    },
+    {
+      "id": "mas-5-2",
+      "tipo": "frase",
+      "texto": "Cinco son más que dos."
+    },
+    {
+      "id": "mas-6-3",
+      "tipo": "frase",
+      "texto": "Seis son más que tres."
+    },
+    {
+      "id": "mas-7-2",
+      "tipo": "frase",
+      "texto": "Siete son más que dos."
+    },
+    {
+      "id": "mas-5-1",
+      "tipo": "frase",
+      "texto": "Cinco son más que uno."
+    },
+    {
+      "id": "menos-2-6",
+      "tipo": "frase",
+      "texto": "Dos son menos que seis."
+    },
+    {
+      "id": "menos-3-5",
+      "tipo": "frase",
+      "texto": "Tres son menos que cinco."
+    },
+    {
+      "id": "menos-4-8",
+      "tipo": "frase",
+      "texto": "Cuatro son menos que ocho."
+    },
+    {
+      "id": "menos-5-7",
+      "tipo": "frase",
+      "texto": "Cinco son menos que siete."
+    },
+    {
+      "id": "menos-6-9",
+      "tipo": "frase",
+      "texto": "Seis son menos que nueve."
+    },
+    {
+      "id": "cada-lugar",
+      "tipo": "frase",
+      "texto": "¡Cada cosa quedó en su lugar!"
+    },
+    {
+      "id": "casi-lugar",
+      "tipo": "frase",
+      "texto": "Casi. Piensa otra vez dónde va."
+    },
+    {
+      "id": "va-aqui",
+      "tipo": "frase",
+      "texto": "va aquí:"
+    },
+    {
+      "id": "casi-orden",
+      "tipo": "frase",
+      "texto": "Todavía no. ¿Cuál va antes?"
+    },
+    {
+      "id": "sigue-esta",
+      "tipo": "frase",
+      "texto": "Yo te ayudo. Sigue esta."
+    },
+    {
+      "id": "es-par",
+      "tipo": "frase",
+      "texto": "¡Encontraste un par!"
+    },
+    {
+      "id": "nombre-memorama",
+      "tipo": "frase",
+      "texto": "Jugar memorama."
+    },
+    {
+      "id": "nombre-animales",
+      "tipo": "frase",
+      "texto": "¿Dónde viven los animales?"
+    },
+    {
+      "id": "como-crece",
+      "tipo": "frase",
+      "texto": "¿Cómo crece? Toca los dibujos en orden, desde el principio."
+    },
+    {
+      "id": "mex-ajolote",
+      "tipo": "frase",
+      "texto": "¿Cuál es el ajolote?"
+    },
+    {
+      "id": "dato-ajolote",
+      "tipo": "frase",
+      "texto": "El ajolote vive en los canales de Xochimilco."
+    },
+    {
+      "id": "mex-mariposa",
+      "tipo": "frase",
+      "texto": "¿Cuál es la mariposa monarca?"
+    },
+    {
+      "id": "dato-mariposa",
+      "tipo": "frase",
+      "texto": "La mariposa monarca llega cada año a los bosques de Michoacán y del Estado de México."
+    },
+    {
+      "id": "mex-nopal",
+      "tipo": "frase",
+      "texto": "¿Cuál es el nopal?"
+    },
+    {
+      "id": "dato-nopal",
+      "tipo": "frase",
+      "texto": "El nopal crece en el campo, y también se come."
+    },
+    {
+      "id": "mex-elote",
+      "tipo": "frase",
+      "texto": "¿Cuál es el elote?"
+    },
+    {
+      "id": "dato-elote",
+      "tipo": "frase",
+      "texto": "Con el maíz hacemos tortillas y tamales."
+    },
+    {
+      "id": "mex-pinata",
+      "tipo": "frase",
+      "texto": "¿Cuál es la piñata?"
+    },
+    {
+      "id": "dato-pinata",
+      "tipo": "frase",
+      "texto": "Rompemos la piñata en las posadas y en los cumpleaños."
+    },
+    {
+      "id": "nombre-crecer",
+      "tipo": "frase",
+      "texto": "¿Cómo crece?"
+    },
+    {
+      "id": "nombre-mexico",
+      "tipo": "frase",
+      "texto": "Conocer México."
+    },
+    {
+      "id": "nombre-adivinanzas",
+      "tipo": "frase",
+      "texto": "Adivinanzas."
+    },
+    {
+      "id": "mundo-naturaleza",
+      "tipo": "frase",
+      "texto": "Naturaleza y México."
+    },
+    {
+      "id": "agua-tierra",
+      "tipo": "frase",
+      "texto": "¿Vive en el agua o en la tierra? Llévalo a su lugar."
+    },
+    {
+      "id": "cielo-tierra",
+      "tipo": "frase",
+      "texto": "¿Vuela por el cielo o camina en la tierra? Llévalo a su lugar."
+    },
+    {
+      "id": "memo-iguales",
+      "tipo": "frase",
+      "texto": "Toca dos cartas y encuentra las que son iguales."
+    },
+    {
+      "id": "todos-pares",
+      "tipo": "frase",
+      "texto": "¡Encontraste todos los pares!"
+    },
+    {
+      "id": "memo-palabras",
+      "tipo": "frase",
+      "texto": "Une cada dibujo con su palabra."
+    },
+    {
+      "id": "fin-arbol",
+      "tipo": "frase",
+      "texto": "De la semilla sale un brote, y el brote se hace árbol."
+    },
+    {
+      "id": "fin-gallina",
+      "tipo": "frase",
+      "texto": "Del huevo sale un pollito, y el pollito se hace gallina."
+    },
+    {
+      "id": "fin-mariposa",
+      "tipo": "frase",
+      "texto": "La oruga hace un capullo, y del capullo sale una mariposa."
+    },
+    {
+      "id": "fin-flor",
+      "tipo": "frase",
+      "texto": "De la semilla sale un brote, y luego nace una flor."
+    },
+    {
+      "id": "adivina-rana",
+      "tipo": "frase",
+      "texto": "Soy verde, salto mucho y digo croac. ¿Quién soy?"
+    },
+    {
+      "id": "adivina-abeja",
+      "tipo": "frase",
+      "texto": "Hago miel y vuelo de flor en flor. ¿Quién soy?"
+    },
+    {
+      "id": "adivina-gallina",
+      "tipo": "frase",
+      "texto": "Pongo huevos y tengo una cresta roja. ¿Quién soy?"
+    },
+    {
+      "id": "adivina-pez",
+      "tipo": "frase",
+      "texto": "Vivo en el agua y tengo aletas. ¿Quién soy?"
+    },
+    {
+      "id": "adivina-luna",
+      "tipo": "frase",
+      "texto": "Salgo de noche y brillo en el cielo. ¿Quién soy?"
+    },
+    {
+      "id": "adivina-vaca",
+      "tipo": "frase",
+      "texto": "Como pasto y doy leche. ¿Quién soy?"
+    },
+    {
+      "id": "adivina-tortuga",
+      "tipo": "frase",
+      "texto": "Camino despacio y llevo mi casa en la espalda. ¿Quién soy?"
+    },
+    {
+      "id": "adivina-nopal",
+      "tipo": "frase",
+      "texto": "Soy verde y tengo espinas. ¿Quién soy?"
+    },
+    {
+      "id": "adivina-mariposa",
+      "tipo": "frase",
+      "texto": "Antes fui oruga. Ahora tengo alas de colores. ¿Quién soy?"
+    },
+    {
+      "id": "adivina-pulpo",
+      "tipo": "frase",
+      "texto": "Tengo ocho brazos y vivo en el mar. ¿Quién soy?"
+    },
+    {
+      "id": "nombre-emociones",
+      "tipo": "frase",
+      "texto": "¿Cómo me siento?"
+    },
+    {
+      "id": "cara-feliz",
+      "tipo": "frase",
+      "texto": "¿Qué cara está feliz?"
+    },
+    {
+      "id": "cara-triste",
+      "tipo": "frase",
+      "texto": "¿Qué cara está triste?"
+    },
+    {
+      "id": "cara-enojado",
+      "tipo": "frase",
+      "texto": "¿Qué cara está enojada?"
+    },
+    {
+      "id": "cara-asustado",
+      "tipo": "frase",
+      "texto": "¿Qué cara está asustada?"
+    },
+    {
+      "id": "sentir-bien",
+      "tipo": "frase",
+      "texto": "Está bien sentirse así. Puedes contárselo a alguien."
+    },
+    {
+      "id": "sentir-alegre",
+      "tipo": "frase",
+      "texto": "¡Qué bonito sentirse feliz!"
+    },
+    {
+      "id": "siento-emocion2-1",
+      "tipo": "frase",
+      "texto": "Me dieron un abrazo. ¿Qué cara pongo?"
+    },
+    {
+      "id": "siento-emocion2-2",
+      "tipo": "frase",
+      "texto": "Se me perdió mi juguete favorito. ¿Qué cara pongo?"
+    },
+    {
+      "id": "siento-emocion2-3",
+      "tipo": "frase",
+      "texto": "Escuché un trueno muy fuerte. ¿Qué cara pongo?"
+    },
+    {
+      "id": "siento-emocion2-4",
+      "tipo": "frase",
+      "texto": "Me quitaron la pelota sin pedírmela. ¿Qué cara pongo?"
+    },
+    {
+      "id": "siento-emocion2-5",
+      "tipo": "frase",
+      "texto": "Hoy vamos al parque. ¿Qué cara pongo?"
+    },
+    {
+      "id": "nombre-rutinas",
+      "tipo": "frase",
+      "texto": "¿Qué va primero?"
+    },
+    {
+      "id": "rutina-manos",
+      "tipo": "frase",
+      "texto": "Para lavarme las manos, primero uso agua, luego jabón y al final la toalla. Ponlo en orden."
+    },
+    {
+      "id": "rutina-fin-manos",
+      "tipo": "frase",
+      "texto": "¡Manos limpias!"
+    },
+    {
+      "id": "rutina-dientes",
+      "tipo": "frase",
+      "texto": "Para lavarme los dientes, primero pongo la pasta, luego me cepillo y al final me enjuago. Ponlo en orden."
+    },
+    {
+      "id": "rutina-fin-dientes",
+      "tipo": "frase",
+      "texto": "¡Dientes limpios!"
+    },
+    {
+      "id": "rutina-escuela",
+      "tipo": "frase",
+      "texto": "Primero me levanto de la cama, luego desayuno y al final voy a la escuela. Ponlo en orden."
+    },
+    {
+      "id": "rutina-fin-escuela",
+      "tipo": "frase",
+      "texto": "¡Todo listo para la escuela!"
+    },
+    {
+      "id": "rutina-jugar",
+      "tipo": "frase",
+      "texto": "Primero me pongo el calcetín, luego el zapato y al final salgo a jugar. Ponlo en orden."
+    },
+    {
+      "id": "rutina-fin-jugar",
+      "tipo": "frase",
+      "texto": "¡A jugar!"
+    },
+    {
+      "id": "rutina-noche",
+      "tipo": "frase",
+      "texto": "Primero ceno, luego me lavo los dientes y al final me duermo. Ponlo en orden."
+    },
+    {
+      "id": "rutina-fin-noche",
+      "tipo": "frase",
+      "texto": "¡Buenas noches!"
+    },
+    {
+      "id": "nombre-guardar",
+      "tipo": "frase",
+      "texto": "Cada cosa en su lugar."
+    },
+    {
+      "id": "nombre-colores",
+      "tipo": "frase",
+      "texto": "Jugar con colores."
+    },
+    {
+      "id": "color-rojo",
+      "tipo": "frase",
+      "texto": "¿Cuál es el color rojo?"
+    },
+    {
+      "id": "color-azul",
+      "tipo": "frase",
+      "texto": "¿Cuál es el color azul?"
+    },
+    {
+      "id": "color-amarillo",
+      "tipo": "frase",
+      "texto": "¿Cuál es el color amarillo?"
+    },
+    {
+      "id": "color-verde",
+      "tipo": "frase",
+      "texto": "¿Cuál es el color verde?"
+    },
+    {
+      "id": "color-morado",
+      "tipo": "frase",
+      "texto": "¿Cuál es el color morado?"
+    },
+    {
+      "id": "de-color-amarillo",
+      "tipo": "frase",
+      "texto": "¿Qué cosa es de color amarillo?"
+    },
+    {
+      "id": "de-color-verde",
+      "tipo": "frase",
+      "texto": "¿Qué cosa es de color verde?"
+    },
+    {
+      "id": "de-color-rojo",
+      "tipo": "frase",
+      "texto": "¿Qué cosa es de color rojo?"
+    },
+    {
+      "id": "de-color-anaranjado",
+      "tipo": "frase",
+      "texto": "¿Qué cosa es de color anaranjado?"
+    },
+    {
+      "id": "de-color-morado",
+      "tipo": "frase",
+      "texto": "¿Qué cosa es de color morado?"
+    },
+    {
+      "id": "mundo-vida",
+      "tipo": "frase",
+      "texto": "Vida diaria."
+    },
+    {
+      "id": "come-no",
+      "tipo": "frase",
+      "texto": "¿Se come o no se come? Llévalo a su lugar."
+    },
+    {
+      "id": "ropa-juguete",
+      "tipo": "frase",
+      "texto": "¿Es ropa o es un juguete? Llévalo a su lugar."
+    },
+    {
+      "id": "obj-sillon",
+      "tipo": "frase",
+      "texto": "Sillón. Cuesta cien puntos."
+    },
+    {
+      "id": "obj-rascador",
+      "tipo": "frase",
+      "texto": "Torre para trepar. Cuesta ciento cincuenta puntos."
+    },
+    {
+      "id": "obj-librero",
+      "tipo": "frase",
+      "texto": "Librero. Cuesta ciento treinta puntos."
+    },
+    {
+      "id": "obj-pinata",
+      "tipo": "frase",
+      "texto": "Piñata. Cuesta sesenta puntos."
+    },
+    {
+      "id": "obj-trofeo",
+      "tipo": "frase",
+      "texto": "Trofeo. Es un regalo de Miau."
+    },
+    {
+      "id": "obj-retrato",
+      "tipo": "frase",
+      "texto": "Retrato de Miau. Es un regalo de Miau."
+    },
+    {
+      "id": "obj-plato-miau",
+      "tipo": "frase",
+      "texto": "Plato de Miau. Cuesta treinta puntos."
+    },
+    {
+      "id": "obj-frutero",
+      "tipo": "frase",
+      "texto": "Frutero. Cuesta cuarenta puntos."
+    },
+    {
+      "id": "obj-nopalito",
+      "tipo": "frase",
+      "texto": "Maceta de nopal. Cuesta cincuenta puntos."
+    },
+    {
+      "id": "obj-mesa-cocina",
+      "tipo": "frase",
+      "texto": "Mesa. Cuesta ochenta puntos."
+    },
+    {
+      "id": "obj-estufa",
+      "tipo": "frase",
+      "texto": "Estufa. Cuesta cien puntos."
+    },
+    {
+      "id": "obj-refri",
+      "tipo": "frase",
+      "texto": "Refrigerador. Cuesta ciento treinta puntos."
+    },
+    {
+      "id": "obj-pastel",
+      "tipo": "frase",
+      "texto": "Pastel. Es un regalo de Miau."
+    },
+    {
+      "id": "obj-tapete-estrella",
+      "tipo": "frase",
+      "texto": "Tapete de estrella. Cuesta cuarenta puntos."
+    },
+    {
+      "id": "obj-peluche",
+      "tipo": "frase",
+      "texto": "Oso de peluche. Cuesta cincuenta puntos."
+    },
+    {
+      "id": "obj-cama-gato",
+      "tipo": "frase",
+      "texto": "Cama de Miau. Cuesta setenta puntos."
+    },
+    {
+      "id": "obj-movil",
+      "tipo": "frase",
+      "texto": "Móvil de estrellas. Cuesta noventa puntos."
+    },
+    {
+      "id": "obj-cofre",
+      "tipo": "frase",
+      "texto": "Cofre de juguetes. Cuesta cien puntos."
+    },
+    {
+      "id": "obj-guirnalda",
+      "tipo": "frase",
+      "texto": "Banderines. Es un regalo de Miau."
+    },
+    {
+      "id": "obj-flores",
+      "tipo": "frase",
+      "texto": "Jardinera. Cuesta cuarenta puntos."
+    },
+    {
+      "id": "obj-limonero",
+      "tipo": "frase",
+      "texto": "Limonero. Cuesta noventa puntos."
+    },
+    {
+      "id": "obj-fuente",
+      "tipo": "frase",
+      "texto": "Fuente. Cuesta ciento veinte puntos."
+    },
+    {
+      "id": "obj-columpio",
+      "tipo": "frase",
+      "texto": "Columpio. Cuesta ciento cincuenta puntos."
+    },
+    {
+      "id": "obj-casa-gato",
+      "tipo": "frase",
+      "texto": "Casita de Miau. Cuesta ciento sesenta puntos."
+    },
+    {
+      "id": "obj-papalote",
+      "tipo": "frase",
+      "texto": "Papalote. Es un regalo de Miau."
+    },
+    {
+      "id": "cuarto-sala",
+      "tipo": "frase",
+      "texto": "La sala."
+    },
+    {
+      "id": "cuarto-cocina",
+      "tipo": "frase",
+      "texto": "La cocina."
+    },
+    {
+      "id": "cuarto-recamara",
+      "tipo": "frase",
+      "texto": "La recámara."
+    },
+    {
+      "id": "cuarto-jardin",
+      "tipo": "frase",
+      "texto": "El jardín."
+    },
+    {
+      "id": "antojo-pescado",
+      "tipo": "frase",
+      "texto": "Hoy se me antoja un pescado. Se gana en el mundo de las letras."
+    },
+    {
+      "id": "gana-pescado",
+      "tipo": "frase",
+      "texto": "¡Ganaste un pescado para Miau!"
+    },
+    {
+      "id": "acaba-pescado",
+      "tipo": "frase",
+      "texto": "Ya no hay pescado. Gana más en el mundo de las letras."
+    },
+    {
+      "id": "antojo-croquetas",
+      "tipo": "frase",
+      "texto": "Hoy se me antoja comer croquetas. Se gana en el mundo de los números."
+    },
+    {
+      "id": "gana-croquetas",
+      "tipo": "frase",
+      "texto": "¡Ganaste croquetas para Miau!"
+    },
+    {
+      "id": "acaba-croquetas",
+      "tipo": "frase",
+      "texto": "Ya no hay croquetas. Gana más en el mundo de los números."
+    },
+    {
+      "id": "antojo-atun",
+      "tipo": "frase",
+      "texto": "Hoy se me antoja un atún. Se gana en el mundo de la naturaleza."
+    },
+    {
+      "id": "gana-atun",
+      "tipo": "frase",
+      "texto": "¡Ganaste atún para Miau!"
+    },
+    {
+      "id": "acaba-atun",
+      "tipo": "frase",
+      "texto": "Ya no hay atún. Gana más en el mundo de la naturaleza."
+    },
+    {
+      "id": "antojo-agua-fresca",
+      "tipo": "frase",
+      "texto": "Hoy se me antoja agua fresca. Se gana en el mundo de la vida diaria."
+    },
+    {
+      "id": "gana-agua-fresca",
+      "tipo": "frase",
+      "texto": "¡Ganaste agua fresca para Miau!"
+    },
+    {
+      "id": "acaba-agua-fresca",
+      "tipo": "frase",
+      "texto": "Ya no hay agua fresca. Gana más en el mundo de la vida diaria."
+    },
+    {
+      "id": "nombre-comer",
+      "tipo": "frase",
+      "texto": "Dar de comer a Miau."
+    },
+    {
+      "id": "comer",
+      "tipo": "frase",
+      "texto": "Toca la comida que me quieres dar."
+    },
+    {
+      "id": "nam",
+      "tipo": "frase",
+      "texto": "¡Ñam, ñam! ¡Gracias!"
+    },
+    {
+      "id": "nam-antojo",
+      "tipo": "frase",
+      "texto": "¡Ñam, ñam! ¡Justo lo que se me antojaba! Dos corazones."
+    },
+    {
+      "id": "regalo-miau",
+      "tipo": "frase",
+      "texto": "¡Miau te dio un regalo! Búscalo en tu casa."
+    },
+    {
+      "id": "regalo-falta",
+      "tipo": "frase",
+      "texto": "Dale de comer a Miau para juntar corazones y ganarlo."
+    },
+    {
+      "id": "elige-cuarto",
+      "tipo": "frase",
+      "texto": "¿A qué cuarto quieres ir?"
+    },
+    {
+      "id": "cuarto-cerrado",
+      "tipo": "frase",
+      "texto": "Este cuarto se abre cuando juntes más puntos. ¡Sigue jugando!"
+    },
+    {
+      "id": "miau-casa",
+      "tipo": "frase",
+      "texto": "¡Me encanta nuestra casa!"
+    },
+    {
+      "id": "elige-juego",
+      "tipo": "frase",
+      "texto": "¿Qué juego quieres?"
     }
   ]
 }

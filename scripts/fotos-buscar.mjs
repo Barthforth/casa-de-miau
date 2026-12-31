@@ -30,7 +30,7 @@ const { fotos } = await leer("contenido/fotos.json");
 const candidatas = await leer("revision/candidatas.json", {});
 const listas = new Set([...fotos.map((f) => f.palabra), ...Object.keys(candidatas)]);
 
-for (const p of palabras.filter((p) => !listas.has(p.id))) {
+for (const p of palabras.filter((p) => p.busqueda && !listas.has(p.id))) {
   const consulta = new URLSearchParams({
     q: p.busqueda,
     license: "cc0,pdm,by",

@@ -5,7 +5,7 @@
     {
       "id": "contar-1-5",
       "grupo": "contar",
-      "letrero": "Contar 1 a 5",
+      "letrero": "Contar",
       "nombre": "nombre-contar",
       "ejercicios": [
         {
@@ -63,7 +63,7 @@
     {
       "id": "contar-6-10",
       "grupo": "contar",
-      "letrero": "Contar 6 a 10",
+      "letrero": "Contar",
       "nombre": "nombre-contar",
       "ejercicios": [
         {
@@ -142,7 +142,7 @@
     {
       "id": "numeros-1-5",
       "grupo": "numeros",
-      "letrero": "Números 1 a 5",
+      "letrero": "Números",
       "nombre": "nombre-numeros",
       "ejercicios": [
         {
@@ -200,7 +200,7 @@
     {
       "id": "numeros-6-10",
       "grupo": "numeros",
-      "letrero": "Números 6 a 10",
+      "letrero": "Números",
       "nombre": "nombre-numeros",
       "ejercicios": [
         {
@@ -258,6 +258,489 @@
           "cierre": ["num-10"]
         }
       ]
+    },
+    {
+      "id": "sumar-1",
+      "grupo": "sumar",
+      "letrero": "Sumar",
+      "nombre": "nombre-sumar",
+      "ejercicios": [
+        {
+          "id": "suma1-1",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": ["num-1", "num-2"],
+          "objeto": "pez",
+          "cantidad": 2,
+          "grupos": [1, 1],
+          "opciones": [2, 4]
+        },
+        {
+          "id": "suma1-2",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": ["num-1", "num-2", "num-3"],
+          "objeto": "manzana",
+          "cantidad": 3,
+          "grupos": [2, 1],
+          "opciones": [3, 5]
+        },
+        {
+          "id": "suma1-3",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": ["num-1", "num-2", "num-3", "num-4"],
+          "objeto": "flor",
+          "cantidad": 4,
+          "grupos": [2, 2],
+          "opciones": [4, 3]
+        },
+        {
+          "id": "suma1-4",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": ["num-1", "num-2", "num-3", "num-4"],
+          "objeto": "abeja",
+          "cantidad": 4,
+          "grupos": [1, 3],
+          "opciones": [4, 2]
+        },
+        {
+          "id": "suma1-5",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": ["num-1", "num-2", "num-3", "num-4", "num-5"],
+          "objeto": "pato",
+          "cantidad": 5,
+          "grupos": [3, 2],
+          "opciones": [5, 4]
+        }
+      ]
+    },
+    {
+      "id": "sumar-2",
+      "grupo": "sumar",
+      "letrero": "Sumar",
+      "nombre": "nombre-sumar",
+      "ejercicios": [
+        {
+          "id": "suma2-1",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": ["num-1", "num-2", "num-3", "num-4", "num-5", "num-6"],
+          "objeto": "uva",
+          "cantidad": 6,
+          "grupos": [4, 2],
+          "opciones": [6, 8]
+        },
+        {
+          "id": "suma2-2",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": ["num-1", "num-2", "num-3", "num-4", "num-5", "num-6"],
+          "objeto": "estrella",
+          "cantidad": 6,
+          "grupos": [3, 3],
+          "opciones": [6, 9]
+        },
+        {
+          "id": "suma2-3",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": ["num-1", "num-2", "num-3", "num-4", "num-5", "num-6", "num-7"],
+          "objeto": "boton",
+          "cantidad": 7,
+          "grupos": [5, 2],
+          "opciones": [7, 5, 9]
+        },
+        {
+          "id": "suma2-4",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": ["num-1", "num-2", "num-3", "num-4", "num-5", "num-6", "num-7", "num-8"],
+          "objeto": "pez",
+          "cantidad": 8,
+          "grupos": [4, 4],
+          "opciones": [8, 6, 10]
+        },
+        {
+          "id": "suma2-5",
+          "tipo": "contar",
+          "habilidad": "suma",
+          "instruccion": ["junta"],
+          "explicacion": [
+            "num-1",
+            "num-2",
+            "num-3",
+            "num-4",
+            "num-5",
+            "num-6",
+            "num-7",
+            "num-8",
+            "num-9",
+            "num-10"
+          ],
+          "objeto": "flor",
+          "cantidad": 10,
+          "grupos": [5, 5],
+          "opciones": [10, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "comparar-1",
+      "grupo": "comparar",
+      "letrero": "Más y menos",
+      "nombre": "nombre-comparar",
+      "ejercicios": [
+        {
+          "id": "mas-1",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-mas"],
+          "explicacion": ["mas-4-1"],
+          "objeto": "pez",
+          "opciones": [4, 1],
+          "correcta": 4
+        },
+        {
+          "id": "mas-2",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-mas"],
+          "explicacion": ["mas-5-2"],
+          "objeto": "manzana",
+          "opciones": [5, 2],
+          "correcta": 5
+        },
+        {
+          "id": "mas-3",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-mas"],
+          "explicacion": ["mas-6-3"],
+          "objeto": "flor",
+          "opciones": [6, 3],
+          "correcta": 6
+        },
+        {
+          "id": "mas-4",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-mas"],
+          "explicacion": ["mas-7-2"],
+          "objeto": "abeja",
+          "opciones": [7, 2],
+          "correcta": 7
+        },
+        {
+          "id": "mas-5",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-mas"],
+          "explicacion": ["mas-5-1"],
+          "objeto": "taco",
+          "opciones": [5, 1],
+          "correcta": 5
+        }
+      ]
+    },
+    {
+      "id": "comparar-2",
+      "grupo": "comparar",
+      "letrero": "Más y menos",
+      "nombre": "nombre-comparar",
+      "ejercicios": [
+        {
+          "id": "menos-1",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-menos"],
+          "explicacion": ["menos-2-6"],
+          "objeto": "pato",
+          "opciones": [2, 6],
+          "correcta": 2
+        },
+        {
+          "id": "menos-2",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-menos"],
+          "explicacion": ["menos-3-5"],
+          "objeto": "uva",
+          "opciones": [3, 5],
+          "correcta": 3
+        },
+        {
+          "id": "menos-3",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-menos"],
+          "explicacion": ["menos-4-8"],
+          "objeto": "boton",
+          "opciones": [4, 8],
+          "correcta": 4
+        },
+        {
+          "id": "menos-4",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-menos"],
+          "explicacion": ["menos-5-7"],
+          "objeto": "estrella",
+          "opciones": [5, 7],
+          "correcta": 5
+        },
+        {
+          "id": "menos-5",
+          "tipo": "comparar",
+          "habilidad": "comparar",
+          "instruccion": ["donde-menos"],
+          "explicacion": ["menos-6-9"],
+          "objeto": "huevo",
+          "opciones": [6, 9],
+          "correcta": 6
+        }
+      ]
+    },
+    {
+      "id": "figuras-1",
+      "grupo": "figuras",
+      "letrero": "Figuras",
+      "nombre": "nombre-figuras",
+      "ejercicios": [
+        {
+          "id": "figura1-1",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["cual-circulo"],
+          "explicacion": ["pal-circulo"],
+          "opciones": ["circulo", "triangulo"],
+          "correcta": "circulo"
+        },
+        {
+          "id": "figura1-2",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["cual-cuadrado"],
+          "explicacion": ["pal-cuadrado"],
+          "opciones": ["cuadrado", "circulo"],
+          "correcta": "cuadrado"
+        },
+        {
+          "id": "figura1-3",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["cual-triangulo"],
+          "explicacion": ["pal-triangulo"],
+          "opciones": ["triangulo", "rectangulo"],
+          "correcta": "triangulo"
+        },
+        {
+          "id": "figura1-4",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["cual-rectangulo"],
+          "explicacion": ["pal-rectangulo"],
+          "opciones": ["rectangulo", "circulo"],
+          "correcta": "rectangulo"
+        },
+        {
+          "id": "figura1-5",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["cual-estrella"],
+          "explicacion": ["pal-estrella"],
+          "opciones": ["estrella", "cuadrado"],
+          "correcta": "estrella"
+        }
+      ]
+    },
+    {
+      "id": "figuras-2",
+      "grupo": "figuras",
+      "letrero": "Figuras",
+      "nombre": "nombre-figuras",
+      "ejercicios": [
+        {
+          "id": "figura2-1",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["busca-forma", "pal-circulo"],
+          "explicacion": ["pal-circulo", "pal-pelota", "misma-forma"],
+          "estimulo": "circulo",
+          "opciones": ["pelota", "libro"],
+          "correcta": "pelota"
+        },
+        {
+          "id": "figura2-2",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["busca-forma", "pal-triangulo"],
+          "explicacion": ["pal-triangulo", "pal-sandia", "misma-forma"],
+          "estimulo": "triangulo",
+          "opciones": ["sandia", "boton"],
+          "correcta": "sandia"
+        },
+        {
+          "id": "figura2-3",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["busca-forma", "pal-cuadrado"],
+          "explicacion": ["pal-cuadrado", "pal-ventana", "misma-forma"],
+          "estimulo": "cuadrado",
+          "opciones": ["ventana", "pelota"],
+          "correcta": "ventana"
+        },
+        {
+          "id": "figura2-4",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["busca-forma", "pal-rectangulo"],
+          "explicacion": ["pal-rectangulo", "pal-libro", "misma-forma"],
+          "estimulo": "rectangulo",
+          "opciones": ["libro", "sol"],
+          "correcta": "libro"
+        },
+        {
+          "id": "figura2-5",
+          "tipo": "elegir",
+          "habilidad": "figuras",
+          "instruccion": ["busca-forma", "pal-circulo"],
+          "explicacion": ["pal-circulo", "pal-boton", "misma-forma"],
+          "estimulo": "circulo",
+          "opciones": ["boton", "ventana"],
+          "correcta": "boton"
+        }
+      ]
+    },
+    {
+      "id": "series-1",
+      "grupo": "series",
+      "letrero": "¿Cuál sigue?",
+      "nombre": "nombre-series",
+      "ejercicios": [
+        {
+          "id": "serie1-1",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-pez"],
+          "serie": ["pez", "flor", "pez", "flor"],
+          "opciones": ["pez", "flor"],
+          "correcta": "pez"
+        },
+        {
+          "id": "serie1-2",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-sol"],
+          "serie": ["sol", "luna", "sol", "luna"],
+          "opciones": ["sol", "luna"],
+          "correcta": "sol"
+        },
+        {
+          "id": "serie1-3",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-cuadrado"],
+          "serie": ["circulo", "cuadrado", "circulo"],
+          "opciones": ["cuadrado", "circulo"],
+          "correcta": "cuadrado"
+        },
+        {
+          "id": "serie1-4",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-manzana"],
+          "serie": ["manzana", "uva", "manzana", "uva"],
+          "opciones": ["manzana", "uva"],
+          "correcta": "manzana"
+        },
+        {
+          "id": "serie1-5",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-pato"],
+          "serie": ["gato", "pato", "gato"],
+          "opciones": ["pato", "gato"],
+          "correcta": "pato"
+        }
+      ]
+    },
+    {
+      "id": "series-2",
+      "grupo": "series",
+      "letrero": "¿Cuál sigue?",
+      "nombre": "nombre-series",
+      "ejercicios": [
+        {
+          "id": "serie2-1",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-abeja"],
+          "serie": ["rana", "rana", "abeja", "rana", "rana"],
+          "opciones": ["abeja", "rana"],
+          "correcta": "abeja"
+        },
+        {
+          "id": "serie2-2",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-estrella"],
+          "serie": ["sol", "luna", "estrella", "sol", "luna"],
+          "opciones": ["estrella", "sol", "luna"],
+          "correcta": "estrella"
+        },
+        {
+          "id": "serie2-3",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-elote"],
+          "serie": ["taco", "elote", "elote", "taco", "elote"],
+          "opciones": ["elote", "taco"],
+          "correcta": "elote"
+        },
+        {
+          "id": "serie2-4",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-cuadrado"],
+          "serie": ["circulo", "triangulo", "cuadrado", "circulo", "triangulo"],
+          "opciones": ["cuadrado", "circulo", "triangulo"],
+          "correcta": "cuadrado"
+        },
+        {
+          "id": "serie2-5",
+          "tipo": "elegir",
+          "habilidad": "series",
+          "instruccion": ["que-sigue"],
+          "explicacion": ["se-repite", "pal-gorro"],
+          "serie": ["bota", "gorro", "gorro", "bota"],
+          "opciones": ["gorro", "bota"],
+          "correcta": "gorro"
+        }
+      ]
     }
-  ]
+  ],
+  "letrero": "Números",
+  "nombre": "mundo-numeros",
+  "comida": "croquetas"
 }

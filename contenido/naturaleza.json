@@ -1,0 +1,502 @@
+{
+  "mundo": "naturaleza",
+  "letrero": "Naturaleza",
+  "nombre": "mundo-naturaleza",
+  "comida": "atun",
+  "revisarSEP": true,
+  "rondas": [
+    {
+      "id": "animales-1",
+      "grupo": "animales",
+      "letrero": "Animales",
+      "nombre": "nombre-animales",
+      "ejercicios": [
+        {
+          "id": "animal1-1",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["agua-tierra"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["agua", "suelo"],
+          "cosas": [
+            {
+              "palabra": "pez",
+              "cesta": "agua"
+            },
+            {
+              "palabra": "vaca",
+              "cesta": "suelo"
+            },
+            {
+              "palabra": "ballena",
+              "cesta": "agua"
+            },
+            {
+              "palabra": "gato",
+              "cesta": "suelo"
+            }
+          ]
+        },
+        {
+          "id": "animal1-2",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["agua-tierra"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["agua", "suelo"],
+          "cosas": [
+            {
+              "palabra": "pulpo",
+              "cesta": "agua"
+            },
+            {
+              "palabra": "conejo",
+              "cesta": "suelo"
+            },
+            {
+              "palabra": "ajolote",
+              "cesta": "agua"
+            },
+            {
+              "palabra": "gallina",
+              "cesta": "suelo"
+            }
+          ]
+        },
+        {
+          "id": "animal1-3",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["agua-tierra"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["agua", "suelo"],
+          "cosas": [
+            {
+              "palabra": "ballena",
+              "cesta": "agua"
+            },
+            {
+              "palabra": "perro",
+              "cesta": "suelo"
+            },
+            {
+              "palabra": "pez",
+              "cesta": "agua"
+            },
+            {
+              "palabra": "oso",
+              "cesta": "suelo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animales-2",
+      "grupo": "animales",
+      "letrero": "Animales",
+      "nombre": "nombre-animales",
+      "ejercicios": [
+        {
+          "id": "animal2-1",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["cielo-tierra"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["cielo", "suelo"],
+          "cosas": [
+            {
+              "palabra": "pajaro",
+              "cesta": "cielo"
+            },
+            {
+              "palabra": "vaca",
+              "cesta": "suelo"
+            },
+            {
+              "palabra": "mariposa",
+              "cesta": "cielo"
+            },
+            {
+              "palabra": "conejo",
+              "cesta": "suelo"
+            }
+          ]
+        },
+        {
+          "id": "animal2-2",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["cielo-tierra"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["cielo", "suelo"],
+          "cosas": [
+            {
+              "palabra": "abeja",
+              "cesta": "cielo"
+            },
+            {
+              "palabra": "perro",
+              "cesta": "suelo"
+            },
+            {
+              "palabra": "pajaro",
+              "cesta": "cielo"
+            },
+            {
+              "palabra": "gato",
+              "cesta": "suelo"
+            }
+          ]
+        },
+        {
+          "id": "animal2-3",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["cielo-tierra"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["cielo", "suelo"],
+          "cosas": [
+            {
+              "palabra": "mariposa",
+              "cesta": "cielo"
+            },
+            {
+              "palabra": "raton",
+              "cesta": "suelo"
+            },
+            {
+              "palabra": "abeja",
+              "cesta": "cielo"
+            },
+            {
+              "palabra": "tortuga",
+              "cesta": "suelo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memo-animales-1",
+      "grupo": "memorama",
+      "letrero": "Memorama",
+      "nombre": "nombre-memorama",
+      "ejercicios": [
+        {
+          "id": "memo1-1",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-iguales"],
+          "explicacion": ["todos-pares"],
+          "pares": ["gato", "perro", "conejo"],
+          "conPalabras": false
+        },
+        {
+          "id": "memo1-2",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-iguales"],
+          "explicacion": ["todos-pares"],
+          "pares": ["vaca", "rana", "pato"],
+          "conPalabras": false
+        },
+        {
+          "id": "memo1-3",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-iguales"],
+          "explicacion": ["todos-pares"],
+          "pares": ["pez", "abeja", "oso", "tortuga"],
+          "conPalabras": false
+        }
+      ]
+    },
+    {
+      "id": "memo-animales-2",
+      "grupo": "memorama",
+      "letrero": "Memorama",
+      "nombre": "nombre-memorama",
+      "ejercicios": [
+        {
+          "id": "memo2-1",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-palabras"],
+          "explicacion": ["todos-pares"],
+          "pares": ["gato", "pato", "oso"],
+          "conPalabras": true
+        },
+        {
+          "id": "memo2-2",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-palabras"],
+          "explicacion": ["todos-pares"],
+          "pares": ["rana", "vaca", "pez"],
+          "conPalabras": true
+        },
+        {
+          "id": "memo2-3",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-palabras"],
+          "explicacion": ["todos-pares"],
+          "pares": ["gato", "rana", "pez", "oso"],
+          "conPalabras": true
+        }
+      ]
+    },
+    {
+      "id": "crecer-1",
+      "grupo": "crecer",
+      "letrero": "¿Cómo crece?",
+      "nombre": "nombre-crecer",
+      "ejercicios": [
+        {
+          "id": "crece-1",
+          "tipo": "ordenar",
+          "habilidad": "secuencias",
+          "instruccion": ["como-crece"],
+          "explicacion": ["fin-arbol"],
+          "piezas": [
+            {
+              "audio": "pal-semilla",
+              "dibujo": "semilla"
+            },
+            {
+              "audio": "pal-brote",
+              "dibujo": "brote"
+            },
+            {
+              "audio": "pal-arbol",
+              "dibujo": "arbol"
+            }
+          ]
+        },
+        {
+          "id": "crece-2",
+          "tipo": "ordenar",
+          "habilidad": "secuencias",
+          "instruccion": ["como-crece"],
+          "explicacion": ["fin-gallina"],
+          "piezas": [
+            {
+              "audio": "pal-huevo",
+              "dibujo": "huevo"
+            },
+            {
+              "audio": "pal-pollito",
+              "dibujo": "pollito"
+            },
+            {
+              "audio": "pal-gallina",
+              "dibujo": "gallina"
+            }
+          ]
+        },
+        {
+          "id": "crece-3",
+          "tipo": "ordenar",
+          "habilidad": "secuencias",
+          "instruccion": ["como-crece"],
+          "explicacion": ["fin-mariposa"],
+          "piezas": [
+            {
+              "audio": "pal-oruga",
+              "dibujo": "oruga"
+            },
+            {
+              "audio": "pal-capullo",
+              "dibujo": "capullo"
+            },
+            {
+              "audio": "pal-mariposa",
+              "dibujo": "mariposa"
+            }
+          ]
+        },
+        {
+          "id": "crece-4",
+          "tipo": "ordenar",
+          "habilidad": "secuencias",
+          "instruccion": ["como-crece"],
+          "explicacion": ["fin-flor"],
+          "piezas": [
+            {
+              "audio": "pal-semilla",
+              "dibujo": "semilla"
+            },
+            {
+              "audio": "pal-brote",
+              "dibujo": "brote"
+            },
+            {
+              "audio": "pal-flor",
+              "dibujo": "flor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mexico-1",
+      "grupo": "mexico",
+      "letrero": "México",
+      "nombre": "nombre-mexico",
+      "ejercicios": [
+        {
+          "id": "conoce-1",
+          "tipo": "elegir",
+          "habilidad": "mexico",
+          "instruccion": ["mex-ajolote"],
+          "explicacion": ["dato-ajolote"],
+          "opciones": ["ajolote", "tortuga"],
+          "correcta": "ajolote"
+        },
+        {
+          "id": "conoce-2",
+          "tipo": "elegir",
+          "habilidad": "mexico",
+          "instruccion": ["mex-mariposa"],
+          "explicacion": ["dato-mariposa"],
+          "opciones": ["mariposa", "abeja"],
+          "correcta": "mariposa"
+        },
+        {
+          "id": "conoce-3",
+          "tipo": "elegir",
+          "habilidad": "mexico",
+          "instruccion": ["mex-nopal"],
+          "explicacion": ["dato-nopal"],
+          "opciones": ["nopal", "arbol"],
+          "correcta": "nopal"
+        },
+        {
+          "id": "conoce-4",
+          "tipo": "elegir",
+          "habilidad": "mexico",
+          "instruccion": ["mex-elote"],
+          "explicacion": ["dato-elote"],
+          "opciones": ["elote", "zanahoria"],
+          "correcta": "elote"
+        },
+        {
+          "id": "conoce-5",
+          "tipo": "elegir",
+          "habilidad": "mexico",
+          "instruccion": ["mex-pinata"],
+          "explicacion": ["dato-pinata"],
+          "opciones": ["pinata", "pelota"],
+          "correcta": "pinata"
+        }
+      ]
+    },
+    {
+      "id": "adivinanzas-1",
+      "grupo": "adivinanzas",
+      "letrero": "Adivinanzas",
+      "nombre": "nombre-adivinanzas",
+      "ejercicios": [
+        {
+          "id": "adivinanza1-1",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-rana"],
+          "explicacion": ["pal-rana"],
+          "opciones": ["rana", "gato"],
+          "correcta": "rana"
+        },
+        {
+          "id": "adivinanza1-2",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-abeja"],
+          "explicacion": ["pal-abeja"],
+          "opciones": ["abeja", "vaca"],
+          "correcta": "abeja"
+        },
+        {
+          "id": "adivinanza1-3",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-gallina"],
+          "explicacion": ["pal-gallina"],
+          "opciones": ["gallina", "perro"],
+          "correcta": "gallina"
+        },
+        {
+          "id": "adivinanza1-4",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-pez"],
+          "explicacion": ["pal-pez"],
+          "opciones": ["pez", "conejo"],
+          "correcta": "pez"
+        },
+        {
+          "id": "adivinanza1-5",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-luna"],
+          "explicacion": ["pal-luna"],
+          "opciones": ["luna", "flor"],
+          "correcta": "luna"
+        }
+      ]
+    },
+    {
+      "id": "adivinanzas-2",
+      "grupo": "adivinanzas",
+      "letrero": "Adivinanzas",
+      "nombre": "nombre-adivinanzas",
+      "ejercicios": [
+        {
+          "id": "adivinanza2-1",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-vaca"],
+          "explicacion": ["pal-vaca"],
+          "opciones": ["vaca", "pez", "raton"],
+          "correcta": "vaca"
+        },
+        {
+          "id": "adivinanza2-2",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-tortuga"],
+          "explicacion": ["pal-tortuga"],
+          "opciones": ["tortuga", "conejo", "pajaro"],
+          "correcta": "tortuga"
+        },
+        {
+          "id": "adivinanza2-3",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-nopal"],
+          "explicacion": ["pal-nopal"],
+          "opciones": ["nopal", "flor", "manzana"],
+          "correcta": "nopal"
+        },
+        {
+          "id": "adivinanza2-4",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-mariposa"],
+          "explicacion": ["pal-mariposa"],
+          "opciones": ["mariposa", "rana", "gallina"],
+          "correcta": "mariposa"
+        },
+        {
+          "id": "adivinanza2-5",
+          "tipo": "elegir",
+          "habilidad": "adivinanzas",
+          "instruccion": ["adivina-pulpo"],
+          "explicacion": ["pal-pulpo"],
+          "opciones": ["pulpo", "perro", "ballena"],
+          "correcta": "pulpo"
+        }
+      ]
+    }
+  ]
+}

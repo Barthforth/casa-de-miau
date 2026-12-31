@@ -1,0 +1,581 @@
+{
+  "mundo": "vida-diaria",
+  "letrero": "Vida diaria",
+  "nombre": "mundo-vida",
+  "comida": "agua-fresca",
+  "revisarSEP": true,
+  "rondas": [
+    {
+      "id": "emociones-1",
+      "grupo": "emociones",
+      "letrero": "Emociones",
+      "nombre": "nombre-emociones",
+      "ejercicios": [
+        {
+          "id": "emocion1-1",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["cara-feliz"],
+          "explicacion": ["pal-feliz"],
+          "opciones": ["feliz", "triste"],
+          "correcta": "feliz"
+        },
+        {
+          "id": "emocion1-2",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["cara-triste"],
+          "explicacion": ["pal-triste"],
+          "opciones": ["triste", "feliz"],
+          "correcta": "triste"
+        },
+        {
+          "id": "emocion1-3",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["cara-enojado"],
+          "explicacion": ["pal-enojado"],
+          "opciones": ["enojado", "feliz"],
+          "correcta": "enojado"
+        },
+        {
+          "id": "emocion1-4",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["cara-asustado"],
+          "explicacion": ["pal-asustado"],
+          "opciones": ["asustado", "triste"],
+          "correcta": "asustado"
+        },
+        {
+          "id": "emocion1-5",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["cara-feliz"],
+          "explicacion": ["pal-feliz"],
+          "opciones": ["feliz", "enojado"],
+          "correcta": "feliz"
+        }
+      ]
+    },
+    {
+      "id": "emociones-2",
+      "grupo": "emociones",
+      "letrero": "Emociones",
+      "nombre": "nombre-emociones",
+      "ejercicios": [
+        {
+          "id": "emocion2-1",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["siento-emocion2-1"],
+          "explicacion": ["pal-feliz", "sentir-alegre"],
+          "opciones": ["feliz", "enojado"],
+          "correcta": "feliz"
+        },
+        {
+          "id": "emocion2-2",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["siento-emocion2-2"],
+          "explicacion": ["pal-triste", "sentir-bien"],
+          "opciones": ["triste", "feliz"],
+          "correcta": "triste"
+        },
+        {
+          "id": "emocion2-3",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["siento-emocion2-3"],
+          "explicacion": ["pal-asustado", "sentir-bien"],
+          "opciones": ["asustado", "feliz"],
+          "correcta": "asustado"
+        },
+        {
+          "id": "emocion2-4",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["siento-emocion2-4"],
+          "explicacion": ["pal-enojado", "sentir-bien"],
+          "opciones": ["enojado", "feliz"],
+          "correcta": "enojado"
+        },
+        {
+          "id": "emocion2-5",
+          "tipo": "elegir",
+          "habilidad": "emociones",
+          "instruccion": ["siento-emocion2-5"],
+          "explicacion": ["pal-feliz", "sentir-alegre"],
+          "opciones": ["feliz", "triste"],
+          "correcta": "feliz"
+        }
+      ]
+    },
+    {
+      "id": "rutinas-1",
+      "grupo": "rutinas",
+      "letrero": "¿Qué va primero?",
+      "nombre": "nombre-rutinas",
+      "ejercicios": [
+        {
+          "id": "rutina-1",
+          "tipo": "ordenar",
+          "habilidad": "secuencias",
+          "instruccion": ["rutina-manos"],
+          "explicacion": ["rutina-fin-manos"],
+          "piezas": [
+            {
+              "audio": "pal-agua",
+              "dibujo": "agua"
+            },
+            {
+              "audio": "pal-jabon",
+              "dibujo": "jabon"
+            },
+            {
+              "audio": "pal-toalla",
+              "dibujo": "toalla"
+            }
+          ]
+        },
+        {
+          "id": "rutina-2",
+          "tipo": "ordenar",
+          "habilidad": "secuencias",
+          "instruccion": ["rutina-dientes"],
+          "explicacion": ["rutina-fin-dientes"],
+          "piezas": [
+            {
+              "audio": "pal-pasta",
+              "dibujo": "pasta"
+            },
+            {
+              "audio": "pal-cepillo",
+              "dibujo": "cepillo"
+            },
+            {
+              "audio": "pal-vaso",
+              "dibujo": "vaso"
+            }
+          ]
+        },
+        {
+          "id": "rutina-3",
+          "tipo": "ordenar",
+          "habilidad": "secuencias",
+          "instruccion": ["rutina-escuela"],
+          "explicacion": ["rutina-fin-escuela"],
+          "piezas": [
+            {
+              "audio": "pal-cama",
+              "dibujo": "cama"
+            },
+            {
+              "audio": "pal-leche",
+              "dibujo": "leche"
+            },
+            {
+              "audio": "pal-mochila",
+              "dibujo": "mochila"
+            }
+          ]
+        },
+        {
+          "id": "rutina-4",
+          "tipo": "ordenar",
+          "habilidad": "secuencias",
+          "instruccion": ["rutina-jugar"],
+          "explicacion": ["rutina-fin-jugar"],
+          "piezas": [
+            {
+              "audio": "pal-calcetin",
+              "dibujo": "calcetin"
+            },
+            {
+              "audio": "pal-zapato",
+              "dibujo": "zapato"
+            },
+            {
+              "audio": "pal-pelota",
+              "dibujo": "pelota"
+            }
+          ]
+        },
+        {
+          "id": "rutina-5",
+          "tipo": "ordenar",
+          "habilidad": "secuencias",
+          "instruccion": ["rutina-noche"],
+          "explicacion": ["rutina-fin-noche"],
+          "piezas": [
+            {
+              "audio": "pal-sopa",
+              "dibujo": "sopa"
+            },
+            {
+              "audio": "pal-cepillo",
+              "dibujo": "cepillo"
+            },
+            {
+              "audio": "pal-cama",
+              "dibujo": "cama"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guardar-1",
+      "grupo": "guardar",
+      "letrero": "Su lugar",
+      "nombre": "nombre-guardar",
+      "ejercicios": [
+        {
+          "id": "guardar1-1",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["come-no"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["se-come", "no-se-come"],
+          "cosas": [
+            {
+              "palabra": "manzana",
+              "cesta": "se-come"
+            },
+            {
+              "palabra": "zapato",
+              "cesta": "no-se-come"
+            },
+            {
+              "palabra": "pan",
+              "cesta": "se-come"
+            },
+            {
+              "palabra": "llave",
+              "cesta": "no-se-come"
+            }
+          ]
+        },
+        {
+          "id": "guardar1-2",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["come-no"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["se-come", "no-se-come"],
+          "cosas": [
+            {
+              "palabra": "queso",
+              "cesta": "se-come"
+            },
+            {
+              "palabra": "silla",
+              "cesta": "no-se-come"
+            },
+            {
+              "palabra": "zanahoria",
+              "cesta": "se-come"
+            },
+            {
+              "palabra": "pelota",
+              "cesta": "no-se-come"
+            }
+          ]
+        },
+        {
+          "id": "guardar1-3",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["come-no"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["se-come", "no-se-come"],
+          "cosas": [
+            {
+              "palabra": "sandia",
+              "cesta": "se-come"
+            },
+            {
+              "palabra": "bota",
+              "cesta": "no-se-come"
+            },
+            {
+              "palabra": "uva",
+              "cesta": "se-come"
+            },
+            {
+              "palabra": "tambor",
+              "cesta": "no-se-come"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guardar-2",
+      "grupo": "guardar",
+      "letrero": "Su lugar",
+      "nombre": "nombre-guardar",
+      "ejercicios": [
+        {
+          "id": "guardar2-1",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["ropa-juguete"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["ropa", "juguetes"],
+          "cosas": [
+            {
+              "palabra": "zapato",
+              "cesta": "ropa"
+            },
+            {
+              "palabra": "pelota",
+              "cesta": "juguetes"
+            },
+            {
+              "palabra": "gorro",
+              "cesta": "ropa"
+            },
+            {
+              "palabra": "tambor",
+              "cesta": "juguetes"
+            }
+          ]
+        },
+        {
+          "id": "guardar2-2",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["ropa-juguete"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["ropa", "juguetes"],
+          "cosas": [
+            {
+              "palabra": "calcetin",
+              "cesta": "ropa"
+            },
+            {
+              "palabra": "trompo",
+              "cesta": "juguetes"
+            },
+            {
+              "palabra": "bota",
+              "cesta": "ropa"
+            },
+            {
+              "palabra": "pelota",
+              "cesta": "juguetes"
+            }
+          ]
+        },
+        {
+          "id": "guardar2-3",
+          "tipo": "clasificar",
+          "habilidad": "clasificar",
+          "instruccion": ["ropa-juguete"],
+          "explicacion": ["cada-lugar"],
+          "cestas": ["ropa", "juguetes"],
+          "cosas": [
+            {
+              "palabra": "gorro",
+              "cesta": "ropa"
+            },
+            {
+              "palabra": "tambor",
+              "cesta": "juguetes"
+            },
+            {
+              "palabra": "zapato",
+              "cesta": "ropa"
+            },
+            {
+              "palabra": "trompo",
+              "cesta": "juguetes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memo-cosas-1",
+      "grupo": "memorama",
+      "letrero": "Memorama",
+      "nombre": "nombre-memorama",
+      "ejercicios": [
+        {
+          "id": "memo3-1",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-iguales"],
+          "explicacion": ["todos-pares"],
+          "pares": ["manzana", "uva", "pan"],
+          "conPalabras": false
+        },
+        {
+          "id": "memo3-2",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-iguales"],
+          "explicacion": ["todos-pares"],
+          "pares": ["pelota", "tambor", "trompo"],
+          "conPalabras": false
+        },
+        {
+          "id": "memo3-3",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-iguales"],
+          "explicacion": ["todos-pares"],
+          "pares": ["casa", "silla", "cama", "mesa"],
+          "conPalabras": false
+        }
+      ]
+    },
+    {
+      "id": "memo-cosas-2",
+      "grupo": "memorama",
+      "letrero": "Memorama",
+      "nombre": "nombre-memorama",
+      "ejercicios": [
+        {
+          "id": "memo4-1",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-palabras"],
+          "explicacion": ["todos-pares"],
+          "pares": ["sol", "luna", "flor"],
+          "conPalabras": true
+        },
+        {
+          "id": "memo4-2",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-palabras"],
+          "explicacion": ["todos-pares"],
+          "pares": ["pan", "uva", "sopa"],
+          "conPalabras": true
+        },
+        {
+          "id": "memo4-3",
+          "tipo": "memorama",
+          "habilidad": "memoria",
+          "instruccion": ["memo-palabras"],
+          "explicacion": ["todos-pares"],
+          "pares": ["casa", "mesa", "mano", "ojo"],
+          "conPalabras": true
+        }
+      ]
+    },
+    {
+      "id": "colores-1",
+      "grupo": "colores",
+      "letrero": "Colores",
+      "nombre": "nombre-colores",
+      "ejercicios": [
+        {
+          "id": "color1-1",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["color-rojo"],
+          "explicacion": ["pal-rojo"],
+          "opciones": ["rojo", "azul"],
+          "correcta": "rojo"
+        },
+        {
+          "id": "color1-2",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["color-azul"],
+          "explicacion": ["pal-azul"],
+          "opciones": ["azul", "amarillo"],
+          "correcta": "azul"
+        },
+        {
+          "id": "color1-3",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["color-amarillo"],
+          "explicacion": ["pal-amarillo"],
+          "opciones": ["amarillo", "verde"],
+          "correcta": "amarillo"
+        },
+        {
+          "id": "color1-4",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["color-verde"],
+          "explicacion": ["pal-verde"],
+          "opciones": ["verde", "rojo"],
+          "correcta": "verde"
+        },
+        {
+          "id": "color1-5",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["color-morado"],
+          "explicacion": ["pal-morado"],
+          "opciones": ["morado", "amarillo"],
+          "correcta": "morado"
+        }
+      ]
+    },
+    {
+      "id": "colores-2",
+      "grupo": "colores",
+      "letrero": "Colores",
+      "nombre": "nombre-colores",
+      "ejercicios": [
+        {
+          "id": "color2-1",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["de-color-amarillo"],
+          "explicacion": ["pal-sol", "pal-amarillo"],
+          "estimulo": "amarillo",
+          "opciones": ["sol", "rana"],
+          "correcta": "sol"
+        },
+        {
+          "id": "color2-2",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["de-color-verde"],
+          "explicacion": ["pal-rana", "pal-verde"],
+          "estimulo": "verde",
+          "opciones": ["rana", "zanahoria"],
+          "correcta": "rana"
+        },
+        {
+          "id": "color2-3",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["de-color-rojo"],
+          "explicacion": ["pal-manzana", "pal-rojo"],
+          "estimulo": "rojo",
+          "opciones": ["manzana", "pollito"],
+          "correcta": "manzana"
+        },
+        {
+          "id": "color2-4",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["de-color-anaranjado"],
+          "explicacion": ["pal-zanahoria", "pal-anaranjado"],
+          "estimulo": "anaranjado",
+          "opciones": ["zanahoria", "ballena"],
+          "correcta": "zanahoria"
+        },
+        {
+          "id": "color2-5",
+          "tipo": "elegir",
+          "habilidad": "colores",
+          "instruccion": ["de-color-morado"],
+          "explicacion": ["pal-uva", "pal-morado"],
+          "estimulo": "morado",
+          "opciones": ["uva", "sol"],
+          "correcta": "uva"
+        }
+      ]
+    }
+  ]
+}

@@ -13,10 +13,12 @@ const leer = (f: string): unknown => JSON.parse(readFileSync(`contenido/${f}.jso
 export function validarContenido(): { errores: string[]; pendientes: string[] } {
   const errores: string[] = [];
   const pendientes: string[] = [];
-  const mundos = ["lenguajes", "numeros"].map((m) => esquemaMundo.parse(leer(m)));
+  const mundos = ["lenguajes", "numeros", "naturaleza", "vida-diaria"].map((m) =>
+    esquemaMundo.parse(leer(m)),
+  );
   const rondas = mundos.flatMap((m) => m.rondas);
   const { palabras } = esquemaPalabras.parse(leer("palabras"));
-  const { objetos } = esquemaObjetos.parse(leer("objetos"));
+  const { objetos, cuartos, comidas } = esquemaObjetos.parse(leer("objetos"));
   const { voces } = esquemaVoces.parse(leer("voces"));
   const { fotos } = esquemaFotos.parse(leer("fotos"));
 
@@ -65,14 +67,68 @@ export function validarContenido(): { errores: string[]; pendientes: string[] } 
       repetidos(e.id, e.opciones.map(String));
       for (const n of e.opciones) audio(`num-${n}`, e.id);
     }
+    if (e.tipo === "contar" && e.grupos && e.grupos[0] + e.grupos[1] !== e.cantidad)
+      errores.push(`${e.id}: los grupos no suman ${e.cantidad}`);
+    if (e.tipo === "letra") {
+      if (!e.opciones.includes(e.correcta)) errores.push(`${e.id}: la correcta no es una opción`);
+      for (const o of e.opciones) audio(`fon-${o}`, e.id);
+    }
+    if (e.tipo === "comparar") {
+      palabra(e.objeto, e.id);
+      if (!e.opciones.includes(e.correcta)) errores.push(`${e.id}: la correcta no es una opción`);
+      repetidos(e.id, e.opciones.map(String));
+    }
+    if (e.tipo === "ordenar") {
+      if (e.estimulo) palabra(e.estimulo, e.id);
+      const todas = [...e.piezas, ...(e.sobran ?? [])];
+      repetidos(
+        e.id,
+        todas.map((x) => x.audio),
+      );
+      for (const x of todas) {
+        audio(x.audio, e.id);
+        if (x.dibujo) palabra(x.dibujo, e.id);
+        if (!x.dibujo === !x.texto) errores.push(`${e.id}: cada pieza lleva texto o dibujo`);
+      }
+    }
+    if (e.tipo === "clasificar") {
+      for (const c of e.cestas) palabra(c, e.id);
+      for (const c of e.cosas) {
+        palabra(c.palabra, e.id);
+        if (!e.cestas.includes(c.cesta)) errores.push(`${e.id}: no existe la cesta «${c.cesta}»`);
+      }
+    }
+    if (e.tipo === "memorama") {
+      repetidos(e.id, e.pares);
+      for (const x of e.pares) palabra(x, e.id);
+    }
     if (e.tipo !== "elegir") continue;
+    for (const x of e.serie ?? []) palabra(x, e.id);
     if (!e.opciones.includes(e.correcta)) errores.push(`${e.id}: la correcta no es una opción`);
     repetidos(e.id, e.opciones);
     for (const o of e.opciones) palabra(o, e.id);
     if (e.estimulo) palabra(e.estimulo, e.id);
   }
+  const idsComida = new Set(comidas.map((c) => c.id));
+  for (const m of mundos) {
+    audio(m.nombre, m.mundo);
+    if (!idsComida.has(m.comida)) errores.push(`${m.mundo}: no existe la comida «${m.comida}»`);
+  }
+  for (const c of comidas) {
+    for (const a of [c.ganada, c.acabada]) audio(a, c.id);
+    if (!existsSync(`public/${c.imagen}`)) errores.push(`${c.id}: falta ${c.imagen}`);
+  }
+  for (const c of cuartos) audio(c.nombre, c.id);
+  for (const p of palabras)
+    if (!p.ilustracion.startsWith("img/") && !existsSync(`public/${p.ilustracion}`))
+      errores.push(`${p.id}: falta ${p.ilustracion}`);
+  repetidos(
+    "objetos",
+    objetos.map((o) => o.id),
+  );
   for (const o of objetos) {
     audio(o.nombre, o.id);
+    if (!cuartos.some((c) => c.id === o.cuarto)) errores.push(`${o.id}: no existe su cuarto`);
     if (!existsSync(`public/${o.imagen}`)) errores.push(`${o.id}: falta ${o.imagen}`);
   }
   const usados = new Set(
@@ -80,6 +136,7 @@ export function validarContenido(): { errores: string[]; pendientes: string[] } 
       ...e.instruccion,
       ...e.explicacion,
       ...(e.tipo === "trazar" ? (e.cierre ?? []) : []),
+      ...(e.tipo === "letra" ? e.opciones.map((o) => `fon-${o}`) : []),
     ]),
   );
   for (const v of voces) {

@@ -38,16 +38,17 @@ def recortar(x, umbral=0.008, margen=0.04):
     return x[max(0, fuerte[0] * CUADRO - m): (fuerte[-1] + 1) * CUADRO + m]
 
 
-def palabra(texto):
+def palabra(texto, minimo=0.42, guion=None, velocidad=None):
     """Las palabras sueltas salen poco claras: se dicen en una frase y se recorta el final."""
-    for frase in ("Escucha bien esta palabra... {}", "Ahora repite conmigo... {}", "La palabra es: {}"):
-        for velocidad in (0.8, 0.75, 0.85, 0.7):
-            x = recortar(decir(frase.format(texto.lower()), velocidad, clause_pause=0.3))
+    guiones = ("Escucha bien esta palabra... {}", "Ahora repite conmigo... {}", "La palabra es: {}")
+    for frase in (guion,) if guion else guiones:
+        for v in (velocidad,) if velocidad else (0.8, 0.75, 0.85, 0.7):
+            x = recortar(decir(frase.format(texto.lower()), v, clause_pause=0.3))
             e = energia(x)
             desde = len(e) // 3
             a, b = tramo_mas_largo(e[desde:] < 0.01)
             corte = recortar(x[(desde + b - 2) * CUADRO:]) if b - a >= 7 else x
-            if 0.42 <= len(corte) / HZ <= 1.0:
+            if minimo <= len(corte) / HZ <= 1.0:
                 return corte
     raise SystemExit(f"no se pudo separar «{texto}»")
 
@@ -196,15 +197,19 @@ if "--fonemas" in sys.argv:
             guardar(x, carpeta / f"{v['id']}-{nombre}.ogg")
             print(v["id"], nombre, f"{len(x) / HZ * 1000:.0f} ms, centro {np.median(centros(x)) if len(x) > 3 * CUADRO else 0:.0f} Hz")
 else:
+    # --faltan genera solo los audios que no existen.
     # --solo filtra por tipo o por el principio del ID: --solo num-
     solo = sys.argv[sys.argv.index("--solo") + 1] if "--solo" in sys.argv else None
     for v in voces:
         if solo and v["tipo"] != solo and not v["id"].startswith(solo):
             continue
-        if v["tipo"] == "palabra":
-            guardar(palabra(v["texto"]), Path("public/audio") / f"{v['id']}.ogg")
+        if "--faltan" in sys.argv and (Path("public/audio") / f"{v['id']}.ogg").exists():
+            continue
+        if v["tipo"] in ("palabra", "silaba"):
+            guardar(palabra(v["texto"], 0.42 if v["tipo"] == "palabra" else 0.25, v.get("guion"),
+                            v.get("velocidad")), Path("public/audio") / f"{v['id']}.ogg")
         elif v["tipo"] == "frase":
-            guardar(recortar(decir(v["texto"], 0.88)), Path("public/audio") / f"{v['id']}.ogg")
+            guardar(recortar(decir(v["texto"], v.get("velocidad", 0.88))), Path("public/audio") / f"{v['id']}.ogg")
         elif v["tipo"] == "alargada":
             guardar(alargada(v["palabra"], con_voz=not v["palabra"].startswith("S")),
                     Path("public/audio") / f"{v['id']}.ogg")

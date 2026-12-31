@@ -61,6 +61,122 @@
       ]
     },
     {
+      "id": "rimas-2",
+      "grupo": "rimas",
+      "letrero": "Rimas",
+      "nombre": "nombre-rimas",
+      "ejercicios": [
+        {
+          "id": "rima2-1",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-rana"],
+          "explicacion": ["pal-rana", "pal-campana", "suenan-igual"],
+          "opciones": ["campana", "queso"],
+          "correcta": "campana",
+          "estimulo": "rana"
+        },
+        {
+          "id": "rima2-2",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-pelota"],
+          "explicacion": ["pal-pelota", "pal-bota", "suenan-igual"],
+          "opciones": ["bota", "luna"],
+          "correcta": "bota",
+          "estimulo": "pelota"
+        },
+        {
+          "id": "rima2-3",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-estrella"],
+          "explicacion": ["pal-estrella", "pal-botella", "suenan-igual"],
+          "opciones": ["botella", "pan"],
+          "correcta": "botella",
+          "estimulo": "estrella"
+        },
+        {
+          "id": "rima2-4",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-queso"],
+          "explicacion": ["pal-queso", "pal-hueso", "suenan-igual"],
+          "opciones": ["hueso", "uva"],
+          "correcta": "hueso",
+          "estimulo": "queso"
+        },
+        {
+          "id": "rima2-5",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-conejo"],
+          "explicacion": ["pal-conejo", "pal-espejo", "suenan-igual"],
+          "opciones": ["espejo", "silla"],
+          "correcta": "espejo",
+          "estimulo": "conejo"
+        }
+      ]
+    },
+    {
+      "id": "rimas-3",
+      "grupo": "rimas",
+      "letrero": "Rimas",
+      "nombre": "nombre-rimas",
+      "ejercicios": [
+        {
+          "id": "rima3-1",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-corazon"],
+          "explicacion": ["pal-corazon", "pal-raton", "suenan-igual"],
+          "opciones": ["raton", "mesa", "vaca"],
+          "correcta": "raton",
+          "estimulo": "corazon"
+        },
+        {
+          "id": "rima3-2",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-zapato"],
+          "explicacion": ["pal-zapato", "pal-gato", "suenan-igual"],
+          "opciones": ["gato", "sol", "uva"],
+          "correcta": "gato",
+          "estimulo": "zapato"
+        },
+        {
+          "id": "rima3-3",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-manzana"],
+          "explicacion": ["pal-manzana", "pal-ventana", "suenan-igual"],
+          "opciones": ["ventana", "pez", "oso"],
+          "correcta": "ventana",
+          "estimulo": "manzana"
+        },
+        {
+          "id": "rima3-4",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-jabon"],
+          "explicacion": ["pal-jabon", "pal-boton", "suenan-igual"],
+          "opciones": ["boton", "taza", "rana"],
+          "correcta": "boton",
+          "estimulo": "jabon"
+        },
+        {
+          "id": "rima3-5",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": ["rima-silla"],
+          "explicacion": ["pal-silla", "pal-semilla", "suenan-igual"],
+          "opciones": ["semilla", "pan", "flor"],
+          "correcta": "semilla",
+          "estimulo": "silla"
+        }
+      ]
+    },
+    {
       "id": "sonidos",
       "grupo": "sonidos",
       "letrero": "Sonidos",
@@ -114,6 +230,951 @@
       ]
     },
     {
+      "id": "sonidos-2",
+      "grupo": "sonidos",
+      "letrero": "Sonidos",
+      "nombre": "nombre-sonidos",
+      "ejercicios": [
+        {
+          "id": "sonido2-1",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-m"],
+          "explicacion": ["fon-m", "est-manzana", "pal-manzana"],
+          "opciones": ["manzana", "queso"],
+          "correcta": "manzana"
+        },
+        {
+          "id": "sonido2-2",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-s"],
+          "explicacion": ["fon-s", "est-silla", "pal-silla"],
+          "opciones": ["silla", "vaca"],
+          "correcta": "silla"
+        },
+        {
+          "id": "sonido2-3",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-l"],
+          "explicacion": ["fon-l", "est-leche", "pal-leche"],
+          "opciones": ["leche", "gato"],
+          "correcta": "leche"
+        },
+        {
+          "id": "sonido2-4",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-a"],
+          "explicacion": ["fon-a", "est-arbol", "pal-arbol"],
+          "opciones": ["arbol", "pelota"],
+          "correcta": "arbol"
+        },
+        {
+          "id": "sonido2-5",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-o"],
+          "explicacion": ["fon-o", "est-oruga", "pal-oruga"],
+          "opciones": ["oruga", "campana"],
+          "correcta": "oruga"
+        }
+      ]
+    },
+    {
+      "id": "sonidos-3",
+      "grupo": "sonidos",
+      "letrero": "Sonidos",
+      "nombre": "nombre-sonidos",
+      "ejercicios": [
+        {
+          "id": "sonido3-1",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-l"],
+          "explicacion": ["fon-l", "est-libro", "pal-libro"],
+          "opciones": ["libro", "sopa", "oso"],
+          "correcta": "libro"
+        },
+        {
+          "id": "sonido3-2",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-m"],
+          "explicacion": ["fon-m", "est-mariposa", "pal-mariposa"],
+          "opciones": ["mariposa", "pato", "luna"],
+          "correcta": "mariposa"
+        },
+        {
+          "id": "sonido3-3",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-s"],
+          "explicacion": ["fon-s", "est-sopa", "pal-sopa"],
+          "opciones": ["sopa", "luna", "gato"],
+          "correcta": "sopa"
+        },
+        {
+          "id": "sonido3-4",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-a"],
+          "explicacion": ["fon-a", "est-ajolote", "pal-ajolote"],
+          "opciones": ["ajolote", "queso", "mano"],
+          "correcta": "ajolote"
+        },
+        {
+          "id": "sonido3-5",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": ["empieza-con", "fon-o"],
+          "explicacion": ["fon-o", "est-ojo", "pal-ojo"],
+          "opciones": ["ojo", "uva", "cama"],
+          "correcta": "ojo"
+        }
+      ]
+    },
+    {
+      "id": "letras-1",
+      "grupo": "letras",
+      "letrero": "Letras",
+      "nombre": "nombre-letras",
+      "ejercicios": [
+        {
+          "id": "traza-letra-a",
+          "tipo": "trazar",
+          "habilidad": "trazo-letra",
+          "instruccion": ["trazo-letra-o", "fon-a"],
+          "explicacion": ["trazo-ayuda"],
+          "letra": "a",
+          "trazos": [
+            "M270 175 C250 115 125 115 125 222 C125 325 250 330 270 255",
+            "M270 130 L270 315"
+          ],
+          "cierre": ["fon-a"]
+        },
+        {
+          "id": "traza-letra-e",
+          "tipo": "trazar",
+          "habilidad": "trazo-letra",
+          "instruccion": ["trazo-letra-o", "fon-e"],
+          "explicacion": ["trazo-ayuda"],
+          "letra": "e",
+          "trazos": ["M130 222 L272 222 C272 108 128 108 128 222 C128 325 232 338 275 282"],
+          "cierre": ["fon-e"]
+        },
+        {
+          "id": "traza-letra-i",
+          "tipo": "trazar",
+          "habilidad": "trazo-letra",
+          "instruccion": ["trazo-letra-o", "fon-i"],
+          "explicacion": ["trazo-ayuda"],
+          "letra": "i",
+          "trazos": ["M200 155 L200 320", "M200 70 L200 98"],
+          "cierre": ["fon-i"]
+        },
+        {
+          "id": "traza-letra-o",
+          "tipo": "trazar",
+          "habilidad": "trazo-letra",
+          "instruccion": ["trazo-letra-o", "fon-o"],
+          "explicacion": ["trazo-ayuda"],
+          "letra": "o",
+          "trazos": ["M200 90 A95 110 0 1 0 200 310 A95 110 0 1 0 200 90"],
+          "cierre": ["fon-o"]
+        },
+        {
+          "id": "traza-letra-u",
+          "tipo": "trazar",
+          "habilidad": "trazo-letra",
+          "instruccion": ["trazo-letra-o", "fon-u"],
+          "explicacion": ["trazo-ayuda"],
+          "letra": "u",
+          "trazos": ["M130 130 L130 235 C130 335 270 335 270 235 L270 130", "M270 130 L270 320"],
+          "cierre": ["fon-u"]
+        }
+      ]
+    },
+    {
+      "id": "letras-2",
+      "grupo": "letras",
+      "letrero": "Letras",
+      "nombre": "nombre-letras",
+      "ejercicios": [
+        {
+          "id": "letra2-1",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-a"],
+          "explicacion": ["fon-a"],
+          "opciones": ["a", "u"],
+          "correcta": "a"
+        },
+        {
+          "id": "letra2-2",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-o"],
+          "explicacion": ["fon-o"],
+          "opciones": ["o", "i"],
+          "correcta": "o"
+        },
+        {
+          "id": "letra2-3",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-e"],
+          "explicacion": ["fon-e"],
+          "opciones": ["e", "a"],
+          "correcta": "e"
+        },
+        {
+          "id": "letra2-4",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-i"],
+          "explicacion": ["fon-i"],
+          "opciones": ["i", "o"],
+          "correcta": "i"
+        },
+        {
+          "id": "letra2-5",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-u"],
+          "explicacion": ["fon-u"],
+          "opciones": ["u", "e"],
+          "correcta": "u"
+        }
+      ]
+    },
+    {
+      "id": "letras-3",
+      "grupo": "letras",
+      "letrero": "Letras",
+      "nombre": "nombre-letras",
+      "ejercicios": [
+        {
+          "id": "traza-letra-m",
+          "tipo": "trazar",
+          "habilidad": "trazo-letra",
+          "instruccion": ["trazo-letra-o", "fon-m"],
+          "explicacion": ["trazo-ayuda"],
+          "letra": "m",
+          "trazos": [
+            "M90 130 L90 320",
+            "M90 210 C95 110 200 110 200 210 L200 320",
+            "M200 210 C205 110 310 110 310 210 L310 320"
+          ],
+          "cierre": ["fon-m"]
+        },
+        {
+          "id": "traza-letra-p",
+          "tipo": "trazar",
+          "habilidad": "trazo-letra",
+          "instruccion": ["trazo-letra-o", "fon-p"],
+          "explicacion": ["trazo-ayuda"],
+          "letra": "p",
+          "trazos": [
+            "M135 120 L135 370",
+            "M135 170 C165 95 285 110 285 210 C285 315 165 325 135 250"
+          ],
+          "cierre": ["fon-p"]
+        },
+        {
+          "id": "traza-letra-s",
+          "tipo": "trazar",
+          "habilidad": "trazo-letra",
+          "instruccion": ["trazo-letra-o", "fon-s"],
+          "explicacion": ["trazo-ayuda"],
+          "letra": "s",
+          "trazos": [
+            "M270 150 C235 95 130 110 135 170 C140 225 268 210 268 272 C268 335 155 345 125 285"
+          ],
+          "cierre": ["fon-s"]
+        },
+        {
+          "id": "traza-letra-l",
+          "tipo": "trazar",
+          "habilidad": "trazo-letra",
+          "instruccion": ["trazo-letra-o", "fon-l"],
+          "explicacion": ["trazo-ayuda"],
+          "letra": "l",
+          "trazos": ["M200 40 L200 330"],
+          "cierre": ["fon-l"]
+        },
+        {
+          "id": "letra3-1",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-m"],
+          "explicacion": ["fon-m"],
+          "opciones": ["m", "s"],
+          "correcta": "m"
+        }
+      ]
+    },
+    {
+      "id": "letras-4",
+      "grupo": "letras",
+      "letrero": "Letras",
+      "nombre": "nombre-letras",
+      "ejercicios": [
+        {
+          "id": "letra4-1",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-s"],
+          "explicacion": ["fon-s"],
+          "opciones": ["s", "l", "m"],
+          "correcta": "s"
+        },
+        {
+          "id": "letra4-2",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-l"],
+          "explicacion": ["fon-l"],
+          "opciones": ["l", "p", "s"],
+          "correcta": "l"
+        },
+        {
+          "id": "letra4-3",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-m"],
+          "explicacion": ["fon-m"],
+          "opciones": ["m", "a", "l"],
+          "correcta": "m"
+        },
+        {
+          "id": "letra4-4",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-p"],
+          "explicacion": ["fon-p"],
+          "opciones": ["p", "s", "o"],
+          "correcta": "p"
+        },
+        {
+          "id": "letra4-5",
+          "tipo": "letra",
+          "habilidad": "letra-sonido",
+          "instruccion": ["cual-letra", "fon-a"],
+          "explicacion": ["fon-a"],
+          "opciones": ["a", "m", "e"],
+          "correcta": "a"
+        }
+      ]
+    },
+    {
+      "id": "silabas-1",
+      "grupo": "silabas",
+      "letrero": "Sílabas",
+      "nombre": "nombre-silabas",
+      "ejercicios": [
+        {
+          "id": "silaba1-1",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-gato"],
+          "explicacion": ["sil-ga", "sil-to", "pal-gato"],
+          "estimulo": "gato",
+          "piezas": [
+            {
+              "audio": "sil-ga",
+              "texto": "ga"
+            },
+            {
+              "audio": "sil-to",
+              "texto": "to"
+            }
+          ]
+        },
+        {
+          "id": "silaba1-2",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-luna"],
+          "explicacion": ["sil-lu", "sil-na", "pal-luna"],
+          "estimulo": "luna",
+          "piezas": [
+            {
+              "audio": "sil-lu",
+              "texto": "lu"
+            },
+            {
+              "audio": "sil-na",
+              "texto": "na"
+            }
+          ]
+        },
+        {
+          "id": "silaba1-3",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-mesa"],
+          "explicacion": ["sil-me", "sil-sa", "pal-mesa"],
+          "estimulo": "mesa",
+          "piezas": [
+            {
+              "audio": "sil-me",
+              "texto": "me"
+            },
+            {
+              "audio": "sil-sa",
+              "texto": "sa"
+            }
+          ]
+        },
+        {
+          "id": "silaba1-4",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-pato"],
+          "explicacion": ["sil-pa", "sil-to", "pal-pato"],
+          "estimulo": "pato",
+          "piezas": [
+            {
+              "audio": "sil-pa",
+              "texto": "pa"
+            },
+            {
+              "audio": "sil-to",
+              "texto": "to"
+            }
+          ]
+        },
+        {
+          "id": "silaba1-5",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-casa"],
+          "explicacion": ["sil-ca", "sil-sa", "pal-casa"],
+          "estimulo": "casa",
+          "piezas": [
+            {
+              "audio": "sil-ca",
+              "texto": "ca"
+            },
+            {
+              "audio": "sil-sa",
+              "texto": "sa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silabas-2",
+      "grupo": "silabas",
+      "letrero": "Sílabas",
+      "nombre": "nombre-silabas",
+      "ejercicios": [
+        {
+          "id": "silaba2-1",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-rana"],
+          "explicacion": ["sil-ra", "sil-na", "pal-rana"],
+          "estimulo": "rana",
+          "piezas": [
+            {
+              "audio": "sil-ra",
+              "texto": "ra"
+            },
+            {
+              "audio": "sil-na",
+              "texto": "na"
+            }
+          ],
+          "sobran": [
+            {
+              "audio": "sil-to",
+              "texto": "to"
+            }
+          ]
+        },
+        {
+          "id": "silaba2-2",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-vaca"],
+          "explicacion": ["sil-va", "sil-ca", "pal-vaca"],
+          "estimulo": "vaca",
+          "piezas": [
+            {
+              "audio": "sil-va",
+              "texto": "va"
+            },
+            {
+              "audio": "sil-ca",
+              "texto": "ca"
+            }
+          ],
+          "sobran": [
+            {
+              "audio": "sil-lu",
+              "texto": "lu"
+            }
+          ]
+        },
+        {
+          "id": "silaba2-3",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-bota"],
+          "explicacion": ["sil-bo", "sil-ta", "pal-bota"],
+          "estimulo": "bota",
+          "piezas": [
+            {
+              "audio": "sil-bo",
+              "texto": "bo"
+            },
+            {
+              "audio": "sil-ta",
+              "texto": "ta"
+            }
+          ],
+          "sobran": [
+            {
+              "audio": "sil-me",
+              "texto": "me"
+            }
+          ]
+        },
+        {
+          "id": "silaba2-4",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-sopa"],
+          "explicacion": ["sil-so", "sil-pa", "pal-sopa"],
+          "estimulo": "sopa",
+          "piezas": [
+            {
+              "audio": "sil-so",
+              "texto": "so"
+            },
+            {
+              "audio": "sil-pa",
+              "texto": "pa"
+            }
+          ],
+          "sobran": [
+            {
+              "audio": "sil-na",
+              "texto": "na"
+            }
+          ]
+        },
+        {
+          "id": "silaba2-5",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-cama"],
+          "explicacion": ["sil-ca", "sil-ma", "pal-cama"],
+          "estimulo": "cama",
+          "piezas": [
+            {
+              "audio": "sil-ca",
+              "texto": "ca"
+            },
+            {
+              "audio": "sil-ma",
+              "texto": "ma"
+            }
+          ],
+          "sobran": [
+            {
+              "audio": "sil-pa",
+              "texto": "pa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silabas-3",
+      "grupo": "silabas",
+      "letrero": "Sílabas",
+      "nombre": "nombre-silabas",
+      "ejercicios": [
+        {
+          "id": "silaba3-1",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-zapato"],
+          "explicacion": ["sil-za", "sil-pa", "sil-to", "pal-zapato"],
+          "estimulo": "zapato",
+          "piezas": [
+            {
+              "audio": "sil-za",
+              "texto": "za"
+            },
+            {
+              "audio": "sil-pa",
+              "texto": "pa"
+            },
+            {
+              "audio": "sil-to",
+              "texto": "to"
+            }
+          ]
+        },
+        {
+          "id": "silaba3-2",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-pelota"],
+          "explicacion": ["sil-pe", "sil-lo", "sil-ta", "pal-pelota"],
+          "estimulo": "pelota",
+          "piezas": [
+            {
+              "audio": "sil-pe",
+              "texto": "pe"
+            },
+            {
+              "audio": "sil-lo",
+              "texto": "lo"
+            },
+            {
+              "audio": "sil-ta",
+              "texto": "ta"
+            }
+          ]
+        },
+        {
+          "id": "silaba3-3",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-manzana"],
+          "explicacion": ["sil-man", "sil-za", "sil-na", "pal-manzana"],
+          "estimulo": "manzana",
+          "piezas": [
+            {
+              "audio": "sil-man",
+              "texto": "man"
+            },
+            {
+              "audio": "sil-za",
+              "texto": "za"
+            },
+            {
+              "audio": "sil-na",
+              "texto": "na"
+            }
+          ]
+        },
+        {
+          "id": "silaba3-4",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-conejo"],
+          "explicacion": ["sil-co", "sil-ne", "sil-jo", "pal-conejo"],
+          "estimulo": "conejo",
+          "piezas": [
+            {
+              "audio": "sil-co",
+              "texto": "co"
+            },
+            {
+              "audio": "sil-ne",
+              "texto": "ne"
+            },
+            {
+              "audio": "sil-jo",
+              "texto": "jo"
+            }
+          ]
+        },
+        {
+          "id": "silaba3-5",
+          "tipo": "ordenar",
+          "habilidad": "silabas",
+          "instruccion": ["arma-palabra", "pal-botella"],
+          "explicacion": ["sil-bo", "sil-te", "sil-lla", "pal-botella"],
+          "estimulo": "botella",
+          "piezas": [
+            {
+              "audio": "sil-bo",
+              "texto": "bo"
+            },
+            {
+              "audio": "sil-te",
+              "texto": "te"
+            },
+            {
+              "audio": "sil-lla",
+              "texto": "lla"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palabras-1",
+      "grupo": "palabras",
+      "letrero": "Leer",
+      "nombre": "nombre-palabras",
+      "ejercicios": [
+        {
+          "id": "leer1-1",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-sol"],
+          "explicacion": ["pal-sol"],
+          "estimulo": "sol",
+          "opciones": ["sol", "mesa"],
+          "muestra": "texto",
+          "correcta": "sol"
+        },
+        {
+          "id": "leer1-2",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-luna"],
+          "explicacion": ["sil-lu", "sil-na", "pal-luna"],
+          "estimulo": "luna",
+          "opciones": ["luna", "oso"],
+          "muestra": "texto",
+          "correcta": "luna"
+        },
+        {
+          "id": "leer1-3",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-pato"],
+          "explicacion": ["sil-pa", "sil-to", "pal-pato"],
+          "estimulo": "pato",
+          "opciones": ["pato", "flor"],
+          "muestra": "texto",
+          "correcta": "pato"
+        },
+        {
+          "id": "leer1-4",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-mano"],
+          "explicacion": ["sil-ma", "sil-no", "pal-mano"],
+          "estimulo": "mano",
+          "opciones": ["mano", "uva"],
+          "muestra": "texto",
+          "correcta": "mano"
+        },
+        {
+          "id": "leer1-5",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-pez"],
+          "explicacion": ["pal-pez"],
+          "estimulo": "pez",
+          "opciones": ["pez", "casa"],
+          "muestra": "texto",
+          "correcta": "pez"
+        }
+      ]
+    },
+    {
+      "id": "palabras-2",
+      "grupo": "palabras",
+      "letrero": "Leer",
+      "nombre": "nombre-palabras",
+      "ejercicios": [
+        {
+          "id": "leer2-1",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-mesa"],
+          "explicacion": ["sil-me", "sil-sa", "pal-mesa"],
+          "estimulo": "mesa",
+          "opciones": ["mesa", "mano"],
+          "muestra": "texto",
+          "correcta": "mesa"
+        },
+        {
+          "id": "leer2-2",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-sopa"],
+          "explicacion": ["sil-so", "sil-pa", "pal-sopa"],
+          "estimulo": "sopa",
+          "opciones": ["sopa", "silla"],
+          "muestra": "texto",
+          "correcta": "sopa"
+        },
+        {
+          "id": "leer2-3",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-pan"],
+          "explicacion": ["pal-pan"],
+          "estimulo": "pan",
+          "opciones": ["pan", "pez"],
+          "muestra": "texto",
+          "correcta": "pan"
+        },
+        {
+          "id": "leer2-4",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-luna"],
+          "explicacion": ["sil-lu", "sil-na", "pal-luna"],
+          "estimulo": "luna",
+          "opciones": ["luna", "leche"],
+          "muestra": "texto",
+          "correcta": "luna"
+        },
+        {
+          "id": "leer2-5",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-palabra", "pal-cama"],
+          "explicacion": ["sil-ca", "sil-ma", "pal-cama"],
+          "estimulo": "cama",
+          "opciones": ["cama", "casa"],
+          "muestra": "texto",
+          "correcta": "cama"
+        }
+      ]
+    },
+    {
+      "id": "palabras-3",
+      "grupo": "palabras",
+      "letrero": "Leer",
+      "nombre": "nombre-palabras",
+      "ejercicios": [
+        {
+          "id": "leer3-1",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-o", "sil-so", "pal-oso"],
+          "estimulo": "oso",
+          "estimuloEscrito": true,
+          "opciones": ["oso", "pan"],
+          "muestra": "dibujo",
+          "correcta": "oso"
+        },
+        {
+          "id": "leer3-2",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-u", "sil-va", "pal-uva"],
+          "estimulo": "uva",
+          "estimuloEscrito": true,
+          "opciones": ["uva", "mesa"],
+          "muestra": "dibujo",
+          "correcta": "uva"
+        },
+        {
+          "id": "leer3-3",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-ga", "sil-to", "pal-gato"],
+          "estimulo": "gato",
+          "estimuloEscrito": true,
+          "opciones": ["gato", "sol"],
+          "muestra": "dibujo",
+          "correcta": "gato"
+        },
+        {
+          "id": "leer3-4",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-va", "sil-ca", "pal-vaca"],
+          "estimulo": "vaca",
+          "estimuloEscrito": true,
+          "opciones": ["vaca", "flor"],
+          "muestra": "dibujo",
+          "correcta": "vaca"
+        },
+        {
+          "id": "leer3-5",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-ra", "sil-na", "pal-rana"],
+          "estimulo": "rana",
+          "estimuloEscrito": true,
+          "opciones": ["rana", "luna"],
+          "muestra": "dibujo",
+          "correcta": "rana"
+        }
+      ]
+    },
+    {
+      "id": "palabras-4",
+      "grupo": "palabras",
+      "letrero": "Leer",
+      "nombre": "nombre-palabras",
+      "ejercicios": [
+        {
+          "id": "leer4-1",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-pa", "sil-to", "pal-pato"],
+          "estimulo": "pato",
+          "estimuloEscrito": true,
+          "opciones": ["pato", "gato", "zapato"],
+          "muestra": "dibujo",
+          "correcta": "pato"
+        },
+        {
+          "id": "leer4-2",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-ca", "sil-sa", "pal-casa"],
+          "estimulo": "casa",
+          "estimuloEscrito": true,
+          "opciones": ["casa", "cama", "taza"],
+          "muestra": "dibujo",
+          "correcta": "casa"
+        },
+        {
+          "id": "leer4-3",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-bo", "sil-ta", "pal-bota"],
+          "estimulo": "bota",
+          "estimuloEscrito": true,
+          "opciones": ["bota", "pelota", "boton"],
+          "muestra": "dibujo",
+          "correcta": "bota"
+        },
+        {
+          "id": "leer4-4",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-lu", "sil-na", "pal-luna"],
+          "estimulo": "luna",
+          "estimuloEscrito": true,
+          "opciones": ["luna", "cuna", "uva"],
+          "muestra": "dibujo",
+          "correcta": "luna"
+        },
+        {
+          "id": "leer4-5",
+          "tipo": "elegir",
+          "habilidad": "lectura",
+          "instruccion": ["lee-dibujo"],
+          "explicacion": ["sil-ma", "sil-no", "pal-mano"],
+          "estimulo": "mano",
+          "estimuloEscrito": true,
+          "opciones": ["mano", "manzana", "mesa"],
+          "muestra": "dibujo",
+          "correcta": "mano"
+        }
+      ]
+    },
+    {
       "id": "trazos",
       "grupo": "trazos",
       "letrero": "Trazos",
@@ -161,6 +1222,59 @@
           "letra": "o"
         }
       ]
+    },
+    {
+      "id": "trazos-2",
+      "grupo": "trazos",
+      "letrero": "Trazos",
+      "nombre": "nombre-trazos",
+      "ejercicios": [
+        {
+          "id": "trazo2-zigzag",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": ["trazo-camino"],
+          "explicacion": ["trazo-ayuda"],
+          "trazos": ["M50 290 L125 110 L200 290 L275 110 L350 290"]
+        },
+        {
+          "id": "trazo2-puente",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": ["trazo-camino"],
+          "explicacion": ["trazo-ayuda"],
+          "trazos": ["M60 310 C60 60 340 60 340 310"]
+        },
+        {
+          "id": "trazo2-escalera",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": ["trazo-camino"],
+          "explicacion": ["trazo-ayuda"],
+          "trazos": ["M50 330 L140 330 L140 235 L235 235 L235 140 L330 140 L330 50"]
+        },
+        {
+          "id": "trazo2-gancho",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": ["trazo-camino"],
+          "explicacion": ["trazo-ayuda"],
+          "trazos": ["M110 60 L110 230 C110 350 290 350 290 230 L290 130"]
+        },
+        {
+          "id": "trazo2-espiral",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": ["trazo-camino"],
+          "explicacion": ["trazo-ayuda"],
+          "trazos": [
+            "M205 205 C240 165 275 225 215 255 C140 280 95 200 135 130 C190 50 330 70 345 190 C352 270 310 330 250 345"
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "letrero": "Letras",
+  "nombre": "mundo-letras",
+  "comida": "pescado"
 }

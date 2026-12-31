@@ -1,9 +1,68 @@
 {
+  "cuartos": [
+    {
+      "id": "sala",
+      "nombre": "cuarto-sala",
+      "letrero": "Sala",
+      "desde": 0
+    },
+    {
+      "id": "cocina",
+      "nombre": "cuarto-cocina",
+      "letrero": "Cocina",
+      "desde": 100
+    },
+    {
+      "id": "recamara",
+      "nombre": "cuarto-recamara",
+      "letrero": "Recámara",
+      "desde": 300
+    },
+    {
+      "id": "jardin",
+      "nombre": "cuarto-jardin",
+      "letrero": "Jardín",
+      "desde": 600
+    }
+  ],
+  "comidas": [
+    {
+      "id": "pescado",
+      "letrero": "Pescado",
+      "imagen": "comida/pescado.svg",
+      "ganada": "gana-pescado",
+      "acabada": "acaba-pescado"
+    },
+    {
+      "id": "croquetas",
+      "letrero": "Croquetas",
+      "imagen": "comida/croquetas.svg",
+      "ganada": "gana-croquetas",
+      "acabada": "acaba-croquetas"
+    },
+    {
+      "id": "atun",
+      "letrero": "Atún",
+      "imagen": "comida/atun.svg",
+      "ganada": "gana-atun",
+      "acabada": "acaba-atun"
+    },
+    {
+      "id": "agua-fresca",
+      "letrero": "Agua",
+      "imagen": "comida/agua-fresca.svg",
+      "ganada": "gana-agua-fresca",
+      "acabada": "acaba-agua-fresca"
+    }
+  ],
   "objetos": [
     {
       "id": "cojin-pez",
       "nombre": "obj-cojin",
-      "precio": 40,
+      "cuarto": "sala",
+      "costo": {
+        "puntos": 40
+      },
       "imagen": "muebles/cojin-pez.svg",
       "ancho": 0.15,
       "proporcion": 0.75,
@@ -15,7 +74,10 @@
     {
       "id": "lampara-luna",
       "nombre": "obj-lampara",
-      "precio": 80,
+      "cuarto": "sala",
+      "costo": {
+        "puntos": 80
+      },
       "imagen": "muebles/lampara-luna.svg",
       "ancho": 0.064,
       "proporcion": 1.25,
@@ -28,13 +90,392 @@
     {
       "id": "cuadro-estambre",
       "nombre": "obj-cuadro",
-      "precio": 120,
+      "cuarto": "sala",
+      "costo": {
+        "puntos": 120
+      },
       "imagen": "muebles/cuadro-estambre.svg",
       "ancho": 0.13,
       "proporcion": 1,
       "zona": {
         "x": [0.7, 0.85],
         "y": [0.59, 0.61]
+      }
+    },
+    {
+      "id": "sillon",
+      "nombre": "obj-sillon",
+      "cuarto": "sala",
+      "costo": {
+        "puntos": 100
+      },
+      "imagen": "muebles/sillon.svg",
+      "ancho": 0.3,
+      "proporcion": 0.633,
+      "zona": {
+        "x": [0.18, 0.82],
+        "y": [0.72, 0.95]
+      }
+    },
+    {
+      "id": "rascador",
+      "nombre": "obj-rascador",
+      "cuarto": "sala",
+      "costo": {
+        "puntos": 150
+      },
+      "imagen": "muebles/rascador.svg",
+      "ancho": 0.17,
+      "proporcion": 1.5,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.72, 0.95]
+      }
+    },
+    {
+      "id": "librero",
+      "nombre": "obj-librero",
+      "cuarto": "sala",
+      "costo": {
+        "puntos": 130
+      },
+      "imagen": "muebles/librero.svg",
+      "ancho": 0.17,
+      "proporcion": 1.4,
+      "zona": {
+        "x": [0.66, 0.86],
+        "y": [0.7, 0.8]
+      }
+    },
+    {
+      "id": "pinata",
+      "nombre": "obj-pinata",
+      "cuarto": "sala",
+      "costo": {
+        "puntos": 60
+      },
+      "imagen": "muebles/pinata.svg",
+      "ancho": 0.11,
+      "proporcion": 1.2,
+      "zona": {
+        "x": [0.1, 0.9],
+        "y": [0.24, 0.3]
+      }
+    },
+    {
+      "id": "trofeo",
+      "nombre": "obj-trofeo",
+      "cuarto": "sala",
+      "costo": {
+        "corazones": 5
+      },
+      "imagen": "muebles/trofeo.svg",
+      "ancho": 0.075,
+      "proporcion": 1.214,
+      "zona": {
+        "x": [0.675, 0.86],
+        "y": [0.147, 0.147]
+      },
+      "repisas": [0.147, 0.322]
+    },
+    {
+      "id": "retrato",
+      "nombre": "obj-retrato",
+      "cuarto": "sala",
+      "costo": {
+        "corazones": 60
+      },
+      "imagen": "muebles/retrato.svg",
+      "ancho": 0.11,
+      "proporcion": 1.1,
+      "zona": {
+        "x": [0.68, 0.86],
+        "y": [0.56, 0.6]
+      }
+    },
+    {
+      "id": "plato-miau",
+      "nombre": "obj-plato-miau",
+      "cuarto": "cocina",
+      "costo": {
+        "puntos": 30
+      },
+      "imagen": "muebles/plato-miau.svg",
+      "ancho": 0.12,
+      "proporcion": 0.5,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.76, 0.96]
+      }
+    },
+    {
+      "id": "frutero",
+      "nombre": "obj-frutero",
+      "cuarto": "cocina",
+      "costo": {
+        "puntos": 40
+      },
+      "imagen": "muebles/frutero.svg",
+      "ancho": 0.11,
+      "proporcion": 0.75,
+      "zona": {
+        "x": [0.51, 0.82],
+        "y": [0.292, 0.292]
+      }
+    },
+    {
+      "id": "nopalito",
+      "nombre": "obj-nopalito",
+      "cuarto": "cocina",
+      "costo": {
+        "puntos": 50
+      },
+      "imagen": "muebles/nopalito.svg",
+      "ancho": 0.09,
+      "proporcion": 1.333,
+      "zona": {
+        "x": [0.51, 0.82],
+        "y": [0.292, 0.292]
+      }
+    },
+    {
+      "id": "mesa-cocina",
+      "nombre": "obj-mesa-cocina",
+      "cuarto": "cocina",
+      "costo": {
+        "puntos": 80
+      },
+      "imagen": "muebles/mesa-cocina.svg",
+      "ancho": 0.32,
+      "proporcion": 0.679,
+      "zona": {
+        "x": [0.2, 0.8],
+        "y": [0.76, 0.96]
+      }
+    },
+    {
+      "id": "estufa",
+      "nombre": "obj-estufa",
+      "cuarto": "cocina",
+      "costo": {
+        "puntos": 100
+      },
+      "imagen": "muebles/estufa.svg",
+      "ancho": 0.19,
+      "proporcion": 1.222,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.72, 0.8]
+      }
+    },
+    {
+      "id": "refri",
+      "nombre": "obj-refri",
+      "cuarto": "cocina",
+      "costo": {
+        "puntos": 130
+      },
+      "imagen": "muebles/refri.svg",
+      "ancho": 0.19,
+      "proporcion": 1.647,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.72, 0.8]
+      }
+    },
+    {
+      "id": "pastel",
+      "nombre": "obj-pastel",
+      "cuarto": "cocina",
+      "costo": {
+        "corazones": 12
+      },
+      "imagen": "muebles/pastel.svg",
+      "ancho": 0.13,
+      "proporcion": 0.944,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.76, 0.96]
+      }
+    },
+    {
+      "id": "tapete-estrella",
+      "nombre": "obj-tapete-estrella",
+      "cuarto": "recamara",
+      "costo": {
+        "puntos": 40
+      },
+      "imagen": "muebles/tapete-estrella.svg",
+      "ancho": 0.32,
+      "proporcion": 0.344,
+      "zona": {
+        "x": [0.2, 0.8],
+        "y": [0.82, 0.96]
+      }
+    },
+    {
+      "id": "peluche",
+      "nombre": "obj-peluche",
+      "cuarto": "recamara",
+      "costo": {
+        "puntos": 50
+      },
+      "imagen": "muebles/peluche.svg",
+      "ancho": 0.12,
+      "proporcion": 1.176,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.76, 0.96]
+      }
+    },
+    {
+      "id": "cama-gato",
+      "nombre": "obj-cama-gato",
+      "cuarto": "recamara",
+      "costo": {
+        "puntos": 70
+      },
+      "imagen": "muebles/cama-gato.svg",
+      "ancho": 0.22,
+      "proporcion": 0.577,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.76, 0.96]
+      }
+    },
+    {
+      "id": "movil",
+      "nombre": "obj-movil",
+      "cuarto": "recamara",
+      "costo": {
+        "puntos": 90
+      },
+      "imagen": "muebles/movil.svg",
+      "ancho": 0.15,
+      "proporcion": 0.909,
+      "zona": {
+        "x": [0.1, 0.62],
+        "y": [0.3, 0.36]
+      }
+    },
+    {
+      "id": "cofre",
+      "nombre": "obj-cofre",
+      "cuarto": "recamara",
+      "costo": {
+        "puntos": 100
+      },
+      "imagen": "muebles/cofre.svg",
+      "ancho": 0.18,
+      "proporcion": 0.773,
+      "zona": {
+        "x": [0.42, 0.88],
+        "y": [0.76, 0.94]
+      }
+    },
+    {
+      "id": "guirnalda",
+      "nombre": "obj-guirnalda",
+      "cuarto": "recamara",
+      "costo": {
+        "corazones": 24
+      },
+      "imagen": "muebles/guirnalda.svg",
+      "ancho": 0.4,
+      "proporcion": 0.286,
+      "zona": {
+        "x": [0.24, 0.5],
+        "y": [0.16, 0.3]
+      }
+    },
+    {
+      "id": "flores",
+      "nombre": "obj-flores",
+      "cuarto": "jardin",
+      "costo": {
+        "puntos": 40
+      },
+      "imagen": "muebles/flores.svg",
+      "ancho": 0.17,
+      "proporcion": 0.636,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.7, 0.96]
+      }
+    },
+    {
+      "id": "limonero",
+      "nombre": "obj-limonero",
+      "cuarto": "jardin",
+      "costo": {
+        "puntos": 90
+      },
+      "imagen": "muebles/limonero.svg",
+      "ancho": 0.22,
+      "proporcion": 1.273,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.7, 0.94]
+      }
+    },
+    {
+      "id": "fuente",
+      "nombre": "obj-fuente",
+      "cuarto": "jardin",
+      "costo": {
+        "puntos": 120
+      },
+      "imagen": "muebles/fuente.svg",
+      "ancho": 0.2,
+      "proporcion": 1,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.72, 0.95]
+      }
+    },
+    {
+      "id": "columpio",
+      "nombre": "obj-columpio",
+      "cuarto": "jardin",
+      "costo": {
+        "puntos": 150
+      },
+      "imagen": "muebles/columpio.svg",
+      "ancho": 0.26,
+      "proporcion": 0.962,
+      "zona": {
+        "x": [0.15, 0.85],
+        "y": [0.74, 0.95]
+      }
+    },
+    {
+      "id": "casa-gato",
+      "nombre": "obj-casa-gato",
+      "cuarto": "jardin",
+      "costo": {
+        "puntos": 160
+      },
+      "imagen": "muebles/casa-gato.svg",
+      "ancho": 0.24,
+      "proporcion": 0.917,
+      "zona": {
+        "x": [0.12, 0.88],
+        "y": [0.72, 0.95]
+      }
+    },
+    {
+      "id": "papalote",
+      "nombre": "obj-papalote",
+      "cuarto": "jardin",
+      "costo": {
+        "corazones": 40
+      },
+      "imagen": "muebles/papalote.svg",
+      "ancho": 0.12,
+      "proporcion": 1.2,
+      "zona": {
+        "x": [0.1, 0.9],
+        "y": [0.3, 0.5]
       }
     }
   ]
