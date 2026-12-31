@@ -16,7 +16,16 @@ for (const ancho of [960, 1280, 1920, 2560]) {
   await sharp("recursos/fondos/casa.png")
     .resize(ancho)
     .webp({ quality: 78, effort: 5 })
-    .toFile(`public/img/fondos/casa-${ancho}.webp`);
+    .toFile(`public/img/fondos/sala-${ancho}.webp`);
+}
+for (const archivo of await readdir("recursos/cuartos")) {
+  const nombre = archivo.replace(/\.\w+$/, "");
+  for (const ancho of [960, 1280, 1920, 2560]) {
+    await sharp(`recursos/cuartos/${archivo}`, { density: 144 })
+      .resize(ancho)
+      .webp({ quality: 80, effort: 5 })
+      .toFile(`public/img/fondos/${nombre}-${ancho}.webp`);
+  }
 }
 await cp("recursos/iconos", "public/img/iconos", { recursive: true });
 console.log("Imágenes listas en public/img/");
