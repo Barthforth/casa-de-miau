@@ -10,7 +10,7 @@
 - Progreso solo en la tableta (IndexedDB). Las actualizaciones no lo borran.
 - Zonas táctiles de 128 px CSS como mínimo. Animación solo como retroalimentación, con `transform` y `opacity`.
 - Miau nunca pasa de 200 px CSS de alto.
-- Se prueba en 1280x800, 1280x854, sus versiones verticales y 960x600.
+- Se prueba en 1280x800, 1280x854, sus versiones verticales 960x600 y 416x873. En un celular los botones miden al menos 92 px.
 - En este repositorio se habla de «Perfil 1», «Perfil 2» y niveles. Ningún dato real.
 
 ## Enfoques considerados
@@ -28,12 +28,23 @@
 - Total ganado: suma de puntos, nunca baja. Saldo: se obtiene recorriendo el historial por fecha.
 - Al unir historiales, un objeto repetido se cobra una vez y el saldo no baja de 0.
 
+## Juegos y niveles
+- Cuatro mundos; cada juego tiene de 1 a 4 niveles. El primero siempre usa 2 opciones y los demás hasta 3.
+- Un nivel se supera con 2 estrellas, o tras 3 vueltas para que nadie se atore. Con todo superado, toca el que lleva más tiempo sin jugarse.
+- Ordenar y clasificar: cada dos tropiezos cuentan como un intento. Memorama: voltear de más no es un error, siempre da 10.
+
+## Miau y la casa
+- Terminar una ronda que dio puntos da una comida, distinta en cada mundo. Así conviene variar.
+- El antojo cambia cada día en orden fijo, sin azar: vale 2 corazones; lo demás, 1.
+- Los corazones nunca bajan y traen regalos con metas fijas. Miau no pasa hambre, no enferma y no reclama ausencias.
+- Los cuartos se abren con el total ganado, no con el saldo: gastar nunca cierra una puerta.
+
 ## Fases
-1. Dos perfiles, Lenguajes con «escuchar y elegir» y trazado, 15 ejercicios, números del 1 al 10, 3 objetos, instalación.
-2. Diagnóstico, dificultad adaptable, más mundos, casa completa y álbum, bloques de tiempo.
+1. Dos perfiles, cuatro mundos por niveles, casa con cuatro cuartos, dar de comer a Miau e instalación.
+2. Diagnóstico, dificultad adaptable, álbum, bloques de tiempo.
 3. Zona de adultos completa, pasar progreso y revisión en ambas tabletas.
 
 ## Por revisar
 - Vigencia oficial de los programas sintéticos de la SEP para 2026-2027.
 - Fonemas: ninguno se da por bueno sin aprobación humana (`aprobado` en `contenido/voces.json`).
-- Licencia de las imágenes: confirmar que la herramienta de origen permite publicarlas.
+- Relación de los mundos nuevos con los programas de la SEP (`revisarSEP`).

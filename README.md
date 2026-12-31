@@ -4,16 +4,20 @@ App educativa familiar y gratuita para avanzar en lectura y escritura con juegos
 
 | | |
 |---|---|
-| ![Mapa de juegos](docs/capturas/2-mapa.webp) | ![Juego de rimas](docs/capturas/3-rimas.webp) |
-| ![Trazado con el dedo](docs/capturas/7-trazo.webp) | ![La casa](docs/capturas/11-comprado.webp) |
+| ![Mapa con los cuatro mundos](docs/capturas/mapa.webp) | ![Armar una palabra con sílabas](docs/capturas/silabas.webp) |
+| ![Dar de comer a Miau](docs/capturas/comer.webp) | ![La casa decorada](docs/capturas/casa.webp) |
 
 *Las capturas usan datos ficticios.*
 
 ## Qué incluye hoy (fase 1)
 - Dos perfiles, cada uno con sus puntos y su casa.
-- 15 ejercicios de Lenguajes: rimas, sonido inicial y trazado.
-- 20 ejercicios de números del 1 al 10: contar tocando y trazar.
-- Tres objetos para decorar.
+- 223 ejercicios en 48 rondas cortas, por niveles:
+  - **Letras** (95): rimas, sonidos, letras, sílabas, primeras palabras y trazos.
+  - **Números** (60): contar, trazar, sumar, comparar, figuras y series.
+  - **Naturaleza** (31): animales, cómo crecen, México, adivinanzas y memorama.
+  - **Vida diaria** (37): emociones, rutinas, orden, colores y memorama.
+- Dar de comer a Miau: la comida se gana jugando y sus corazones traen regalos. Miau nunca pasa hambre ni se pone triste si no se juega.
+- Una casa con sala, cocina, recámara y jardín, y 28 objetos para decorar.
 - Uso sin internet después de la primera carga completa.
 - Respaldo del progreso en un archivo.
 
@@ -44,4 +48,4 @@ npm run build && npm run e2e
 - El [diseño](docs/superpowers/specs/2026-12-31-casa-de-miau-design.md) explica las reglas de puntos y de guardado.
 
 ## Licencias y créditos
-Código MIT; contenido CC BY 4.0; ilustraciones CC BY-NC-SA 4.0. Detalles en [LICENCIAS.md](LICENCIAS.md).
+Proyecto sin fines de lucro. Código MIT; contenido CC BY 4.0; ilustraciones CC BY-NC-SA 4.0. Miau, la sala y los stickers se crearon con ChatGPT. Detalles en [LICENCIAS.md](LICENCIAS.md).
