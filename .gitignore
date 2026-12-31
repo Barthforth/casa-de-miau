@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.local
+# Datos privados y respaldos
+notas-personales/
+privado/
+*.respaldo.json
+respaldos/
+# Fotos: solo se guarda el manifiesto
+fotos-descargadas/
+public/fotos/
+revision/
+# Generados
+public/img/
+dev-dist/
+test-results/
+playwright-report/
+capturas/
+*.log
+.DS_Store
+Thumbs.db
