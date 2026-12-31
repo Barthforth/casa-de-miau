@@ -1,7 +1,7 @@
 """Genera los audios de contenido/voces.json con Kokoro (licencia Apache 2.0).
 
 Uso: python -X utf8 scripts/audio/generar.py CARPETA_MODELO FFMPEG [--fonemas CARPETA]
-Requiere: pip install kokoro-onnx, y en CARPETA_MODELO los archivos
+Requiere: pip install kokoro-onnx pyworld, y en CARPETA_MODELO los archivos
 kokoro-v1.0.onnx y voices-v1.0.bin publicados por kokoro-onnx.
 
 Las frases y palabras van a public/audio/. Con --fonemas crea tres versiones de
@@ -15,11 +15,11 @@ import wave
 from pathlib import Path
 
 import numpy as np
+import pyworld
 from kokoro_onnx import Kokoro
 
 modelo, ffmpeg = Path(sys.argv[1]), sys.argv[2]
 kokoro = Kokoro(str(modelo / "kokoro-v1.0.onnx"), str(modelo / "voices-v1.0.bin"))
-# Uso opcional: --solo palabra|frase
 VOZ, IDIOMA, HZ = "ef_dora", "es-419", 24000
 CUADRO = HZ // 100
 
@@ -75,73 +75,97 @@ def tramo_mas_largo(marcas):
     return mejor
 
 
-def cortar(x, a, b, orilla=2):
-    return x[(a + orilla) * CUADRO: max(a + orilla + 4, b - orilla) * CUADRO]
+# Palabras de donde sale cada sonido, para ofrecer tres versiones.
+ORIGEN = {
+    "a": ("Abeja.", "Avión.", "Agua."), "e": ("Enero.", "Elote.", "Eso."),
+    "i": ("Isla.", "Iguana.", "Imán."), "o": ("Oso.", "Olla.", "Ojo."),
+    "u": ("Uva.", "Uno.", "Uña."), "m": ("Mesa.", "Mano.", "Mono."),
+    "s": ("Sol.", "Sapo.", "Suma."), "l": ("Luna.", "Lobo.", "Lana."),
+}
+MS = 5  # duración de cada cuadro del analizador
 
 
-def alargar_aire(x, seg):
-    """Extiende /s/ superponiendo trozos al azar del mismo ruido."""
-    azar = np.random.default_rng(7)
-    n = min(len(x), int(0.04 * HZ))
-    ventana = np.hanning(n)
-    y = np.zeros(int(seg * HZ) + n)
-    for i in range(0, len(y) - n, n // 2):
-        j = azar.integers(0, len(x) - n + 1)
-        y[i:i + n] += x[j:j + n] * ventana
-    return y
+def analizar(texto):
+    """Separa la voz en tono, timbre y aire, y ubica el sonido inicial de la palabra."""
+    x = palabra(texto).astype(np.float64)
+    f0, t = pyworld.harvest(x, HZ, frame_period=MS)
+    timbre = pyworld.cheaptrick(x, f0, t, HZ)
+    aire = pyworld.d4c(x, f0, t, HZ)
+    db = 10 * np.log10(timbre + 1e-12)
+    frec = np.linspace(0, HZ / 2, db.shape[1])
+    nivel = db[:, (frec > 80) & (frec < 8000)].mean(1)
+    inicio = int(np.flatnonzero(nivel > nivel.max() - 32)[0])
+    cambio = np.zeros(len(db))
+    for i in range(4, len(db) - 4):
+        salto = db[i + 1:i + 5].mean(0) - db[i - 4:i].mean(0)
+        cambio[i] = np.sqrt((salto[: db.shape[1] * 2 // 3] ** 2).mean())
+    desde = inicio + 60 // MS
+    fin = desde + int(np.argmax(cambio[desde: inicio + 155 // MS]))
+    return f0, timbre, aire, inicio + 25 // MS, fin - 15 // MS
 
 
-def alargar_voz(x, seg):
-    """Extiende un sonido con voz repitiendo su centro, alineado a la vibración."""
-    y = x.copy()
-    n = int(0.02 * HZ)
-    base = x[len(x) // 5: len(x) * 4 // 5]
-    while len(y) < seg * HZ and len(base) > 3 * n:
-        cola = y[-n:]
-        parecido = [np.dot(cola, base[j:j + n]) / (np.linalg.norm(base[j:j + n]) + 1e-9)
-                    for j in range(0, len(base) // 2)]
-        j = int(np.argmax(parecido))
-        t = np.linspace(0, 1, n)
-        union = cola * (1 - t) + base[j:j + n] * t
-        y = np.concatenate([y[:-n], union, base[j + n:]])
-    return y[: int(seg * HZ)] if len(y) > seg * HZ else y
+def vaiven(a, b, n):
+    """Recorre ida y vuelta, despacio, los cuadros estables: así no suena a repetición."""
+    fase = np.linspace(0, max(1, round(n * MS / 450)), n)
+    return a + (b - 1 - a) * (0.5 - 0.5 * np.cos(np.pi * fase))
+
+
+def tomar(matriz, posicion):
+    i = np.floor(posicion).astype(int)
+    j = np.minimum(i + 1, len(matriz) - 1)
+    p = (posicion - i)[:, None]
+    return np.exp((1 - p) * np.log(matriz[i] + 1e-16) + p * np.log(matriz[j] + 1e-16))
+
+
+def sonido(texto, seg, con_voz=True):
+    """El sonido inicial de una palabra real, sostenido con tono y volumen naturales."""
+    _, timbre, aire, a, b = analizar(texto)
+    n = int(seg * 1000 / MS)
+    pos = vaiven(a, b, n)
+    azar = np.random.default_rng(3)
+    temblor = np.convolve(azar.normal(0, 1, n + 24), np.hanning(25) / np.hanning(25).sum(), "valid")
+    t = np.linspace(0, 1, n)
+    f0 = (176 + 10 * np.sin(np.pi * t) - 14 * t) * (1 + 0.012 * temblor) if con_voz else np.zeros(n)
+    x = pyworld.synthesize(np.ascontiguousarray(f0), tomar(timbre, pos), tomar(aire, pos), HZ, MS)
+    t = np.linspace(0, 1, len(x))
+    return x * np.minimum(1, t * seg / 0.09) ** 0.7 * np.minimum(1, (1 - t) * seg / 0.22)
+
+
+def alargada(texto, seg=0.75, con_voz=True):
+    """La palabra completa con su primer sonido estirado: «lllluna»."""
+    f0, timbre, aire, a, b = analizar(texto)
+    n = int(seg * 1000 / MS)
+    pos = np.concatenate([np.arange(a), np.linspace(a, b - 1, n), np.arange(b, len(f0))])
+    entero = np.round(pos).astype(int)
+    tono = f0[entero]
+    if con_voz:
+        medio = np.median(f0[a:b + 10][f0[a:b + 10] > 0])
+        tono[a:a + n] = np.linspace(medio * 1.04, medio, n)
+    timbre = tomar(timbre, pos)
+    # Al inicio, /l/ y /m/ suenan bajito: se acercan al volumen de la vocal.
+    energia_db = 10 * np.log10(timbre.sum(1) + 1e-12)
+    falta = np.clip(np.max(energia_db) - 7 - np.median(energia_db[a:a + n]), 0, 14)
+    subir = np.zeros(len(pos))
+    subir[a:a + n] = falta
+    subir = np.convolve(np.pad(subir, 6, "edge"), np.ones(13) / 13, "valid")
+    timbre = timbre * 10 ** (subir[:, None] / 10)
+    return pyworld.synthesize(np.ascontiguousarray(tono), np.ascontiguousarray(timbre),
+                              tomar(aire, pos), HZ, MS)
 
 
 def candidatos(ipa):
-    for nombre, velocidad in (("A", 0.7), ("B", 0.62), ("C", 0.85)):
-        if ipa in "aeiou":
-            x = decir(f"ˈ{ipa}ː.", velocidad, is_phonemes=True)
-            e = energia(x)
-            pico = int(np.argmax(e))
-            a = b = pico
-            while a > 0 and e[a - 1] > 0.6 * e[pico]:
-                a -= 1
-            while b < len(e) - 1 and e[b + 1] > 0.45 * e[pico]:
-                b += 1
-            yield nombre, alargar_voz(cortar(x, a, b + 1, 1), 0.35)
-        elif ipa == "s":
-            vocal = {"A": "a", "B": "e", "C": "i"}[nombre]
-            x = decir(f"ˈ{vocal}sːːː{vocal}.", velocidad, is_phonemes=True)
-            a, b = tramo_mas_largo(centros(x) > 5000)
-            yield nombre, alargar_aire(cortar(x, a, b, 1), 0.55)
-        elif ipa == "p":
-            # Silencio, explosión y apenas el inicio de la vocal: no se puede sostener.
-            x = decir("ˈapˈa.", 0.7, is_phonemes=True)
-            e = energia(x)
-            medio = range(len(e) // 5, len(e) * 3 // 4)
-            hueco = min(medio, key=lambda i: e[i])
-            golpe = next(i for i in range(hueco, len(e)) if e[i] > 3 * e[hueco] + 0.004)
-            ms = {"A": 45, "B": 70, "C": 95}[nombre]
+    if ipa == "p":
+        # Silencio, explosión y apenas el inicio de la vocal: no se puede sostener.
+        x = decir("ˈapˈa.", 0.7, is_phonemes=True)
+        e = energia(x)
+        medio = range(len(e) // 5, len(e) * 3 // 4)
+        hueco = min(medio, key=lambda i: e[i])
+        golpe = next(i for i in range(hueco, len(e)) if e[i] > 3 * e[hueco] + 0.004)
+        for nombre, ms in (("A", 45), ("B", 70), ("C", 95)):
             yield nombre, x[max(0, golpe - 1) * CUADRO:][: int(ms / 1000 * HZ)]
-        else:
-            vocal = {"A": "a", "B": "a", "C": "e"}[nombre]
-            x = decir(f"ˈ{vocal}{ipa}ːːː{vocal}.", velocidad, is_phonemes=True)
-            e, c = energia(x), centros(x)[: len(energia(x))]
-            e = e[: len(c)]
-            vocal1 = int(np.argmax(e[: len(e) // 2]))
-            zona = np.arange(len(c)) > vocal1
-            a, b = tramo_mas_largo(zona & (c < 560) & (e > 0.012))
-            yield nombre, alargar_voz(cortar(x, a, b), 0.5)
+        return
+    for nombre, texto in zip("ABC", ORIGEN[ipa]):
+        yield nombre, sonido(texto, 0.75 if ipa in "aeiou" else 1.2, ipa != "s")
 
 
 def guardar(x, destino, volumen=0.8):
@@ -172,12 +196,16 @@ if "--fonemas" in sys.argv:
             guardar(x, carpeta / f"{v['id']}-{nombre}.ogg")
             print(v["id"], nombre, f"{len(x) / HZ * 1000:.0f} ms, centro {np.median(centros(x)) if len(x) > 3 * CUADRO else 0:.0f} Hz")
 else:
+    # --solo filtra por tipo o por el principio del ID: --solo num-
     solo = sys.argv[sys.argv.index("--solo") + 1] if "--solo" in sys.argv else None
     for v in voces:
-        if solo and v["tipo"] != solo:
+        if solo and v["tipo"] != solo and not v["id"].startswith(solo):
             continue
         if v["tipo"] == "palabra":
             guardar(palabra(v["texto"]), Path("public/audio") / f"{v['id']}.ogg")
         elif v["tipo"] == "frase":
             guardar(recortar(decir(v["texto"], 0.88)), Path("public/audio") / f"{v['id']}.ogg")
+        elif v["tipo"] == "alargada":
+            guardar(alargada(v["palabra"], con_voz=not v["palabra"].startswith("S")),
+                    Path("public/audio") / f"{v['id']}.ogg")
     print("Frases y palabras listas")

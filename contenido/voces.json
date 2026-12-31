@@ -504,6 +504,161 @@
       "ipa": "l",
       "texto": "/l/",
       "aprobado": false
+    },
+    {
+      "id": "nombre-contar",
+      "tipo": "frase",
+      "texto": "Jugar a contar."
+    },
+    {
+      "id": "nombre-numeros",
+      "tipo": "frase",
+      "texto": "Dibujar números."
+    },
+    {
+      "id": "cuantos-hay",
+      "tipo": "frase",
+      "texto": "¿Cuántos hay? Tócalos para contar."
+    },
+    {
+      "id": "contamos",
+      "tipo": "frase",
+      "texto": "Casi. Vamos a contar juntos."
+    },
+    {
+      "id": "pista-numero",
+      "tipo": "frase",
+      "texto": "Yo te ayudo. Es este número."
+    },
+    {
+      "id": "trazo-num-1",
+      "tipo": "frase",
+      "texto": "Dibuja el número uno."
+    },
+    {
+      "id": "num-1",
+      "tipo": "palabra",
+      "texto": "Uno."
+    },
+    {
+      "id": "trazo-num-2",
+      "tipo": "frase",
+      "texto": "Dibuja el número dos."
+    },
+    {
+      "id": "num-2",
+      "tipo": "palabra",
+      "texto": "Dos."
+    },
+    {
+      "id": "trazo-num-3",
+      "tipo": "frase",
+      "texto": "Dibuja el número tres."
+    },
+    {
+      "id": "num-3",
+      "tipo": "palabra",
+      "texto": "Tres."
+    },
+    {
+      "id": "trazo-num-4",
+      "tipo": "frase",
+      "texto": "Dibuja el número cuatro."
+    },
+    {
+      "id": "num-4",
+      "tipo": "palabra",
+      "texto": "Cuatro."
+    },
+    {
+      "id": "trazo-num-5",
+      "tipo": "frase",
+      "texto": "Dibuja el número cinco."
+    },
+    {
+      "id": "num-5",
+      "tipo": "palabra",
+      "texto": "Cinco."
+    },
+    {
+      "id": "trazo-num-6",
+      "tipo": "frase",
+      "texto": "Dibuja el número seis."
+    },
+    {
+      "id": "num-6",
+      "tipo": "palabra",
+      "texto": "Seis."
+    },
+    {
+      "id": "trazo-num-7",
+      "tipo": "frase",
+      "texto": "Dibuja el número siete."
+    },
+    {
+      "id": "num-7",
+      "tipo": "palabra",
+      "texto": "Siete."
+    },
+    {
+      "id": "trazo-num-8",
+      "tipo": "frase",
+      "texto": "Dibuja el número ocho."
+    },
+    {
+      "id": "num-8",
+      "tipo": "palabra",
+      "texto": "Ocho."
+    },
+    {
+      "id": "trazo-num-9",
+      "tipo": "frase",
+      "texto": "Dibuja el número nueve."
+    },
+    {
+      "id": "num-9",
+      "tipo": "palabra",
+      "texto": "Nueve."
+    },
+    {
+      "id": "trazo-num-10",
+      "tipo": "frase",
+      "texto": "Dibuja el número diez."
+    },
+    {
+      "id": "num-10",
+      "tipo": "palabra",
+      "texto": "Diez."
+    },
+    {
+      "id": "est-abeja",
+      "tipo": "alargada",
+      "texto": "Aaabeja.",
+      "palabra": "Abeja."
+    },
+    {
+      "id": "est-oso",
+      "tipo": "alargada",
+      "texto": "Oooso.",
+      "palabra": "Oso."
+    },
+    {
+      "id": "est-mesa",
+      "tipo": "alargada",
+      "texto": "Mmmesa.",
+      "palabra": "Mesa."
+    },
+    {
+      "id": "est-sol",
+      "tipo": "alargada",
+      "texto": "Sssol.",
+      "palabra": "Sol."
+    },
+    {
+      "id": "est-luna",
+      "tipo": "alargada",
+      "texto": "Llluna.",
+      "palabra": "Luna."
     }
   ]
 }
