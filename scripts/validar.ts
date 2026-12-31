@@ -34,10 +34,22 @@ export function validarContenido(): { errores: string[]; pendientes: string[] } 
   };
 
   const ejercicios = mundo.rondas.flatMap((r) => r.ejercicios);
-  repetidos("ejercicios", ejercicios.map((e) => e.id));
-  repetidos("voces", voces.map((v) => v.id));
-  repetidos("palabras", palabras.map((p) => p.id));
-  repetidos("fotos", fotos.map((f) => f.palabra));
+  repetidos(
+    "ejercicios",
+    ejercicios.map((e) => e.id),
+  );
+  repetidos(
+    "voces",
+    voces.map((v) => v.id),
+  );
+  repetidos(
+    "palabras",
+    palabras.map((p) => p.id),
+  );
+  repetidos(
+    "fotos",
+    fotos.map((f) => f.palabra),
+  );
   for (const r of mundo.rondas) audio(r.nombre, r.id);
   for (const e of ejercicios) {
     for (const a of [...e.instruccion, ...e.explicacion]) audio(a, e.id);

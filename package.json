@@ -5,12 +5,14 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "vite",
     "imagenes": "node scripts/imagenes.mjs",
     "fotos:buscar": "node scripts/fotos-buscar.mjs",
+    "revision": "node scripts/revision.ts",
+    "revision:aplicar": "node scripts/aplicar-revision.ts",
     "fotos": "node scripts/fotos-descargar.mjs",
     "contenido": "node scripts/validar-contenido.ts",
     "preparar": "npm run contenido && npm run imagenes && npm run fotos",

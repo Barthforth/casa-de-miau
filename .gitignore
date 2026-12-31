@@ -6,13 +6,13 @@ dist/
 *.local
 # Datos privados y respaldos
 notas-personales/
-privado/
+/privado/
 *.respaldo.json
 respaldos/
 # Fotos: solo se guarda el manifiesto
 fotos-descargadas/
 public/fotos/
-revision/
+/revision/
 # Generados
 public/img/
 dev-dist/
@@ -22,3 +22,4 @@ capturas/
 *.log
 .DS_Store
 Thumbs.db
+.claude/

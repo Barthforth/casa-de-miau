@@ -13,7 +13,9 @@ for (const carpeta of ["mascota", "stickers"]) {
 }
 await mkdir("public/img/fondos", { recursive: true });
 for (const ancho of [960, 1280, 1920, 2560]) {
-  await sharp("recursos/fondos/casa.png").resize(ancho).webp({ quality: 78, effort: 5 })
+  await sharp("recursos/fondos/casa.png")
+    .resize(ancho)
+    .webp({ quality: 78, effort: 5 })
     .toFile(`public/img/fondos/casa-${ancho}.webp`);
 }
 await cp("recursos/iconos", "public/img/iconos", { recursive: true });
