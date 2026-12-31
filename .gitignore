@@ -18,7 +18,7 @@ public/img/
 dev-dist/
 test-results/
 playwright-report/
-capturas/
+/capturas/
 *.log
 .DS_Store
 Thumbs.db
