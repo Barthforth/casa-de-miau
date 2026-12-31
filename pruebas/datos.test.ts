@@ -1,5 +1,6 @@
 import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { calcularEstado } from "../src/dominio/historial.ts";
 import type { DatosEvento } from "../src/dominio/tipos.ts";
 
 const acierto: DatosEvento = {
@@ -35,6 +36,13 @@ describe("guardado", () => {
     vi.resetModules();
     const otraVez = await import("../src/datos/almacen.ts");
     expect(await otraVez.leerEventos("perfil-1")).toHaveLength(1);
+  });
+
+  it("si el reloj se atrasa, gastar sigue contando después de ganar", async () => {
+    const compra: DatosEvento = { tipo: "compra", objeto: "cojin", precio: 10 };
+    await datos.agregarEvento("perfil-1", acierto, new Date(2030, 0, 2));
+    await datos.agregarEvento("perfil-1", compra, new Date(2030, 0, 1));
+    expect(calcularEstado(await datos.leerEventos("perfil-1")).saldo).toBe(0);
   });
 
   it("restaura un respaldo dos veces sin duplicar", async () => {

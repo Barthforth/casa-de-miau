@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { calcularEstado, combinar } from "../src/dominio/historial.ts";
+import { antojoDe, corazonesPor, esMio, proximoRegalo } from "../src/dominio/miau.ts";
 import { diaLocal, estrellas, puntosPorIntento, yaDioPuntos } from "../src/dominio/puntos.ts";
-import { reprogramar, rondaQueToca } from "../src/dominio/ronda.ts";
+import { nivelHecho, reprogramar, rondaQueToca } from "../src/dominio/ronda.ts";
 import type { DatosEvento, Evento } from "../src/dominio/tipos.ts";
 import { avanzarTrazo, interpolar } from "../src/dominio/trazo.ts";
 
@@ -114,9 +115,56 @@ describe("trazado", () => {
   });
 });
 
-it("alterna las rondas que comparten botón", () => {
-  const grupo: [{ id: string }, { id: string }] = [{ id: "a" }, { id: "b" }];
-  expect(rondaQueToca(grupo, {}).id).toBe("a");
-  expect(rondaQueToca(grupo, { a: 10 }).id).toBe("b");
-  expect(rondaQueToca(grupo, { a: 10, b: 20 }).id).toBe("a");
+describe("niveles", () => {
+  const niveles: [{ id: string }, { id: string }] = [{ id: "a" }, { id: "b" }];
+  const nada = { estrellas: {}, veces: {}, ultimaVez: {} };
+  it("avanza con 2 estrellas y se queda con 1", () => {
+    expect(rondaQueToca(niveles, nada).id).toBe("a");
+    expect(rondaQueToca(niveles, { ...nada, estrellas: { a: 1 }, veces: { a: 1 } }).id).toBe("a");
+    expect(rondaQueToca(niveles, { ...nada, estrellas: { a: 2 }, veces: { a: 1 } }).id).toBe("b");
+  });
+  it("nadie se atora: tras 3 vueltas pasa al siguiente", () => {
+    expect(nivelHecho({ ...nada, estrellas: { a: 1 }, veces: { a: 3 } }, "a")).toBe(true);
+  });
+  it("con todo hecho, toca el que lleva más tiempo sin jugarse", () => {
+    const todo = { estrellas: { a: 3, b: 3 }, veces: { a: 1, b: 1 }, ultimaVez: { a: 20, b: 10 } };
+    expect(rondaQueToca(niveles, todo).id).toBe("b");
+  });
+});
+
+describe("Miau", () => {
+  const comidas = ["pescado", "croquetas", "atun", "agua-fresca"];
+  const ronda = (comida?: string) =>
+    evento({ tipo: "ronda", ronda: "r", estrellas: 3, ...(comida && { comida }) });
+  const comer = (comida: string, corazones: 1 | 2) => evento({ tipo: "comer", comida, corazones });
+
+  it("pide algo distinto cada día, sin azar", () => {
+    const dias = ["2030-01-01", "2030-01-02", "2030-01-03", "2030-01-04"];
+    expect(new Set(dias.map((d) => antojoDe(d, comidas))).size).toBe(4);
+    expect(antojoDe("2030-01-05", comidas)).toBe(antojoDe("2030-01-01", comidas));
+  });
+  it("da 2 corazones por el antojo y 1 por lo demás", () => {
+    expect(corazonesPor("atun", "atun")).toBe(2);
+    expect(corazonesPor("pescado", "atun")).toBe(1);
+  });
+  it("la comida se gana jugando y se gasta al darla", () => {
+    const e = calcularEstado([ronda("atun"), ronda("atun"), ronda(), comer("atun", 2)]);
+    expect(e.comida.atun).toBe(1);
+    expect(e.corazones).toBe(2);
+  });
+  it("si dos tabletas dieron la misma comida, no queda en negativo", () => {
+    const e = calcularEstado([ronda("atun"), comer("atun", 1), comer("atun", 1)]);
+    expect(e.comida.atun ?? 0).toBeGreaterThanOrEqual(0);
+  });
+  it("los regalos llegan en orden y no se pierden", () => {
+    const cosas = [
+      { id: "pastel", costo: { corazones: 12 } },
+      { id: "trofeo", costo: { corazones: 5 } },
+      { id: "cojin", costo: { puntos: 40 } },
+    ];
+    expect(proximoRegalo(cosas, 0)?.objeto.id).toBe("trofeo");
+    expect(proximoRegalo(cosas, 5)?.objeto.id).toBe("pastel");
+    expect(proximoRegalo(cosas, 12)).toBeUndefined();
+    expect(cosas.map((c) => esMio(c, { objetos: [], corazones: 5 }))).toEqual([false, true, false]);
+  });
 });
