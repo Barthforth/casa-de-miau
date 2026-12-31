@@ -755,3 +755,51 @@ progress::-webkit-progress-value {
 .resuelta .escuchar {
   visibility: hidden;
 }
+
+/* Pantallas angostas, como un celular: todo cabe, aunque más pequeño. */
+@media (max-width: 700px) {
+  .contar {
+    --celda: 64px;
+    gap: 28px;
+  }
+  .grupo {
+    justify-content: center;
+  }
+  .contable {
+    padding: 4px;
+  }
+  .cuenta-numero {
+    min-width: 34px;
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .contar .opciones {
+    flex-direction: column;
+  }
+  .escena:has(.contar) .miau {
+    display: none;
+  }
+  .opciones {
+    gap: 12px;
+  }
+  .opcion {
+    width: calc(50vw - 20px);
+  }
+  .avance-ronda {
+    gap: 5px;
+  }
+  .avance-ronda i {
+    width: 14px;
+    height: 14px;
+    border-width: 3px;
+  }
+  .pantalla.casa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalogo {
+    gap: 8px;
+  }
+  .articulo {
+    min-width: 0;
+  }
+}
