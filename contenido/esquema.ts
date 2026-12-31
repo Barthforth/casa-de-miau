@@ -19,6 +19,15 @@ export const esquemaEjercicio = z.discriminatedUnion("tipo", [
     tipo: z.literal("trazar"),
     letra: z.string().length(1).optional(),
     trazos: z.array(z.string().startsWith("M")).min(1),
+    /** Lo que se dice al terminar, después de felicitar. */
+    cierre: audios.optional(),
+  }),
+  z.object({
+    ...comun,
+    tipo: z.literal("contar"),
+    objeto: id,
+    cantidad: z.number().int().min(1).max(10),
+    opciones: z.array(z.number().int().min(1).max(10)).min(2).max(3),
   }),
 ]);
 
@@ -27,7 +36,14 @@ export const esquemaMundo = z.object({
   /** true mientras falte confirmar la relación con el plan vigente de la SEP. */
   revisarSEP: z.boolean(),
   rondas: z.array(
-    z.object({ id, nombre: id, ejercicios: z.array(esquemaEjercicio).min(5).max(8) }),
+    z.object({
+      id,
+      /** Las rondas del mismo grupo comparten un botón del mapa y se alternan. */
+      grupo: id,
+      letrero: z.string(),
+      nombre: id,
+      ejercicios: z.array(esquemaEjercicio).min(5).max(8),
+    }),
   ),
 });
 
@@ -61,6 +77,8 @@ export const esquemaVoces = z.object({
     z.discriminatedUnion("tipo", [
       z.object({ id, tipo: z.literal("frase"), texto: z.string() }),
       z.object({ id, tipo: z.literal("palabra"), texto: z.string() }),
+      /** Una palabra con su primer sonido estirado. */
+      z.object({ id, tipo: z.literal("alargada"), texto: z.string(), palabra: z.string() }),
       z.object({
         id,
         tipo: z.literal("fonema"),
@@ -91,6 +109,7 @@ export const esquemaFotos = z.object({
 });
 
 export type Ejercicio = z.infer<typeof esquemaEjercicio>;
+export type RondaDatos = z.infer<typeof esquemaMundo>["rondas"][number];
 export type Mundo = z.infer<typeof esquemaMundo>;
 export type Palabra = z.infer<typeof esquemaPalabras>["palabras"][number];
 export type Objeto = z.infer<typeof esquemaObjetos>["objetos"][number];

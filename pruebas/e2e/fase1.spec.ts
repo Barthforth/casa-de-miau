@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import type { Mundo } from "../../contenido/esquema.ts";
 
-const mundo = JSON.parse(readFileSync("contenido/lenguajes.json", "utf8")) as Mundo;
+const rondas = ["lenguajes", "numeros"].flatMap(
+  (m) => (JSON.parse(readFileSync(`contenido/${m}.json`, "utf8")) as Mundo).rondas,
+);
 const palabras = JSON.parse(readFileSync("contenido/palabras.json", "utf8")).palabras as {
   id: string;
   texto: string;
@@ -28,7 +30,7 @@ const opcion = (page: Page, id: string) =>
 /** Recorre con el dedo los puntos del camino, usando la geometría real. */
 async function trazar(page: Page) {
   const puntos = await page.locator(".lienzo").evaluate((svg) => {
-    const camino = svg.querySelector("path.camino") as SVGPathElement;
+    const camino = svg.querySelector("path.camino:not(.hecho)") as SVGPathElement;
     const m = camino.getScreenCTM() as DOMMatrix;
     const largo = camino.getTotalLength();
     return Array.from({ length: 50 }, (_, i) => {
@@ -44,9 +46,11 @@ async function trazar(page: Page) {
 }
 async function jugarPerfecto(page: Page, n: number, boton: string) {
   await page.getByRole("button", { name: boton }).click();
-  for (const e of mundo.rondas[n]?.ejercicios ?? []) {
+  for (const e of rondas[n]?.ejercicios ?? []) {
     if (e.tipo === "elegir") await opcion(page, e.correcta).click();
-    else await trazar(page);
+    else if (e.tipo === "contar")
+      await page.getByRole("button", { name: `Número ${e.cantidad}`, exact: true }).click();
+    else for (const _ of e.trazos) await trazar(page);
     await page.getByRole("button", { name: "Siguiente" }).click();
   }
 }
@@ -63,6 +67,12 @@ async function revisarPantalla(page: Page) {
       if (c.left < 0 || c.top < 0 || c.right > innerWidth + 1 || c.bottom > innerHeight + 1)
         mal.push(`${quien} se sale: ${[c.left, c.top, c.right, c.bottom].map(Math.round)}`);
     }
+    for (const d of document.querySelectorAll(".dibujo > *, .tarjeta .cifra, .tarjeta .imagen")) {
+      const c = d.getBoundingClientRect();
+      const b = (d.closest("button") as HTMLElement).getBoundingClientRect();
+      if (c.left < b.left || c.right > b.right || c.top < b.top || c.bottom > b.bottom)
+        mal.push(`${d.closest("button")?.getAttribute("aria-label")}: el dibujo se sale`);
+    }
     for (const m of document.querySelectorAll(".miau"))
       if (m.getBoundingClientRect().height > 200.5) mal.push("Miau pasa de 200 px");
     return mal;
@@ -74,6 +84,7 @@ for (const [nombre, viewport] of Object.entries(tamanos)) {
   test.describe(nombre, () => {
     test.use({ viewport });
     test("todas las pantallas caben", async ({ page }) => {
+      test.slow();
       const foto = async (pantalla: string) => {
         await page.waitForTimeout(500);
         await page.screenshot({ path: `capturas/${nombre}-${pantalla}.png` });
@@ -98,6 +109,22 @@ for (const [nombre, viewport] of Object.entries(tamanos)) {
       await page.getByRole("button", { name: "Trazos" }).click();
       await foto("7-trazo");
       await page.getByRole("button", { name: "Salir al mapa" }).click();
+      await page.getByRole("button", { name: "Contar" }).click();
+      await page.getByRole("button", { name: "Contar Pato 1" }).click();
+      await foto("12-contar");
+      await page.getByRole("button", { name: "Salir al mapa" }).click();
+      await jugarPerfecto(page, 3, "Contar");
+      await page.getByRole("button", { name: "Ir al mapa" }).click();
+      await foto("13-mapa-alternado");
+      await page.getByRole("button", { name: "Contar 6 a 10" }).click();
+      for (const e of rondas[4]?.ejercicios ?? []) {
+        if (e.tipo !== "contar") continue;
+        if (e.cantidad === 10) await foto("14-contar-diez");
+        await page.getByRole("button", { name: `Número ${e.cantidad}`, exact: true }).click();
+        if (e.cantidad === 10) await foto("15-diez-acierto");
+        await page.getByRole("button", { name: "Siguiente" }).click();
+      }
+      await page.getByRole("button", { name: "Ir al mapa" }).click();
       await jugarPerfecto(page, 2, "Trazos");
       await foto("8-fin");
       await page.getByRole("button", { name: "Ir a tu casa" }).click();
@@ -141,6 +168,43 @@ test("puntos, repaso, doble toque y compra", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Perfil flor" }).click();
   await expect(page.locator(".saldo")).toHaveText("0");
+});
+
+test("contar: tocar cuenta en orden y fallar cuenta en voz alta", async ({ page }) => {
+  await entrar(page);
+  await page.getByRole("button", { name: "Contar" }).click();
+  await page.getByRole("button", { name: "Contar Pato 2" }).click();
+  await page.getByRole("button", { name: "Contar Pato 1" }).click();
+  await page.getByRole("button", { name: "Contar Pato 1" }).click();
+  await expect(page.locator(".cuenta-numero")).toHaveText(["2", "1"]);
+  await page.getByRole("button", { name: "Número 4", exact: true }).click();
+  await expect(page.locator(".cuenta-numero")).toHaveText(["1", "2"]);
+  await page.getByRole("button", { name: "Número 2", exact: true }).click();
+  await page.getByRole("button", { name: "Salir al mapa" }).click();
+  await expect(page.locator(".saldo")).toHaveText("6");
+});
+
+test("los diez números se pueden trazar", async ({ page }) => {
+  test.slow();
+  await entrar(page);
+  for (const [n, fotos] of [
+    [5, [4, 5]],
+    [6, [8, 9, 10]],
+  ] as const) {
+    await page.getByRole("button", { name: "Números" }).click();
+    for (const e of rondas[n]?.ejercicios ?? []) {
+      if (e.tipo !== "trazar") continue;
+      const numero = Number(e.id.slice(7));
+      await page.waitForTimeout(100);
+      await page.screenshot({ path: `capturas/numero-${numero}.png` });
+      for (const _ of e.trazos) await trazar(page);
+      if ((fotos as readonly number[]).includes(numero))
+        await page.screenshot({ path: `capturas/numero-${numero}-hecho.png` });
+      await page.getByRole("button", { name: "Siguiente" }).click();
+    }
+    await expect(page.locator(".ganados")).toHaveText("+50");
+    await page.getByRole("button", { name: "Ir al mapa" }).click();
+  }
 });
 
 test("lo fallado vuelve al final y nunca resta", async ({ page }) => {

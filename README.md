@@ -11,7 +11,8 @@ App educativa familiar y gratuita para avanzar en lectura y escritura con juegos
 
 ## Qué incluye hoy (fase 1)
 - Dos perfiles, cada uno con sus puntos y su casa.
-- 15 ejercicios: rimas, sonido inicial y trazado.
+- 15 ejercicios de Lenguajes: rimas, sonido inicial y trazado.
+- 20 ejercicios de números del 1 al 10: contar tocando y trazar.
 - Tres objetos para decorar.
 - Uso sin internet después de la primera carga completa.
 - Respaldo del progreso en un archivo.

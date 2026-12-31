@@ -13,7 +13,8 @@ const leer = (f: string): unknown => JSON.parse(readFileSync(`contenido/${f}.jso
 export function validarContenido(): { errores: string[]; pendientes: string[] } {
   const errores: string[] = [];
   const pendientes: string[] = [];
-  const mundo = esquemaMundo.parse(leer("lenguajes"));
+  const mundos = ["lenguajes", "numeros"].map((m) => esquemaMundo.parse(leer(m)));
+  const rondas = mundos.flatMap((m) => m.rondas);
   const { palabras } = esquemaPalabras.parse(leer("palabras"));
   const { objetos } = esquemaObjetos.parse(leer("objetos"));
   const { voces } = esquemaVoces.parse(leer("voces"));
@@ -33,7 +34,7 @@ export function validarContenido(): { errores: string[]; pendientes: string[] } 
       errores.push(`${nombre}: «${id}» está repetido`);
   };
 
-  const ejercicios = mundo.rondas.flatMap((r) => r.ejercicios);
+  const ejercicios = rondas.flatMap((r) => r.ejercicios);
   repetidos(
     "ejercicios",
     ejercicios.map((e) => e.id),
@@ -50,9 +51,20 @@ export function validarContenido(): { errores: string[]; pendientes: string[] } 
     "fotos",
     fotos.map((f) => f.palabra),
   );
-  for (const r of mundo.rondas) audio(r.nombre, r.id);
+  repetidos(
+    "rondas",
+    rondas.map((r) => r.id),
+  );
+  for (const r of rondas) audio(r.nombre, r.id);
   for (const e of ejercicios) {
     for (const a of [...e.instruccion, ...e.explicacion]) audio(a, e.id);
+    if (e.tipo === "trazar") for (const a of e.cierre ?? []) audio(a, e.id);
+    if (e.tipo === "contar") {
+      palabra(e.objeto, e.id);
+      if (!e.opciones.includes(e.cantidad)) errores.push(`${e.id}: la cantidad no es una opción`);
+      repetidos(e.id, e.opciones.map(String));
+      for (const n of e.opciones) audio(`num-${n}`, e.id);
+    }
     if (e.tipo !== "elegir") continue;
     if (!e.opciones.includes(e.correcta)) errores.push(`${e.id}: la correcta no es una opción`);
     repetidos(e.id, e.opciones);
@@ -68,6 +80,7 @@ export function validarContenido(): { errores: string[]; pendientes: string[] } 
     if (v.tipo === "fonema" && !v.aprobado) pendientes.push(`fonema ${v.texto} sin aprobar`);
   }
   for (const f of fotos) palabra(f.palabra, "fotos");
-  if (mundo.revisarSEP) pendientes.push("relación con el plan de la SEP sin confirmar");
+  if (mundos.some((m) => m.revisarSEP))
+    pendientes.push("relación con el plan de la SEP sin confirmar");
   return { errores, pendientes };
 }

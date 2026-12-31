@@ -35,4 +35,6 @@ export interface Estado {
   posiciones: Record<string, { x: number; y: number }>;
   /** Mejor resultado por ronda. */
   estrellas: Record<string, number>;
+  /** Cuándo se terminó cada ronda por última vez. */
+  ultimaVez: Record<string, number>;
 }

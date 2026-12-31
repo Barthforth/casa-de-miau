@@ -1,12 +1,12 @@
-import { useMemo } from "react";
+import { type ReactNode, useMemo } from "react";
 import type { Ejercicio } from "../../contenido/esquema.ts";
 import { Altavoz, Mano, Oido, Palomita } from "../componentes/Iconos.tsx";
 import { ImagenPalabra } from "../componentes/Piezas.tsx";
 import { palabra } from "../contenido.ts";
 import { mezclar } from "../dominio/ronda.ts";
 
-interface Props {
-  ejercicio: Extract<Ejercicio, { tipo: "elegir" }>;
+export interface PropsOpciones {
+  opciones: readonly string[];
   /** Opción que se está nombrando en voz alta. */
   nombrada: string | undefined;
   fallada: string | undefined;
@@ -20,7 +20,54 @@ interface Props {
 export const useOpciones = (opciones: readonly string[]) =>
   useMemo(() => mezclar(opciones), [opciones]);
 
-export function Elegir(p: Props & { opciones: readonly string[] }) {
+/** Tarjeta para responder, con su propio botón para escucharla. */
+export function Opcion(
+  p: PropsOpciones & {
+    id: string;
+    nombre: string;
+    audio: string;
+    correcta: boolean;
+    children: ReactNode;
+  },
+) {
+  const clases = ["opcion"];
+  if (p.nombrada === p.id) clases.push("nombrada");
+  if (p.fallada === p.id) clases.push("fallada");
+  if (p.resuelto && p.correcta) clases.push("acertada");
+  return (
+    <div className={clases.join(" ")}>
+      <button
+        type="button"
+        className="tarjeta"
+        aria-label={p.nombre}
+        disabled={p.resuelto}
+        onClick={() => p.alElegir(p.id)}
+      >
+        {p.children}
+        {p.resuelto && p.correcta && (
+          <span className="marca">
+            <Palomita />
+          </span>
+        )}
+        {p.conPista && !p.resuelto && p.correcta && (
+          <span className="marca pista">
+            <Mano />
+          </span>
+        )}
+      </button>
+      <button
+        type="button"
+        className="boton escuchar"
+        aria-label={`Escuchar ${p.nombre}`}
+        onClick={() => p.alEscuchar([p.audio])}
+      >
+        <Altavoz />
+      </button>
+    </div>
+  );
+}
+
+export function Elegir(p: PropsOpciones & { ejercicio: Extract<Ejercicio, { tipo: "elegir" }> }) {
   const { ejercicio } = p;
   const estimulo = ejercicio.estimulo;
   return (
@@ -37,45 +84,19 @@ export function Elegir(p: Props & { opciones: readonly string[] }) {
         {estimulo && <span className="texto">{palabra(estimulo).texto}</span>}
       </button>
       <div className="opciones">
-        {p.opciones.map((id) => {
-          const correcta = id === ejercicio.correcta;
-          const clases = ["opcion"];
-          if (p.nombrada === id) clases.push("nombrada");
-          if (p.fallada === id) clases.push("fallada");
-          if (p.resuelto && correcta) clases.push("acertada");
-          return (
-            <div className={clases.join(" ")} key={id}>
-              <button
-                type="button"
-                className="tarjeta"
-                aria-label={palabra(id).texto}
-                disabled={p.resuelto}
-                onClick={() => p.alElegir(id)}
-              >
-                <ImagenPalabra id={id} />
-                <span className="texto">{palabra(id).texto}</span>
-                {p.resuelto && correcta && (
-                  <span className="marca">
-                    <Palomita />
-                  </span>
-                )}
-                {p.conPista && !p.resuelto && correcta && (
-                  <span className="marca pista">
-                    <Mano />
-                  </span>
-                )}
-              </button>
-              <button
-                type="button"
-                className="boton escuchar"
-                aria-label={`Escuchar ${palabra(id).texto}`}
-                onClick={() => p.alEscuchar([`pal-${id}`])}
-              >
-                <Altavoz />
-              </button>
-            </div>
-          );
-        })}
+        {p.opciones.map((id) => (
+          <Opcion
+            key={id}
+            {...p}
+            id={id}
+            nombre={palabra(id).texto}
+            audio={`pal-${id}`}
+            correcta={id === ejercicio.correcta}
+          >
+            <ImagenPalabra id={id} />
+            <span className="texto">{palabra(id).texto}</span>
+          </Opcion>
+        ))}
       </div>
     </div>
   );

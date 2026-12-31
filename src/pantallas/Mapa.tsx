@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { RondaDatos } from "../../contenido/esquema.ts";
 import { useVoz } from "../audio/useVoz.ts";
 import { Casita, Estrella, Oido } from "../componentes/Iconos.tsx";
 import {
@@ -9,7 +10,8 @@ import {
   Miau,
   Saldo,
 } from "../componentes/Piezas.tsx";
-import { lenguajes, publico } from "../contenido.ts";
+import { publico, rondas } from "../contenido.ts";
+import { rondaQueToca } from "../dominio/ronda.ts";
 import type { Estado, PerfilId } from "../dominio/tipos.ts";
 
 const dibujos: Record<string, ReactNode> = {
@@ -26,8 +28,18 @@ const dibujos: Record<string, ReactNode> = {
     </>
   ),
   trazos: <Miau pose="escribiendo" />,
+  contar: (
+    <>
+      <ImagenPalabra id="pez" />
+      <span className="cifra">1</span>
+    </>
+  ),
+  numeros: <span className="cifra">123</span>,
 };
-const letreros: Record<string, string> = { rimas: "Rimas", sonidos: "Sonidos", trazos: "Trazos" };
+const grupos = Object.values(Object.groupBy(rondas, (r) => r.grupo)) as [
+  RondaDatos,
+  ...RondaDatos[],
+][];
 
 export function Mapa(p: {
   perfil: PerfilId;
@@ -36,7 +48,8 @@ export function Mapa(p: {
   alIrCasa: () => void;
   alSalir: () => void;
 }) {
-  const audios = [p.perfil, "mapa", ...lenguajes.rondas.map((r) => r.nombre), "nombre-casa"];
+  const turnos = grupos.map((g) => rondaQueToca(g, p.estado.ultimaVez));
+  const audios = [p.perfil, "mapa", ...turnos.map((r) => r.nombre), "nombre-casa"];
   const { sonando, repetir } = useVoz(audios);
   const nombrada = (audio: string) => (audios[sonando] === audio ? "nombrada" : "");
   return (
@@ -49,15 +62,15 @@ export function Mapa(p: {
         <BotonRepetir alTocar={repetir} />
       </header>
       <section className="estaciones">
-        {lenguajes.rondas.map((r) => (
+        {turnos.map((r) => (
           <Boton
-            key={r.id}
-            nombre={letreros[r.id] ?? r.id}
+            key={r.grupo}
+            nombre={r.letrero}
             clase={`estacion ${nombrada(r.nombre)}`}
             alTocar={() => p.alJugar(r.id)}
           >
-            <span className="dibujo">{dibujos[r.id]}</span>
-            <span className="texto">{letreros[r.id]}</span>
+            <span className="dibujo">{dibujos[r.grupo]}</span>
+            <span className="texto">{r.letrero}</span>
             <span className="estrellas">
               {[1, 2, 3].map((n) => (
                 <Estrella key={n} llena={(p.estado.estrellas[r.id] ?? 0) >= n} />

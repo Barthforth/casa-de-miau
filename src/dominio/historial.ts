@@ -18,7 +18,14 @@ export function combinar(a: readonly Evento[], b: readonly Evento[]): Evento[] {
  * saldo se queda en 0: no se arrastra una deuda.
  */
 export function calcularEstado(eventos: readonly Evento[]): Estado {
-  const estado: Estado = { total: 0, saldo: 0, objetos: [], posiciones: {}, estrellas: {} };
+  const estado: Estado = {
+    total: 0,
+    saldo: 0,
+    objetos: [],
+    posiciones: {},
+    estrellas: {},
+    ultimaVez: {},
+  };
   for (const e of [...eventos].sort(porFecha)) {
     switch (e.tipo) {
       case "ejercicio":
@@ -36,6 +43,7 @@ export function calcularEstado(eventos: readonly Evento[]): Estado {
         break;
       case "ronda":
         estado.estrellas[e.ronda] = Math.max(estado.estrellas[e.ronda] ?? 0, e.estrellas);
+        estado.ultimaVez[e.ronda] = e.fecha;
         break;
     }
   }

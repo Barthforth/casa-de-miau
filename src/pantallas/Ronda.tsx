@@ -1,11 +1,12 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import type { Ejercicio } from "../../contenido/esquema.ts";
+import { Contar } from "../actividades/Contar.tsx";
 import { Elegir, useOpciones } from "../actividades/Elegir.tsx";
 import { Trazar } from "../actividades/Trazar.tsx";
 import { useVoz } from "../audio/useVoz.ts";
 import { Atras, Siguiente } from "../componentes/Iconos.tsx";
 import { Boton, BotonRepetir, Miau, type Pose } from "../componentes/Piezas.tsx";
-import { lenguajes } from "../contenido.ts";
+import { rondas } from "../contenido.ts";
 import type { Progreso } from "../datos/useProgreso.ts";
 import { estrellas, puntosPorIntento } from "../dominio/puntos.ts";
 import { reprogramar } from "../dominio/ronda.ts";
@@ -27,7 +28,7 @@ export function Ronda(p: {
   alTerminar: (r: Resultado) => void;
   alSalir: () => void;
 }) {
-  const ronda = lenguajes.rondas.find((r) => r.id === p.ronda) ?? lenguajes.rondas[0];
+  const ronda = rondas.find((r) => r.id === p.ronda) ?? rondas[0];
   const ejercicios = ronda?.ejercicios ?? [];
   const [cola, setCola] = useState(() => ejercicios.map((e) => e.id));
   const [turno, setTurno] = useState(0);
@@ -78,6 +79,18 @@ export function Ronda(p: {
 }
 
 const pausa = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** Reúne lo que cambia entre elegir una palabra y elegir un número. */
+function respuestas(e: Ejercicio) {
+  if (e.tipo === "elegir") return { opciones: e.opciones, correcta: e.correcta, voz: "pal-" };
+  if (e.tipo === "contar")
+    return { opciones: e.opciones.map(String), correcta: String(e.cantidad), voz: "num-" };
+  return { opciones: [], correcta: undefined, voz: "" };
+}
+function cierreDe(e: Ejercicio): string[] {
+  if (e.tipo === "elegir") return e.explicacion;
+  if (e.tipo === "contar") return [`num-${e.cantidad}`];
+  return e.cierre ?? [];
+}
 const felicitaciones = ["bien-1", "bien-2", "bien-3"];
 
 function Turno(p: {
@@ -88,13 +101,15 @@ function Turno(p: {
   alSalir: () => void;
 }) {
   const { ejercicio } = p;
-  const opciones = useOpciones(ejercicio.tipo === "elegir" ? ejercicio.opciones : []);
+  const datos = useMemo(() => respuestas(ejercicio), [ejercicio]);
+  const { correcta, voz } = datos;
+  const opciones = useOpciones(datos.opciones);
   const instruccion = useMemo(
-    () => [...ejercicio.instruccion, ...opciones.map((o) => `pal-${o}`)],
-    [ejercicio, opciones],
+    () => [...ejercicio.instruccion, ...opciones.map((o) => `${voz}${o}`)],
+    [ejercicio, opciones, voz],
   );
   const { sonando, repetir, hablar } = useVoz(instruccion);
-  const [diciendo, setDiciendo] = useState<"instruccion" | "ayuda">("instruccion");
+  const [diciendo, setDiciendo] = useState<"instruccion" | "ayuda" | "cuenta">("instruccion");
   const [errores, setErrores] = useState(0);
   const [fallada, setFallada] = useState<string>();
   const [resuelto, setResuelto] = useState(false);
@@ -116,10 +131,9 @@ function Turno(p: {
     setFallada(undefined);
     p.alResolver({ intentos: errores + 1, conPista });
     const bien = felicitaciones[p.avance.hechos % felicitaciones.length] as string;
-    const cierre = ejercicio.tipo === "elegir" ? ejercicio.explicacion : [];
     setDiciendo("ayuda");
     // Si el audio falla, la celebración dura lo suficiente para verse.
-    void Promise.all([hablar([bien, ...cierre]), pausa(1500)]).then(([completo]) => {
+    void Promise.all([hablar([bien, ...cierreDe(ejercicio)]), pausa(1500)]).then(([completo]) => {
       if (completo) seguir();
     });
   };
@@ -129,8 +143,8 @@ function Turno(p: {
   const alCompletar = useCallback(() => reciente.current(), []);
 
   const elegir = (opcion: string) => {
-    if (ejercicio.tipo !== "elegir" || cerrado.current) return;
-    if (opcion === ejercicio.correcta) {
+    if (!correcta || cerrado.current) return;
+    if (opcion === correcta) {
       acertar();
       return;
     }
@@ -141,10 +155,20 @@ function Turno(p: {
     const total = errores + 1;
     setErrores(total);
     setFallada(opcion);
+    if (ejercicio.tipo === "contar") {
+      // La explicación es la cuenta: el audio n va junto con el dibujo n.
+      setDiciendo("cuenta");
+      void hablar(["contamos", ...ejercicio.explicacion]).then((completo) => {
+        if (!completo || total < 2) return;
+        setDiciendo("ayuda");
+        void hablar(["pista-numero", `num-${correcta}`]);
+      });
+      return;
+    }
     setDiciendo("ayuda");
     void hablar(
       total >= 2
-        ? ["pista", `pal-${ejercicio.correcta}`, ...ejercicio.explicacion]
+        ? ["pista", `pal-${correcta}`, ...ejercicio.explicacion]
         : ["casi", ...ejercicio.explicacion],
     );
   };
@@ -156,10 +180,20 @@ function Turno(p: {
   const hablando = sonando >= 0;
   let pose: Pose = hablando ? "escuchando" : "pensando";
   if (resuelto) pose = "celebrando";
-  else if (hablando && diciendo === "ayuda" && errores > 0) pose = "animando";
+  else if (hablando && diciendo !== "instruccion" && errores > 0) pose = "animando";
   else if (ejercicio.tipo === "trazar") pose = "escribiendo";
   const nombrada =
     diciendo === "instruccion" ? opciones[sonando - ejercicio.instruccion.length] : undefined;
+
+  const deOpciones = {
+    opciones,
+    nombrada,
+    fallada,
+    resuelto,
+    conPista,
+    alElegir: elegir,
+    alEscuchar: escuchar,
+  };
 
   return (
     <main className="pantalla ronda">
@@ -190,15 +224,12 @@ function Turno(p: {
       <section className="escena">
         <Miau pose={pose} />
         {ejercicio.tipo === "elegir" ? (
-          <Elegir
+          <Elegir ejercicio={ejercicio} {...deOpciones} />
+        ) : ejercicio.tipo === "contar" ? (
+          <Contar
             ejercicio={ejercicio}
-            opciones={opciones}
-            nombrada={nombrada}
-            fallada={fallada}
-            resuelto={resuelto}
-            conPista={conPista}
-            alElegir={elegir}
-            alEscuchar={escuchar}
+            contados={diciendo === "cuenta" ? Math.max(0, sonando) : 0}
+            {...deOpciones}
           />
         ) : (
           <Trazar

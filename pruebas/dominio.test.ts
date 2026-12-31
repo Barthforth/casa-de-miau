@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calcularEstado, combinar } from "../src/dominio/historial.ts";
 import { diaLocal, estrellas, puntosPorIntento, yaDioPuntos } from "../src/dominio/puntos.ts";
-import { reprogramar } from "../src/dominio/ronda.ts";
+import { reprogramar, rondaQueToca } from "../src/dominio/ronda.ts";
 import type { DatosEvento, Evento } from "../src/dominio/tipos.ts";
 import { avanzarTrazo, interpolar } from "../src/dominio/trazo.ts";
 
@@ -112,4 +112,11 @@ describe("trazado", () => {
     }
     expect(hechos).toBe(guia.length);
   });
+});
+
+it("alterna las rondas que comparten botón", () => {
+  const grupo: [{ id: string }, { id: string }] = [{ id: "a" }, { id: "b" }];
+  expect(rondaQueToca(grupo, {}).id).toBe("a");
+  expect(rondaQueToca(grupo, { a: 10 }).id).toBe("b");
+  expect(rondaQueToca(grupo, { a: 10, b: 20 }).id).toBe("a");
 });

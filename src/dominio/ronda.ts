@@ -15,3 +15,12 @@ export function mezclar<T>(lista: readonly T[], azar: () => number = Math.random
   }
   return copia;
 }
+
+/** De las rondas que comparten botón, toca la que lleva más tiempo sin jugarse. */
+export function rondaQueToca<T extends { id: string }>(
+  grupo: readonly [T, ...T[]],
+  ultimaVez: Readonly<Record<string, number>>,
+): T {
+  const cuando = (r: T) => ultimaVez[r.id] ?? 0;
+  return grupo.reduce((a, b) => (cuando(b) < cuando(a) ? b : a));
+}

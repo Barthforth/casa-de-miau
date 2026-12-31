@@ -4,6 +4,8 @@
   "rondas": [
     {
       "id": "rimas",
+      "grupo": "rimas",
+      "letrero": "Rimas",
       "nombre": "nombre-rimas",
       "ejercicios": [
         {
@@ -60,6 +62,8 @@
     },
     {
       "id": "sonidos",
+      "grupo": "sonidos",
+      "letrero": "Sonidos",
       "nombre": "nombre-sonidos",
       "ejercicios": [
         {
@@ -69,7 +73,7 @@
           "instruccion": ["empieza-con", "fon-a"],
           "opciones": ["abeja", "luna"],
           "correcta": "abeja",
-          "explicacion": ["fon-a", "pal-abeja"]
+          "explicacion": ["fon-a", "est-abeja", "pal-abeja"]
         },
         {
           "id": "sonido-2",
@@ -78,7 +82,7 @@
           "instruccion": ["empieza-con", "fon-o"],
           "opciones": ["oso", "taza"],
           "correcta": "oso",
-          "explicacion": ["fon-o", "pal-oso"]
+          "explicacion": ["fon-o", "est-oso", "pal-oso"]
         },
         {
           "id": "sonido-3",
@@ -87,7 +91,7 @@
           "instruccion": ["empieza-con", "fon-m"],
           "opciones": ["mesa", "sol"],
           "correcta": "mesa",
-          "explicacion": ["fon-m", "pal-mesa"]
+          "explicacion": ["fon-m", "est-mesa", "pal-mesa"]
         },
         {
           "id": "sonido-4",
@@ -96,7 +100,7 @@
           "instruccion": ["empieza-con", "fon-s"],
           "opciones": ["sol", "mano"],
           "correcta": "sol",
-          "explicacion": ["fon-s", "pal-sol"]
+          "explicacion": ["fon-s", "est-sol", "pal-sol"]
         },
         {
           "id": "sonido-5",
@@ -105,12 +109,14 @@
           "instruccion": ["empieza-con", "fon-l"],
           "opciones": ["luna", "pato"],
           "correcta": "luna",
-          "explicacion": ["fon-l", "pal-luna"]
+          "explicacion": ["fon-l", "est-luna", "pal-luna"]
         }
       ]
     },
     {
       "id": "trazos",
+      "grupo": "trazos",
+      "letrero": "Trazos",
       "nombre": "nombre-trazos",
       "ejercicios": [
         {

@@ -1,10 +1,11 @@
 import type { Mundo, Objeto, Palabra } from "../contenido/esquema.ts";
 import mundoJson from "../contenido/lenguajes.json";
+import numerosJson from "../contenido/numeros.json";
 import objetosJson from "../contenido/objetos.json";
 import palabrasJson from "../contenido/palabras.json";
 
 // La forma se valida con Zod antes de compilar (npm run contenido).
-export const lenguajes = mundoJson as unknown as Mundo;
+export const rondas = [mundoJson, numerosJson].flatMap((m) => (m as unknown as Mundo).rondas);
 export const objetos = objetosJson.objetos as unknown as Objeto[];
 const palabras = new Map((palabrasJson.palabras as Palabra[]).map((p) => [p.id, p]));
 
