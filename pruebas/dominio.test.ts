@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest";
+import { calcularEstado, combinar } from "../src/dominio/historial.ts";
+import { diaLocal, estrellas, puntosPorIntento, yaDioPuntos } from "../src/dominio/puntos.ts";
+import { reprogramar } from "../src/dominio/ronda.ts";
+import type { DatosEvento, Evento } from "../src/dominio/tipos.ts";
+import { avanzarTrazo, interpolar } from "../src/dominio/trazo.ts";
+
+let n = 0;
+const evento = (datos: DatosEvento, fecha = ++n, id = `e${++n}`): Evento => ({
+  id,
+  perfil: "perfil-1",
+  tableta: "t1",
+  fecha,
+  dia: "2030-01-01",
+  ...datos,
+});
+const gana = (puntos: number, fecha?: number, id?: string) =>
+  evento(
+    { tipo: "ejercicio", ejercicio: "x", habilidad: "h", intentos: 1, conPista: false, puntos },
+    fecha,
+    id,
+  );
+const compra = (objeto: string, precio: number, fecha?: number, id?: string) =>
+  evento({ tipo: "compra", objeto, precio }, fecha, id);
+
+describe("puntuación", () => {
+  it("da 10, 6 y 3", () => {
+    expect(puntosPorIntento(1, false)).toBe(10);
+    expect(puntosPorIntento(2, false)).toBe(6);
+    expect(puntosPorIntento(3, true)).toBe(3);
+    expect(puntosPorIntento(9, false)).toBe(3);
+  });
+  it("da de 1 a 3 estrellas", () => {
+    expect([5, 4, 3, 2, 0].map((a) => estrellas(a, 5))).toEqual([3, 3, 2, 1, 1]);
+  });
+  it("cuenta cada ejercicio una vez al día", () => {
+    const hoy = [gana(10)];
+    expect(yaDioPuntos(hoy, "x", "2030-01-01")).toBe(true);
+    expect(yaDioPuntos(hoy, "x", "2030-01-02")).toBe(false);
+    expect(yaDioPuntos(hoy, "y", "2030-01-01")).toBe(false);
+  });
+  it("usa el día local", () => {
+    expect(diaLocal(new Date(2030, 0, 5, 23, 59))).toBe("2030-01-05");
+  });
+});
+
+describe("saldo", () => {
+  it("separa el saldo del total ganado", () => {
+    const e = calcularEstado([gana(50, 1), compra("cojin", 40, 2)]);
+    expect(e).toMatchObject({ total: 50, saldo: 10, objetos: ["cojin"] });
+  });
+  it("cobra una vez un objeto repetido", () => {
+    const e = calcularEstado([gana(100, 1), compra("cojin", 40, 2), compra("cojin", 40, 3)]);
+    expect(e).toMatchObject({ saldo: 60, objetos: ["cojin"] });
+  });
+  it("conserva la última posición y las mejores estrellas", () => {
+    const e = calcularEstado([
+      evento({ tipo: "colocacion", objeto: "cojin", x: 0.2, y: 0.3 }, 2),
+      evento({ tipo: "colocacion", objeto: "cojin", x: 0.1, y: 0.1 }, 1),
+      evento({ tipo: "ronda", ronda: "r", estrellas: 3 }, 3),
+      evento({ tipo: "ronda", ronda: "r", estrellas: 1 }, 4),
+    ]);
+    expect(e.posiciones.cojin).toEqual({ x: 0.2, y: 0.3 });
+    expect(e.estrellas.r).toBe(3);
+  });
+});
+
+describe("combinación de tabletas", () => {
+  const comun = gana(100, 1, "comun");
+  const a = [comun, compra("cojin", 80, 2, "a1"), gana(10, 5, "a2")];
+  const b = [comun, compra("lampara", 80, 3, "b1"), gana(6, 4, "b2")];
+  it("no duplica puntos ni crea deuda", () => {
+    const e = calcularEstado(combinar(a, b));
+    expect(e.total).toBe(116);
+    expect(e.objetos).toEqual(["cojin", "lampara"]);
+    expect(e.saldo).toBe(16);
+  });
+  it("da lo mismo en cualquier orden y al repetirse", () => {
+    const ab = combinar(a, b);
+    expect(combinar(b, a)).toEqual(ab);
+    expect(combinar(ab, b)).toEqual(ab);
+  });
+  it("nunca baja el total", () => {
+    const antes = calcularEstado(a).total;
+    expect(calcularEstado(combinar(a, b)).total).toBeGreaterThanOrEqual(antes);
+  });
+});
+
+describe("ronda", () => {
+  it("repite lo fallado una vez y no pasa de 8", () => {
+    expect(reprogramar(["a", "b"], "a")).toEqual(["a", "b", "a"]);
+    expect(reprogramar(["a", "b", "a"], "a")).toEqual(["a", "b", "a"]);
+    const llena = ["1", "2", "3", "4", "5", "6", "7", "8"];
+    expect(reprogramar(llena, "1")).toEqual(llena);
+  });
+});
+
+describe("trazado", () => {
+  const guia = Array.from({ length: 11 }, (_, i) => ({ x: i * 10, y: 0 }));
+  it("avanza con tolerancia amplia y no retrocede", () => {
+    expect(avanzarTrazo(guia, 0, { x: 0, y: 12 }, 15)).toBeGreaterThan(0);
+    expect(avanzarTrazo(guia, 5, { x: 0, y: 0 }, 15)).toBe(5);
+  });
+  it("no acepta empezar por el final", () => {
+    expect(avanzarTrazo(guia, 0, { x: 100, y: 0 }, 15)).toBe(0);
+  });
+  it("cuenta un movimiento rápido como continuo", () => {
+    let hechos = 0;
+    for (const p of interpolar({ x: -5, y: 0 }, { x: 100, y: 0 }, 5)) {
+      hechos = avanzarTrazo(guia, hechos, p, 8);
+    }
+    expect(hechos).toBe(guia.length);
+  });
+});
