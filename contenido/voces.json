@@ -482,7 +482,7 @@
       "tipo": "fonema",
       "ipa": "m",
       "texto": "/m/",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "id": "fon-p",
@@ -503,7 +503,7 @@
       "tipo": "fonema",
       "ipa": "l",
       "texto": "/l/",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "id": "nombre-contar",

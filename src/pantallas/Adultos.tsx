@@ -143,6 +143,10 @@ export function Adultos({ alSalir, fallo }: { alSalir: () => void; fallo: boolea
         <h2>Créditos</h2>
         <p>Letra: Andika, de SIL Global (licencia OFL 1.1).</p>
         <p>Voz sintética: Kokoro-82M, voz «ef_dora» (licencia Apache 2.0).</p>
+        <p>
+          Miau e ilustraciones: CC BY-NC-SA 4.0. Contenido y audios: CC BY 4.0. Código: MIT. Las
+          licencias de terceros están en licencias-terceros.txt, dentro de esta misma app.
+        </p>
         {fotos.length > 0 && (
           <ul>
             {fotos.map((f) => (

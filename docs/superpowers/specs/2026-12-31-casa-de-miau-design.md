@@ -29,7 +29,7 @@
 - Al unir historiales, un objeto repetido se cobra una vez y el saldo no baja de 0.
 
 ## Fases
-1. Dos perfiles, Lenguajes con «escuchar y elegir» y trazado, 15 ejercicios, 3 objetos, instalación.
+1. Dos perfiles, Lenguajes con «escuchar y elegir» y trazado, 15 ejercicios, números del 1 al 10, 3 objetos, instalación.
 2. Diagnóstico, dificultad adaptable, más mundos, casa completa y álbum, bloques de tiempo.
 3. Zona de adultos completa, pasar progreso y revisión en ambas tabletas.
 

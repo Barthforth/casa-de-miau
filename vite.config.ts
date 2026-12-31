@@ -59,7 +59,7 @@ export default defineConfig({
       },
       workbox: {
         // Todo queda guardado en la primera carga: audio, imágenes y letras.
-        globPatterns: ["**/*.{js,css,html,svg,webp,png,ogg,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,webp,png,ogg,woff2,txt}"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         cleanupOutdatedCaches: true,
       },

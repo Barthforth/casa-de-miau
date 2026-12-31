@@ -75,9 +75,24 @@ export function validarContenido(): { errores: string[]; pendientes: string[] } 
     audio(o.nombre, o.id);
     if (!existsSync(`public/${o.imagen}`)) errores.push(`${o.id}: falta ${o.imagen}`);
   }
+  const usados = new Set(
+    ejercicios.flatMap((e) => [
+      ...e.instruccion,
+      ...e.explicacion,
+      ...(e.tipo === "trazar" ? (e.cierre ?? []) : []),
+    ]),
+  );
   for (const v of voces) {
-    if (!existsSync(`public/audio/${v.id}.ogg`)) errores.push(`falta el audio ${v.id}.ogg`);
-    if (v.tipo === "fonema" && !v.aprobado) pendientes.push(`fonema ${v.texto} sin aprobar`);
+    const existe = existsSync(`public/audio/${v.id}.ogg`);
+    if (v.tipo === "fonema" && !v.aprobado) {
+      if (usados.has(v.id)) pendientes.push(`fonema ${v.texto} sin aprobar`);
+      else {
+        // Un sonido sin aprobar que nadie usa no debe viajar en la app.
+        if (existe) errores.push(`${v.id}.ogg está incluido sin aprobar ni usarse`);
+        continue;
+      }
+    }
+    if (!existe) errores.push(`falta el audio ${v.id}.ogg`);
   }
   for (const f of fotos) palabra(f.palabra, "fotos");
   if (mundos.some((m) => m.revisarSEP))
