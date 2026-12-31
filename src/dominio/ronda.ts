@@ -16,11 +16,24 @@ export function mezclar<T>(lista: readonly T[], azar: () => number = Math.random
   return copia;
 }
 
-/** De las rondas que comparten botón, toca la que lleva más tiempo sin jugarse. */
+interface Avance {
+  estrellas: Readonly<Record<string, number>>;
+  veces: Readonly<Record<string, number>>;
+  ultimaVez: Readonly<Record<string, number>>;
+}
+
+/** Un nivel se supera con 2 estrellas. Tras 3 vueltas se avanza igual: nadie se atora. */
+export const nivelHecho = (a: Avance, ronda: string) =>
+  (a.estrellas[ronda] ?? 0) >= 2 || (a.veces[ronda] ?? 0) >= 3;
+
+/** El primer nivel pendiente; con todos hechos, el que lleva más tiempo sin jugarse. */
 export function rondaQueToca<T extends { id: string }>(
-  grupo: readonly [T, ...T[]],
-  ultimaVez: Readonly<Record<string, number>>,
+  niveles: readonly [T, ...T[]],
+  a: Avance,
 ): T {
-  const cuando = (r: T) => ultimaVez[r.id] ?? 0;
-  return grupo.reduce((a, b) => (cuando(b) < cuando(a) ? b : a));
+  const cuando = (r: T) => a.ultimaVez[r.id] ?? 0;
+  return (
+    niveles.find((r) => !nivelHecho(a, r.id)) ??
+    niveles.reduce((x, y) => (cuando(y) < cuando(x) ? y : x))
+  );
 }

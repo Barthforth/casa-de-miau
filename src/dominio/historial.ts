@@ -25,6 +25,9 @@ export function calcularEstado(eventos: readonly Evento[]): Estado {
     posiciones: {},
     estrellas: {},
     ultimaVez: {},
+    veces: {},
+    comida: {},
+    corazones: 0,
   };
   for (const e of [...eventos].sort(porFecha)) {
     switch (e.tipo) {
@@ -44,6 +47,12 @@ export function calcularEstado(eventos: readonly Evento[]): Estado {
       case "ronda":
         estado.estrellas[e.ronda] = Math.max(estado.estrellas[e.ronda] ?? 0, e.estrellas);
         estado.ultimaVez[e.ronda] = e.fecha;
+        estado.veces[e.ronda] = (estado.veces[e.ronda] ?? 0) + 1;
+        if (e.comida) estado.comida[e.comida] = (estado.comida[e.comida] ?? 0) + 1;
+        break;
+      case "comer":
+        estado.comida[e.comida] = Math.max(0, (estado.comida[e.comida] ?? 0) - 1);
+        estado.corazones += e.corazones;
         break;
     }
   }

@@ -1,7 +1,5 @@
-import type { ReactNode } from "react";
-import type { RondaDatos } from "../../contenido/esquema.ts";
 import { useVoz } from "../audio/useVoz.ts";
-import { Casita, Estrella, Oido } from "../componentes/Iconos.tsx";
+import { Casita, Corazon } from "../componentes/Iconos.tsx";
 import {
   avatares,
   Boton,
@@ -10,48 +8,28 @@ import {
   Miau,
   Saldo,
 } from "../componentes/Piezas.tsx";
-import { publico, rondas } from "../contenido.ts";
-import { rondaQueToca } from "../dominio/ronda.ts";
+import { comidaDe, comidas, mundos, publico } from "../contenido.ts";
+import { antojoDe } from "../dominio/miau.ts";
+import { diaLocal } from "../dominio/puntos.ts";
 import type { Estado, PerfilId } from "../dominio/tipos.ts";
+import { dibujoDeMundo } from "./dibujos.tsx";
 
-const dibujos: Record<string, ReactNode> = {
-  rimas: (
-    <>
-      <ImagenPalabra id="gato" />
-      <ImagenPalabra id="pato" />
-    </>
-  ),
-  sonidos: (
-    <>
-      <Oido />
-      <ImagenPalabra id="oso" />
-    </>
-  ),
-  trazos: <Miau pose="escribiendo" />,
-  contar: (
-    <>
-      <ImagenPalabra id="pez" />
-      <span className="cifra">1</span>
-    </>
-  ),
-  numeros: <span className="cifra">123</span>,
-};
-const grupos = Object.values(Object.groupBy(rondas, (r) => r.grupo)) as [
-  RondaDatos,
-  ...RondaDatos[],
-][];
-
+/** Los mundos, la casa y Miau. */
 export function Mapa(p: {
   perfil: PerfilId;
   estado: Estado;
-  alJugar: (ronda: string) => void;
+  alMundo: (mundo: string) => void;
   alIrCasa: () => void;
+  alComer: () => void;
   alSalir: () => void;
 }) {
-  const turnos = grupos.map((g) => rondaQueToca(g, p.estado.ultimaVez));
-  const audios = [p.perfil, "mapa", ...turnos.map((r) => r.nombre), "nombre-casa"];
+  const audios = [p.perfil, "mapa", ...mundos.map((m) => m.nombre), "nombre-comer", "nombre-casa"];
   const { sonando, repetir } = useVoz(audios);
   const nombrada = (audio: string) => (audios[sonando] === audio ? "nombrada" : "");
+  const antojo = antojoDe(
+    diaLocal(new Date()),
+    comidas.map((c) => c.id),
+  );
   return (
     <main className="pantalla mapa">
       <header>
@@ -62,22 +40,37 @@ export function Mapa(p: {
         <BotonRepetir alTocar={repetir} />
       </header>
       <section className="estaciones">
-        {turnos.map((r) => (
+        {mundos.map((m) => (
           <Boton
-            key={r.grupo}
-            nombre={r.letrero}
-            clase={`estacion ${nombrada(r.nombre)}`}
-            alTocar={() => p.alJugar(r.id)}
+            key={m.mundo}
+            nombre={m.letrero}
+            clase={`estacion ${nombrada(m.nombre)}`}
+            alTocar={() => p.alMundo(m.mundo)}
           >
-            <span className="dibujo">{dibujos[r.grupo]}</span>
-            <span className="texto">{r.letrero}</span>
-            <span className="estrellas">
-              {[1, 2, 3].map((n) => (
-                <Estrella key={n} llena={(p.estado.estrellas[r.id] ?? 0) >= n} />
-              ))}
+            <span className="dibujo">{dibujoDeMundo[m.mundo]}</span>
+            <span className="texto">{m.letrero}</span>
+            {/* La comida que da este mundo; un corazón marca el antojo de hoy. */}
+            <span className={m.comida === antojo ? "premio antojo" : "premio"}>
+              <img src={publico(comidaDe(m.comida).imagen)} alt="" draggable={false} />
+              {m.comida === antojo && <Corazon />}
             </span>
           </Boton>
         ))}
+        <Boton
+          nombre="Dar de comer"
+          clase={`estacion comer ${nombrada("nombre-comer")}`}
+          alTocar={p.alComer}
+        >
+          <span className="dibujo">
+            <Miau pose="saludando" />
+            <ImagenPalabra id="pez" />
+          </span>
+          <span className="texto">Miau</span>
+          <span className="premio antojo">
+            <Corazon />
+            {p.estado.corazones}
+          </span>
+        </Boton>
         <Boton
           nombre="Tu casa"
           clase={`estacion casa ${nombrada("nombre-casa")}`}

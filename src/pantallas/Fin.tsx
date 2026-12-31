@@ -1,16 +1,23 @@
 import { useVoz } from "../audio/useVoz.ts";
-import { Casita, Estrella, Mapa, Moneda, Repetir } from "../componentes/Iconos.tsx";
+import { Casita, Corazon, Estrella, Mapa, Moneda, Repetir } from "../componentes/Iconos.tsx";
 import { Boton, BotonRepetir, Miau } from "../componentes/Piezas.tsx";
+import { comidaDe, publico } from "../contenido.ts";
 import type { Resultado } from "./Ronda.tsx";
 
 export function Fin(p: {
   resultado: Resultado;
   alRepetir: () => void;
   alMapa: () => void;
+  alComer: () => void;
   alCasa: () => void;
 }) {
   const { estrellas, puntos } = p.resultado;
-  const { repetir } = useVoz([`fin-${estrellas}`, puntos > 0 ? `puntos-${puntos}` : "fin-repaso"]);
+  const comida = p.resultado.comida ? comidaDe(p.resultado.comida) : undefined;
+  const { repetir } = useVoz([
+    `fin-${estrellas}`,
+    puntos > 0 ? `puntos-${puntos}` : "fin-repaso",
+    ...(comida ? [comida.ganada] : []),
+  ]);
   return (
     <main className="pantalla fin">
       <header>
@@ -30,14 +37,23 @@ export function Fin(p: {
               <Moneda />+{puntos}
             </div>
           )}
+          {comida && (
+            <div className="ganados comida-ganada">
+              <img src={publico(comida.imagen)} alt={comida.letrero} />
+              +1
+            </div>
+          )}
         </div>
       </section>
       <nav>
         <Boton nombre="Jugar otra vez" alTocar={p.alRepetir}>
           <Repetir />
         </Boton>
-        <Boton nombre="Ir al mapa" clase="principal" alTocar={p.alMapa}>
+        <Boton nombre="Ver los juegos" clase="principal" alTocar={p.alMapa}>
           <Mapa />
+        </Boton>
+        <Boton nombre="Dar de comer a Miau" alTocar={p.alComer}>
+          <Corazon />
         </Boton>
         <Boton nombre="Ir a tu casa" alTocar={p.alCasa}>
           <Casita />

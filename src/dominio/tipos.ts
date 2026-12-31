@@ -20,7 +20,8 @@ export type DatosEvento =
       conPista: boolean;
       puntos: 0 | 3 | 6 | 10;
     }
-  | { tipo: "ronda"; ronda: string; estrellas: 1 | 2 | 3 }
+  | { tipo: "ronda"; ronda: string; estrellas: 1 | 2 | 3; comida?: string }
+  | { tipo: "comer"; comida: string; corazones: 1 | 2 }
   | { tipo: "compra"; objeto: string; precio: number }
   | { tipo: "colocacion"; objeto: string; x: number; y: number };
 
@@ -35,6 +36,12 @@ export interface Estado {
   posiciones: Record<string, { x: number; y: number }>;
   /** Mejor resultado por ronda. */
   estrellas: Record<string, number>;
+  /** Cuántas veces se terminó cada ronda. */
+  veces: Record<string, number>;
+  /** Comida ganada que falta darle a Miau. */
+  comida: Record<string, number>;
+  /** Cariño de Miau. Nunca baja, aunque pasen días sin jugar. */
+  corazones: number;
   /** Cuándo se terminó cada ronda por última vez. */
   ultimaVez: Record<string, number>;
 }

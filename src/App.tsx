@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { mundoDe } from "./contenido.ts";
 import { pedirPersistencia } from "./datos/almacen.ts";
 import { useProgreso } from "./datos/useProgreso.ts";
 import type { PerfilId } from "./dominio/tipos.ts";
 import { Adultos } from "./pantallas/Adultos.tsx";
 import { Casa } from "./pantallas/Casa.tsx";
+import { Comer } from "./pantallas/Comer.tsx";
 import { Fin } from "./pantallas/Fin.tsx";
 import { Mapa } from "./pantallas/Mapa.tsx";
+import { Mundo } from "./pantallas/Mundo.tsx";
 import { Perfiles } from "./pantallas/Perfiles.tsx";
 import { type Resultado, Ronda } from "./pantallas/Ronda.tsx";
 import { usePwa } from "./pwa.ts";
@@ -14,7 +17,9 @@ type Pantalla =
   | { en: "perfiles" }
   | { en: "adultos" }
   | { en: "mapa" }
+  | { en: "mundo"; mundo: string }
   | { en: "casa" }
+  | { en: "comer" }
   | { en: "ronda"; ronda: string; vez: number }
   | { en: "fin"; resultado: Resultado };
 
@@ -35,7 +40,9 @@ function useNavegacion() {
     const atras = () => {
       conSeguro.current = false;
       const { en } = actual.current;
-      ir({ en: en === "mapa" || en === "adultos" || en === "perfiles" ? "perfiles" : "mapa" });
+      if (actual.current.en === "ronda")
+        ir({ en: "mundo", mundo: mundoDe(actual.current.ronda).mundo });
+      else ir({ en: en === "mapa" || en === "adultos" || en === "perfiles" ? "perfiles" : "mapa" });
     };
     window.addEventListener("popstate", atras);
     return () => window.removeEventListener("popstate", atras);
@@ -75,9 +82,27 @@ export function App() {
         <Mapa
           perfil={perfil}
           estado={progreso.estado}
-          alJugar={jugar}
+          alMundo={(mundo) => ir({ en: "mundo", mundo })}
           alIrCasa={() => ir({ en: "casa" })}
+          alComer={() => ir({ en: "comer" })}
           alSalir={salir}
+        />
+      );
+    case "mundo":
+      return (
+        <Mundo
+          mundo={pantalla.mundo}
+          estado={progreso.estado}
+          alJugar={jugar}
+          alSalir={() => ir({ en: "mapa" })}
+        />
+      );
+    case "comer":
+      return (
+        <Comer
+          progreso={progreso}
+          alSalir={() => ir({ en: "mapa" })}
+          alIrCasa={() => ir({ en: "casa" })}
         />
       );
     case "casa":
@@ -88,7 +113,7 @@ export function App() {
           key={pantalla.vez}
           ronda={pantalla.ronda}
           progreso={progreso}
-          alSalir={() => ir({ en: "mapa" })}
+          alSalir={() => ir({ en: "mundo", mundo: mundoDe(pantalla.ronda).mundo })}
           alTerminar={(resultado) => ir({ en: "fin", resultado })}
         />
       );
@@ -97,7 +122,8 @@ export function App() {
         <Fin
           resultado={pantalla.resultado}
           alRepetir={() => jugar(pantalla.resultado.ronda)}
-          alMapa={() => ir({ en: "mapa" })}
+          alMapa={() => ir({ en: "mundo", mundo: mundoDe(pantalla.resultado.ronda).mundo })}
+          alComer={() => ir({ en: "comer" })}
           alCasa={() => ir({ en: "casa" })}
         />
       );

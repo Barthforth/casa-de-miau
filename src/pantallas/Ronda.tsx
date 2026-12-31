@@ -1,12 +1,15 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import type { Ejercicio } from "../../contenido/esquema.ts";
+import { Clasificar } from "../actividades/Clasificar.tsx";
 import { Contar } from "../actividades/Contar.tsx";
-import { Elegir, useOpciones } from "../actividades/Elegir.tsx";
+import { Comparar, Elegir, Letra, useOpciones } from "../actividades/Elegir.tsx";
+import { Memorama } from "../actividades/Memorama.tsx";
+import { Ordenar } from "../actividades/Ordenar.tsx";
 import { Trazar } from "../actividades/Trazar.tsx";
 import { useVoz } from "../audio/useVoz.ts";
 import { Atras, Siguiente } from "../componentes/Iconos.tsx";
 import { Boton, BotonRepetir, Miau, type Pose } from "../componentes/Piezas.tsx";
-import { rondas } from "../contenido.ts";
+import { mundoDe, rondas } from "../contenido.ts";
 import type { Progreso } from "../datos/useProgreso.ts";
 import { estrellas, puntosPorIntento } from "../dominio/puntos.ts";
 import { reprogramar } from "../dominio/ronda.ts";
@@ -15,6 +18,8 @@ export interface Resultado {
   ronda: string;
   estrellas: 1 | 2 | 3;
   puntos: number;
+  /** Lo que se ganó para Miau. Un repaso del mismo día no da comida. */
+  comida: string | undefined;
 }
 interface Salida {
   /** Intentos usados, contando el correcto. */
@@ -61,8 +66,14 @@ export function Ronda(p: {
       return;
     }
     const logradas = estrellas(alPrimero.current, ejercicios.length);
-    void registrar({ tipo: "ronda", ronda: p.ronda, estrellas: logradas });
-    alTerminar({ ronda: p.ronda, estrellas: logradas, puntos });
+    const comida = puntos > 0 ? mundoDe(p.ronda).comida : undefined;
+    void registrar({
+      tipo: "ronda",
+      ronda: p.ronda,
+      estrellas: logradas,
+      ...(comida && { comida }),
+    });
+    alTerminar({ ronda: p.ronda, estrellas: logradas, puntos, comida });
   };
 
   if (!actual) return null;
@@ -84,12 +95,22 @@ function respuestas(e: Ejercicio) {
   if (e.tipo === "elegir") return { opciones: e.opciones, correcta: e.correcta, voz: "pal-" };
   if (e.tipo === "contar")
     return { opciones: e.opciones.map(String), correcta: String(e.cantidad), voz: "num-" };
+  if (e.tipo === "letra") return { opciones: e.opciones, correcta: e.correcta, voz: "fon-" };
+  if (e.tipo === "comparar")
+    return { opciones: e.opciones.map(String), correcta: String(e.correcta), voz: "num-" };
   return { opciones: [], correcta: undefined, voz: "" };
 }
+/** En los juegos de varios pasos, dos tropiezos equivalen a un intento. */
+function intentosDe(e: Ejercicio, errores: number): Salida {
+  if (e.tipo === "memorama") return { intentos: 1, conPista: false };
+  if (e.tipo === "ordenar" || e.tipo === "clasificar")
+    return { intentos: 1 + Math.ceil(errores / 2), conPista: errores > 2 };
+  return { intentos: errores + 1, conPista: errores >= 2 };
+}
 function cierreDe(e: Ejercicio): string[] {
-  if (e.tipo === "elegir") return e.explicacion;
+  if (e.tipo === "trazar") return e.cierre ?? [];
   if (e.tipo === "contar") return [`num-${e.cantidad}`];
-  return e.cierre ?? [];
+  return e.explicacion;
 }
 const felicitaciones = ["bien-1", "bien-2", "bien-3"];
 
@@ -129,7 +150,7 @@ function Turno(p: {
     cerrado.current = true;
     setResuelto(true);
     setFallada(undefined);
-    p.alResolver({ intentos: errores + 1, conPista });
+    p.alResolver(intentosDe(ejercicio, errores));
     const bien = felicitaciones[p.avance.hechos % felicitaciones.length] as string;
     setDiciendo("ayuda");
     // Si el audio falla, la celebración dura lo suficiente para verse.
@@ -142,16 +163,20 @@ function Turno(p: {
   reciente.current = acertar;
   const alCompletar = useCallback(() => reciente.current(), []);
 
+  /** Dos toques seguidos sobre lo mismo son un solo error. */
+  const esDobleToque = () => {
+    const ahora = performance.now();
+    if (cerrado.current || ahora - ultimoError.current < 700) return true;
+    ultimoError.current = ahora;
+    return false;
+  };
   const elegir = (opcion: string) => {
     if (!correcta || cerrado.current) return;
     if (opcion === correcta) {
       acertar();
       return;
     }
-    // Dos toques seguidos sobre lo mismo son un solo error.
-    const ahora = performance.now();
-    if (ahora - ultimoError.current < 700) return;
-    ultimoError.current = ahora;
+    if (esDobleToque()) return;
     const total = errores + 1;
     setErrores(total);
     setFallada(opcion);
@@ -168,13 +193,25 @@ function Turno(p: {
     setDiciendo("ayuda");
     void hablar(
       total >= 2
-        ? ["pista", `pal-${correcta}`, ...ejercicio.explicacion]
+        ? ["pista", `${voz}${correcta}`, ...ejercicio.explicacion]
         : ["casi", ...ejercicio.explicacion],
     );
   };
   const escuchar = (audios: string[]) => {
     setDiciendo("ayuda");
     void hablar(audios);
+  };
+
+  const propias = {
+    resuelto,
+    alDecir: escuchar,
+    alFallar: (ayuda: string[]) => {
+      if (esDobleToque()) return false;
+      setErrores(errores + 1);
+      escuchar(ayuda);
+      return true;
+    },
+    alCompletar,
   };
 
   const hablando = sonando >= 0;
@@ -198,7 +235,7 @@ function Turno(p: {
   return (
     <main className="pantalla ronda">
       <header>
-        <Boton nombre="Salir al mapa" alTocar={p.alSalir}>
+        <Boton nombre="Salir del juego" alTocar={p.alSalir}>
           <Atras />
         </Boton>
         <div
@@ -231,6 +268,16 @@ function Turno(p: {
             contados={diciendo === "cuenta" ? Math.max(0, sonando) : 0}
             {...deOpciones}
           />
+        ) : ejercicio.tipo === "letra" ? (
+          <Letra ejercicio={ejercicio} {...deOpciones} />
+        ) : ejercicio.tipo === "comparar" ? (
+          <Comparar ejercicio={ejercicio} {...deOpciones} />
+        ) : ejercicio.tipo === "ordenar" ? (
+          <Ordenar ejercicio={ejercicio} {...propias} />
+        ) : ejercicio.tipo === "clasificar" ? (
+          <Clasificar ejercicio={ejercicio} {...propias} />
+        ) : ejercicio.tipo === "memorama" ? (
+          <Memorama ejercicio={ejercicio} {...propias} />
         ) : (
           <Trazar
             ejercicio={ejercicio}

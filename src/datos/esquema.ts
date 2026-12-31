@@ -26,6 +26,13 @@ export const esquemaEvento = z.discriminatedUnion("tipo", [
     tipo: z.literal("ronda"),
     ronda: clave,
     estrellas: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+    comida: clave.optional(),
+  }),
+  z.object({
+    ...base,
+    tipo: z.literal("comer"),
+    comida: clave,
+    corazones: z.union([z.literal(1), z.literal(2)]),
   }),
   z.object({
     ...base,

@@ -274,7 +274,9 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  flex: 0 1 clamp(190px, 34vmin, 290px);
   width: clamp(190px, 34vmin, 290px);
+  min-width: var(--toque);
   height: 100%;
   border-radius: 32px;
 }
@@ -332,6 +334,15 @@ button:focus-visible {
   bottom: calc(var(--aire) + 6px);
 }
 
+.elegir,
+.elegir > .opciones {
+  min-width: 0;
+  max-width: 100%;
+}
+.elegir .estimulo {
+  flex: none;
+}
+
 /* Contar */
 .cifra {
   font-size: clamp(76px, 14vmin, 120px);
@@ -387,10 +398,18 @@ button:focus-visible {
   height: auto;
 }
 .contar .opcion {
+  flex: none;
   flex-direction: row;
   gap: 12px;
   width: auto;
   height: 160px;
+}
+.contar .opciones:has(> :nth-child(3)) {
+  gap: 14px;
+}
+.contar .opciones > :nth-child(1):nth-last-child(3),
+.contar .opciones > :nth-child(1):nth-last-child(3) ~ .opcion {
+  height: 128px;
 }
 .contar .tarjeta {
   flex: none;
@@ -645,6 +664,14 @@ progress::-webkit-progress-value {
   .contar .opciones {
     flex-direction: row;
   }
+  /* Tres números no caben a lo ancho con su bocina al lado: va debajo. */
+  .contar .opciones:has(> :nth-child(3)) > .opcion:nth-child(n) {
+    flex-direction: column;
+    height: 290px;
+  }
+  .contar .opciones:has(> :nth-child(3)) .escuchar {
+    width: 150px;
+  }
   .casa .marco {
     grid-area: auto;
     container-type: normal;
@@ -756,8 +783,594 @@ progress::-webkit-progress-value {
   visibility: hidden;
 }
 
+/* ---------- Mundos y niveles ---------- */
+.premio,
+.niveles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  font-size: 26px;
+  font-weight: 700;
+}
+.premio img,
+.premio .icono {
+  width: 40px;
+  height: 40px;
+}
+.niveles i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 3px dashed var(--cafe);
+  border-radius: 50%;
+  font-size: 20px;
+  font-style: normal;
+}
+.niveles .actual {
+  border-style: solid;
+  background: var(--amarillo);
+}
+.niveles .hecho {
+  border-style: solid;
+  background: var(--turquesa);
+}
+.niveles .icono {
+  width: 26px;
+  height: 26px;
+}
+.dibujo .cifra {
+  max-width: none;
+  font-size: clamp(44px, 9vmin, 92px);
+  white-space: nowrap;
+}
+.dibujo > .cifra:only-child {
+  width: auto;
+  max-width: none;
+}
+.dibujo:has(> :nth-child(3)) > * {
+  max-width: 34%;
+}
+
+/* ---------- Palabras escritas, sílabas y orden ---------- */
+.silaba {
+  margin: auto;
+  font-size: clamp(38px, 7.5vmin, 64px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ordenar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 5vmin, 48px);
+}
+.lugares,
+.fichas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.5vmin, 24px);
+}
+.ordenar .estimulo,
+.lugar,
+.ficha {
+  display: grid;
+  place-items: center;
+  width: clamp(128px, 21vmin, 200px);
+  height: clamp(128px, 21vmin, 200px);
+  padding: 10px;
+  border: 5px solid var(--cafe);
+  border-radius: 28px;
+}
+.ordenar .imagen,
+.cosa .imagen,
+.carta .imagen {
+  width: 100%;
+  height: 100%;
+}
+.lugar {
+  border-style: dashed;
+  background: transparent;
+}
+.lugar .cifra {
+  font-size: 56px;
+}
+.lugar.sigue {
+  background: var(--papel);
+}
+.lugar.lleno {
+  border-style: solid;
+  background: var(--turquesa);
+}
+.ficha {
+  position: relative;
+  background: var(--papel);
+  box-shadow: 0 6px 0 var(--cafe);
+  cursor: pointer;
+}
+.ficha.puesta {
+  visibility: hidden;
+}
+.mala {
+  border-style: dashed;
+  animation: vaiven 350ms ease-in-out;
+}
+
+/* ---------- Clasificar ---------- */
+.clasificar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vmin, 32px);
+  height: 100%;
+}
+.cesta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: clamp(200px, 36vmin, 300px);
+  height: min(100%, 440px);
+  padding: 14px;
+  border: 5px solid var(--cafe);
+  border-radius: 32px;
+  background: var(--amarillo);
+  cursor: pointer;
+}
+.adentro {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  height: 72px;
+}
+.chiquito {
+  display: flex;
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--papel);
+}
+.turno-cosa {
+  width: clamp(150px, 28vmin, 230px);
+  height: clamp(150px, 28vmin, 230px);
+}
+.cosa {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  border: 5px solid var(--cafe);
+  border-radius: 32px;
+  background: var(--papel);
+  touch-action: none;
+  cursor: grab;
+}
+
+/* ---------- Memorama ---------- */
+.memorama {
+  --carta: min(210px, 25vmin);
+  display: grid;
+  gap: clamp(12px, 2vmin, 20px);
+  grid-template-columns: repeat(3, var(--carta));
+}
+.memorama.de-8 {
+  grid-template-columns: repeat(4, var(--carta));
+}
+.carta {
+  display: grid;
+  place-items: center;
+  height: var(--carta);
+  padding: 14px;
+  border: 5px solid var(--cafe);
+  border-radius: 28px;
+  background: var(--turquesa);
+  box-shadow: 0 6px 0 var(--cafe);
+  cursor: pointer;
+}
+.carta.vista {
+  background: var(--papel);
+}
+.carta.hallada {
+  background: var(--amarillo);
+  box-shadow: none;
+}
+.carta .silaba {
+  font-size: clamp(30px, 5.5vmin, 48px);
+}
+
+/* ---------- Series, sumas y montones ---------- */
+.elegir.con-serie {
+  flex-direction: column;
+}
+.serie {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 128px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 5px dashed var(--cafe);
+  border-radius: 28px;
+  background: var(--amarillo);
+  cursor: pointer;
+}
+.serie .imagen,
+.incognita {
+  flex: 0 1 clamp(76px, 12vmin, 110px);
+  width: clamp(76px, 12vmin, 110px);
+  min-width: 0;
+}
+.incognita {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 4px solid var(--cafe);
+  border-radius: 20px;
+  background: var(--papel);
+  font-size: 56px;
+  font-weight: 700;
+}
+.con-serie .opciones {
+  flex: 0 1 380px;
+  min-height: 0;
+}
+.monton {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+}
+.monton .imagen {
+  flex: 0 0 auto;
+  width: 28%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.opciones.anchas .opcion {
+  flex-basis: clamp(230px, 42vmin, 360px);
+}
+.suma {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.suma .grupo {
+  --celda: 128px;
+  justify-content: center;
+  max-width: calc(2 * var(--celda) + 40px);
+  padding: 10px;
+  border: 4px dashed var(--cafe);
+  border-radius: 32px;
+}
+.signo {
+  font-size: 72px;
+  font-weight: 700;
+}
+@media (orientation: landscape) and (max-width: 1199px) {
+  .escena:has(.ordenar, .clasificar, .memorama, .con-serie, .anchas, .opcion:nth-child(3)) .miau {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 720px) {
+  .suma .grupo {
+    --celda: 96px;
+    max-width: calc(3 * var(--celda) + 48px);
+  }
+  .memorama {
+    --carta: 170px;
+  }
+}
+
+/* ---------- Dar de comer ---------- */
+.estacion.comer {
+  background: var(--turquesa);
+}
+.comensal {
+  position: relative;
+}
+.bocado {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 110px;
+  margin-left: -55px;
+  opacity: 0;
+  animation: comer 1200ms ease-in;
+}
+.globo {
+  min-width: 170px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.globo > img {
+  width: 90px;
+}
+.meta {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 170px;
+}
+.meta > img {
+  max-width: 120px;
+  height: 110px;
+  object-fit: contain;
+}
+.meta .premio {
+  gap: 8px;
+}
+.despensa {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: clamp(8px, 3vmin, 32px);
+  padding-bottom: 8px;
+}
+.alimento {
+  position: relative;
+  width: 160px;
+}
+.alimento > img {
+  width: 100px;
+}
+.alimento.vacio {
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
+}
+.alimento.vacio > img {
+  opacity: 0.45;
+}
+.cuantos {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 44px;
+  border: 4px solid var(--cafe);
+  border-radius: 24px;
+  background: var(--amarillo);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 36px;
+}
+.comida-ganada img {
+  width: 90px;
+}
+@keyframes comer {
+  0% {
+    opacity: 1;
+    transform: translateY(120px) scale(1.2);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-30px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.2);
+  }
+}
+
+/* ---------- Cuartos ---------- */
+.hoja.cuartos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cuarto {
+  position: relative;
+  width: min(320px, 40vw);
+  padding: 8px;
+  overflow: hidden;
+}
+.cuarto > img {
+  width: 100%;
+  border-radius: 18px;
+}
+.cuarto.elegido {
+  background: var(--turquesa);
+}
+.cerrado {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  background: rgb(255 246 230 / 78%);
+}
+.cerrado progress {
+  width: 120px;
+}
+.catalogo .mas {
+  flex: none;
+  gap: 0;
+  width: 100%;
+  background: var(--amarillo);
+}
+.puntitos {
+  display: flex;
+  gap: 8px;
+}
+.puntitos i {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--cafe);
+  border-radius: 50%;
+}
+.puntitos .actual {
+  background: var(--cafe);
+}
+@media (orientation: portrait) {
+  .clasificar {
+    display: grid;
+    grid-template: auto auto / 1fr 1fr;
+    justify-items: center;
+    height: auto;
+  }
+  .turno-cosa {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .cesta {
+    height: 380px;
+  }
+  .memorama.de-8 {
+    grid-template-columns: repeat(2, var(--carta));
+  }
+  .memorama {
+    grid-template-columns: repeat(2, var(--carta));
+  }
+  .opciones.anchas {
+    flex: 0 1 480px;
+  }
+  .suma {
+    flex-direction: column;
+    gap: 0;
+  }
+  .suma .grupo {
+    max-width: calc(5 * var(--celda) + 80px);
+  }
+  .comer .centro {
+    flex-wrap: wrap;
+    flex-direction: row;
+  }
+  .comensal {
+    flex: 0 0 100%;
+    display: grid;
+    place-items: center;
+  }
+  .pantalla.casa .catalogo {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-self: start;
+    align-items: stretch;
+  }
+  .catalogo .boton {
+    width: 100%;
+    min-width: 0;
+    height: 268px;
+    min-height: 0;
+  }
+}
+
 /* Pantallas angostas, como un celular: todo cabe, aunque más pequeño. */
 @media (max-width: 700px) {
+  :root {
+    --toque: 92px;
+  }
+  .icono {
+    width: 48px;
+    height: 48px;
+  }
+  .saldo {
+    font-size: 26px;
+  }
+  .texto {
+    font-size: 20px;
+  }
+  .niveles {
+    gap: 3px;
+  }
+  .niveles i {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+  .opciones.anchas .opcion {
+    flex-basis: calc(50vw - 20px);
+  }
+  .ordenar .estimulo,
+  .lugar,
+  .ficha {
+    width: 92px;
+    height: 92px;
+    padding: 6px;
+    border-radius: 20px;
+  }
+  .lugares,
+  .fichas {
+    gap: 8px;
+  }
+  .silaba {
+    font-size: 32px;
+  }
+  .cesta {
+    width: calc(50vw - 20px);
+    height: 260px;
+  }
+  .chiquito {
+    width: 52px;
+    height: 52px;
+  }
+  .serie {
+    gap: 4px;
+    min-height: 92px;
+    padding: 8px;
+  }
+  .serie .imagen,
+  .incognita {
+    flex-basis: 54px;
+    width: 54px;
+  }
+  .suma .grupo {
+    --celda: 60px;
+  }
+  .incognita {
+    font-size: 34px;
+  }
+  .pantalla.casa .catalogo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .catalogo .boton {
+    height: 220px;
+  }
+  .fin nav,
+  .respuestas {
+    gap: 8px;
+  }
+  .alimento {
+    flex: none;
+    width: 92px;
+    min-width: 0;
+    padding: 14px 4px 4px;
+  }
+  .alimento > img {
+    width: 60px;
+  }
+  .despensa {
+    gap: 4px;
+  }
+  .cuantos {
+    top: 0;
+    right: 0;
+    min-width: 32px;
+    border-width: 3px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .globo > img {
+    width: 66px;
+  }
+  .globo .icono {
+    width: 26px;
+    height: 26px;
+  }
+  .globo {
+    min-width: 130px;
+  }
+  .hoja {
+    padding: 16px;
+  }
   .contar {
     --celda: 64px;
     gap: 28px;
@@ -775,6 +1388,14 @@ progress::-webkit-progress-value {
   }
   .contar .opciones {
     flex-direction: column;
+  }
+  .contar .opciones > .opcion:nth-child(n),
+  .contar .opciones:has(> :nth-child(3)) > .opcion:nth-child(n) {
+    flex-direction: row;
+    height: 104px;
+  }
+  .contar .tarjeta .cifra {
+    font-size: 60px;
   }
   .escena:has(.contar) .miau {
     display: none;

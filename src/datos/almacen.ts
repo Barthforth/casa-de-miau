@@ -50,20 +50,29 @@ export async function leerEventos(perfil: PerfilId): Promise<Evento[]> {
   return (await abrir()).getAllFromIndex("eventos", "perfil", perfil);
 }
 
+/**
+ * Cada evento queda después del anterior aunque el reloj de la tableta se
+ * atrase. Sin esto, una compra «anterior» a los puntos saldría gratis.
+ */
 export async function agregarEvento(
   perfil: PerfilId,
   datos: DatosEvento,
   ahora = new Date(),
 ): Promise<Evento> {
+  const tableta = await idTableta();
+  const tx = (await abrir()).transaction("eventos", "readwrite");
+  const previos = await tx.store.index("perfil").getAll(perfil);
+  const ultima = previos.reduce((max, e) => Math.max(max, e.fecha), 0);
   const evento: Evento = {
     id: crypto.randomUUID(),
     perfil,
-    tableta: await idTableta(),
-    fecha: ahora.getTime(),
+    tableta,
+    fecha: Math.max(ahora.getTime(), ultima + 1),
     dia: diaLocal(ahora),
     ...datos,
   };
-  await (await abrir()).add("eventos", evento);
+  await tx.store.add(evento);
+  await tx.done;
   return evento;
 }
 

@@ -26,27 +26,40 @@ export function Contar(
     p.alEscuchar([`num-${ya < 0 ? tocados.length + 1 : ya + 1}`]);
   };
 
+  const { grupos } = p.ejercicio;
+  const dibujar = (desde: number, cuantos: number) => (
+    <div className="grupo">
+      {Array.from({ length: cuantos }, (_, n) => {
+        const i = desde + n;
+        const numero = tocados.indexOf(i) + 1;
+        return (
+          <button
+            type="button"
+            key={i}
+            className={numero ? "contable contado" : "contable"}
+            aria-label={`Contar ${palabra(objeto).texto} ${i + 1}`}
+            disabled={p.resuelto}
+            onClick={() => tocar(i)}
+          >
+            <ImagenPalabra id={objeto} />
+            {numero > 0 && <span className="cuenta-numero">{numero}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
     <div className={p.resuelto ? "contar resuelta" : "contar"}>
-      <div className="grupo">
-        {Array.from({ length: cantidad }, (_, i) => {
-          const numero = tocados.indexOf(i) + 1;
-          return (
-            <button
-              type="button"
-              // biome-ignore lint/suspicious/noArrayIndexKey: son lugares fijos
-              key={i}
-              className={numero ? "contable contado" : "contable"}
-              aria-label={`Contar ${palabra(objeto).texto} ${i + 1}`}
-              disabled={p.resuelto}
-              onClick={() => tocar(i)}
-            >
-              <ImagenPalabra id={objeto} />
-              {numero > 0 && <span className="cuenta-numero">{numero}</span>}
-            </button>
-          );
-        })}
-      </div>
+      {grupos ? (
+        <div className="suma">
+          {dibujar(0, grupos[0])}
+          <span className="signo">+</span>
+          {dibujar(grupos[0], grupos[1])}
+        </div>
+      ) : (
+        dibujar(0, cantidad)
+      )}
       <div className="opciones">
         {p.opciones.map((n) => (
           <Opcion

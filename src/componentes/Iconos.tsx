@@ -93,3 +93,31 @@ export const Moneda = () => (
     </g>
   </svg>
 );
+export const Corazon = () => (
+  <svg className="icono" viewBox="0 0 64 64" aria-hidden="true">
+    <path
+      d="M32 56C6 38 4 24 10 15s18-6 22 4c4-10 16-13 22-4s4 23-22 41Z"
+      fill="#e2564a"
+      stroke="var(--cafe)"
+      strokeWidth="5"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+export const Candado = () => (
+  <Svg>
+    <path d="M20 28V20a12 12 0 0 1 24 0v8" />
+    <path fill="var(--amarillo)" d="M12 28h40v28H12Z" />
+    <path d="M32 40v6" />
+  </Svg>
+);
+export const Cuartos = () => (
+  <Svg>
+    <path d="M8 30 32 10l24 20v26H8ZM32 30v26M8 42h48" />
+  </Svg>
+);
+export const Mas = () => (
+  <Svg>
+    <path strokeWidth="8" d="m14 24 18 18 18-18" />
+  </Svg>
+);
