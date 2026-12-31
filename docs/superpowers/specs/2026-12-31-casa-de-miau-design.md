@@ -17,7 +17,7 @@
 | Tema | Elegido | Descartado y por qué |
 |---|---|---|
 | Progreso | Historial de eventos que solo crece | Guardar totales: al unir dos tabletas se pierden o duplican puntos |
-| Voz | Piper `es_MX-ald-medium`, audios incluidos | Voz del sistema: cambia o falta en cada tableta |
+| Voz | Kokoro-82M `ef_dora` (Apache 2.0), audios incluidos | Voz del sistema: cambia en cada tableta. Piper `es_MX-ald`: el reconocimiento de voz falló en la mayoría de las palabras |
 | Fotos | Openverse con aprobación manual | Pexels: la entrega de claves nuevas está en pausa (consultado el 2026-12-31) |
 
 ## Reglas

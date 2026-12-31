@@ -1,6 +1,6 @@
 {
-  "motor": "Piper",
-  "modelo": "es_MX-ald-medium",
+  "motor": "Kokoro-82M v1.0 (Apache 2.0)",
+  "modelo": "ef_dora, es-419",
   "voces": [
     {
       "id": "bienvenida",
@@ -10,12 +10,12 @@
     {
       "id": "perfil-1",
       "tipo": "frase",
-      "texto": "Estrella."
+      "texto": "¡A jugar, estrella!"
     },
     {
       "id": "perfil-2",
       "tipo": "frase",
-      "texto": "Flor."
+      "texto": "¡A jugar, flor!"
     },
     {
       "id": "mapa",
@@ -25,22 +25,22 @@
     {
       "id": "nombre-rimas",
       "tipo": "frase",
-      "texto": "Rimas."
+      "texto": "Jugar con rimas."
     },
     {
       "id": "nombre-sonidos",
       "tipo": "frase",
-      "texto": "Sonidos."
+      "texto": "Jugar con sonidos."
     },
     {
       "id": "nombre-trazos",
       "tipo": "frase",
-      "texto": "Trazos."
+      "texto": "Dibujar trazos."
     },
     {
       "id": "nombre-casa",
       "tipo": "frase",
-      "texto": "Tu casa."
+      "texto": "Ir a tu casa."
     },
     {
       "id": "rima-gato",
