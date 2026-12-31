@@ -142,7 +142,7 @@ export function Adultos({ alSalir, fallo }: { alSalir: () => void; fallo: boolea
       <section>
         <h2>Créditos</h2>
         <p>Letra: Andika, de SIL Global (licencia OFL 1.1).</p>
-        <p>Voz sintética: Kokoro-82M, voz «ef_dora» (licencia Apache 2.0).</p>
+        <p>Voz sintética: Kokoro-82M, voces «ef_dora» y «af_heart» (licencia Apache 2.0).</p>
         <p>
           Miau, la sala y los stickers se crearon con ChatGPT. Miau e ilustraciones: CC BY-NC-SA
           4.0. Contenido y audios: CC BY 4.0. Código: MIT. Las licencias de terceros están en

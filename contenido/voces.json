@@ -445,64 +445,64 @@
     {
       "id": "fon-a",
       "tipo": "fonema",
-      "ipa": "a",
       "texto": "/a/",
+      "ipa": "a",
       "aprobado": true
     },
     {
       "id": "fon-e",
       "tipo": "fonema",
-      "ipa": "e",
       "texto": "/e/",
-      "aprobado": false
+      "ipa": "e",
+      "aprobado": true
     },
     {
       "id": "fon-i",
       "tipo": "fonema",
-      "ipa": "i",
       "texto": "/i/",
-      "aprobado": false
+      "ipa": "i",
+      "aprobado": true
     },
     {
       "id": "fon-o",
       "tipo": "fonema",
-      "ipa": "o",
       "texto": "/o/",
+      "ipa": "o",
       "aprobado": true
     },
     {
       "id": "fon-u",
       "tipo": "fonema",
-      "ipa": "u",
       "texto": "/u/",
-      "aprobado": false
+      "ipa": "u",
+      "aprobado": true
     },
     {
       "id": "fon-m",
       "tipo": "fonema",
-      "ipa": "m",
       "texto": "/m/",
+      "ipa": "m",
       "aprobado": true
     },
     {
       "id": "fon-p",
       "tipo": "fonema",
-      "ipa": "p",
       "texto": "/p/",
-      "aprobado": false
+      "ipa": "p",
+      "aprobado": true
     },
     {
       "id": "fon-s",
       "tipo": "fonema",
-      "ipa": "s",
       "texto": "/s/",
+      "ipa": "s",
       "aprobado": true
     },
     {
       "id": "fon-l",
       "tipo": "fonema",
-      "ipa": "l",
       "texto": "/l/",
+      "ipa": "l",
       "aprobado": true
     },
     {

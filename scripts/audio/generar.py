@@ -24,8 +24,8 @@ VOZ, IDIOMA, HZ = "ef_dora", "es-419", 24000
 CUADRO = HZ // 100
 
 
-def decir(texto, velocidad, **mas):
-    return kokoro.create(texto, VOZ, velocidad, IDIOMA, trim=False, **mas)[0]
+def decir(texto, velocidad, voz=VOZ, **mas):
+    return kokoro.create(texto, voz, velocidad, IDIOMA, trim=False, **mas)[0]
 
 
 def energia(x):
@@ -154,25 +154,60 @@ def alargada(texto, seg=0.75, con_voz=True):
                               tomar(aire, pos), HZ, MS)
 
 
+def soplo_p(fonemas, susurro=0, vocal=0):
+    """/p/ soplada de una voz real: golpe de labios y aire, hasta donde empieza la vocal.
+
+    La voz en español casi no sopla la /p/ y aislada suena a golpe seco; «af_heart»
+    sí la sopla. Después se puede añadir la vocal susurrada o apenas insinuada (ms).
+    """
+    x = decir(fonemas, 0.6, voz="af_heart", is_phonemes=True).astype(np.float64)
+    m = HZ // 1000
+    paso = MS * m
+    e = np.array([np.sqrt((x[k:k + paso] ** 2).mean()) for k in range(0, len(x) - paso, paso)])
+    f0, t = pyworld.harvest(x, HZ, frame_period=MS)
+    mejor = (0, 0)
+    for k in range(1, len(e)):
+        if e[k] > 0.006 >= e[k - 1] and f0[k] == 0:
+            fin = k
+            while fin < len(e) and f0[fin] == 0 and e[fin] > 0.003:
+                fin += 1
+            if fin - k > mejor[1] - mejor[0]:
+                mejor = (k, fin)
+    a, b = mejor
+    p = x[max(0, a * paso - 2 * m):b * paso].copy()
+    print("  soplo natural:", (b - a) * MS, "ms")
+    if susurro:
+        n = susurro // MS
+        timbre = pyworld.cheaptrick(x, f0, t, HZ)[b + 2:b + 2 + n].copy()
+        cola = pyworld.synthesize(np.zeros(n), np.ascontiguousarray(timbre), np.ones_like(timbre), HZ, MS)
+        fuerza = np.sqrt((p[-20 * m:] ** 2).mean()) / np.sqrt((cola[:20 * m] ** 2).mean())
+        cola = cola * fuerza * np.linspace(1, 0, len(cola)) ** 1.5
+    elif vocal:
+        cola = x[b * paso:b * paso + vocal * m] * np.linspace(1, 0, vocal * m) ** 2 * 0.6
+    else:
+        p[-30 * m:] *= np.linspace(1, 0, 30 * m)
+        return p
+    cruce = 8 * m
+    p[-cruce:] = p[-cruce:] * np.linspace(1, 0, cruce) + cola[:cruce] * np.linspace(0, 1, cruce)
+    return np.concatenate([p, cola[cruce:]])
+
+
 def candidatos(ipa):
     if ipa == "p":
-        # Silencio, explosión y apenas el inicio de la vocal: no se puede sostener.
-        x = decir("ˈapˈa.", 0.7, is_phonemes=True)
-        e = energia(x)
-        medio = range(len(e) // 5, len(e) * 3 // 4)
-        hueco = min(medio, key=lambda i: e[i])
-        golpe = next(i for i in range(hueco, len(e)) if e[i] > 3 * e[hueco] + 0.004)
-        for nombre, ms in (("A", 45), ("B", 70), ("C", 95)):
-            yield nombre, x[max(0, golpe - 1) * CUADRO:][: int(ms / 1000 * HZ)]
+        # Se rechazaron A, B y C (sin explosión) y D, E y F (golpes secos, sin aire).
+        yield "G", soplo_p("ʌpʰ, ʌpʰ.")
+        yield "H", soplo_p("ə pˈʌ.", susurro=130)
+        yield "I", soplo_p("ə pˈʌ.", vocal=55)
         return
     for nombre, texto in zip("ABC", ORIGEN[ipa]):
         yield nombre, sonido(texto, 0.75 if ipa in "aeiou" else 1.2, ipa != "s")
 
 
-def guardar(x, destino, volumen=0.8):
+def guardar(x, destino, volumen=0.8, entrada=0.015):
     n = min(int(0.015 * HZ), len(x) // 3)
     x = x.astype(np.float64).copy()
-    x[:n] *= np.linspace(0, 1, n)
+    m = min(int(entrada * HZ), n)
+    x[:m] *= np.linspace(0, 1, m)
     x[-n:] *= np.linspace(1, 0, n)
     x = x / max(1e-6, np.abs(x).max()) * volumen
     x = np.concatenate([np.zeros(int(0.04 * HZ)), x, np.zeros(int(0.08 * HZ))])
@@ -192,9 +227,11 @@ def guardar(x, destino, volumen=0.8):
 voces = json.loads(Path("contenido/voces.json").read_text(encoding="utf-8"))["voces"]
 if "--fonemas" in sys.argv:
     carpeta = Path(sys.argv[sys.argv.index("--fonemas") + 1])
-    for v in (v for v in voces if v["tipo"] == "fonema"):
+    solo = sys.argv[sys.argv.index("--solo") + 1] if "--solo" in sys.argv else ""
+    for v in (v for v in voces if v["tipo"] == "fonema" and v["id"].startswith(solo)):
         for nombre, x in candidatos(v["ipa"]):
-            guardar(x, carpeta / f"{v['id']}-{nombre}.ogg")
+            # Una entrada gradual borraría la explosión de /p/.
+            guardar(x, carpeta / f"{v['id']}-{nombre}.ogg", entrada=0.001 if v["ipa"] == "p" else 0.015)
             print(v["id"], nombre, f"{len(x) / HZ * 1000:.0f} ms, centro {np.median(centros(x)) if len(x) > 3 * CUADRO else 0:.0f} Hz")
 else:
     # --faltan genera solo los audios que no existen.
