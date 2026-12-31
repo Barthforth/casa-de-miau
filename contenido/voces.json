@@ -1,0 +1,509 @@
+{
+  "motor": "Piper",
+  "modelo": "es_MX-ald-medium",
+  "voces": [
+    {
+      "id": "bienvenida",
+      "tipo": "frase",
+      "texto": "¡Hola! Soy Miau. ¿Quién va a jugar?"
+    },
+    {
+      "id": "perfil-1",
+      "tipo": "frase",
+      "texto": "Estrella."
+    },
+    {
+      "id": "perfil-2",
+      "tipo": "frase",
+      "texto": "Flor."
+    },
+    {
+      "id": "mapa",
+      "tipo": "frase",
+      "texto": "¿A qué quieres jugar?"
+    },
+    {
+      "id": "nombre-rimas",
+      "tipo": "frase",
+      "texto": "Rimas."
+    },
+    {
+      "id": "nombre-sonidos",
+      "tipo": "frase",
+      "texto": "Sonidos."
+    },
+    {
+      "id": "nombre-trazos",
+      "tipo": "frase",
+      "texto": "Trazos."
+    },
+    {
+      "id": "nombre-casa",
+      "tipo": "frase",
+      "texto": "Tu casa."
+    },
+    {
+      "id": "rima-gato",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con gato?"
+    },
+    {
+      "id": "rima-luna",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con luna?"
+    },
+    {
+      "id": "rima-raton",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con ratón?"
+    },
+    {
+      "id": "rima-casa",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con casa?"
+    },
+    {
+      "id": "rima-flor",
+      "tipo": "frase",
+      "texto": "¿Qué palabra rima con flor?"
+    },
+    {
+      "id": "empieza-con",
+      "tipo": "frase",
+      "texto": "¿Cuál empieza con este sonido?"
+    },
+    {
+      "id": "suenan-igual",
+      "tipo": "frase",
+      "texto": "¡Suenan igual al final!"
+    },
+    {
+      "id": "bien-1",
+      "tipo": "frase",
+      "texto": "¡Muy bien!"
+    },
+    {
+      "id": "bien-2",
+      "tipo": "frase",
+      "texto": "¡Lo lograste!"
+    },
+    {
+      "id": "bien-3",
+      "tipo": "frase",
+      "texto": "¡Excelente!"
+    },
+    {
+      "id": "casi",
+      "tipo": "frase",
+      "texto": "Casi. Escucha otra vez."
+    },
+    {
+      "id": "pista",
+      "tipo": "frase",
+      "texto": "Yo te ayudo. Es esta."
+    },
+    {
+      "id": "trazo-vertical",
+      "tipo": "frase",
+      "texto": "Pon tu dedo en el punto y baja hasta la estrella."
+    },
+    {
+      "id": "trazo-horizontal",
+      "tipo": "frase",
+      "texto": "Pon tu dedo en el punto y ve hasta la estrella."
+    },
+    {
+      "id": "trazo-ondas",
+      "tipo": "frase",
+      "texto": "Sigue las olas hasta la estrella."
+    },
+    {
+      "id": "trazo-circulo",
+      "tipo": "frase",
+      "texto": "Sigue las flechas y dibuja un círculo."
+    },
+    {
+      "id": "trazo-letra-o",
+      "tipo": "frase",
+      "texto": "Dibuja esta letra. Suena así."
+    },
+    {
+      "id": "trazo-ayuda",
+      "tipo": "frase",
+      "texto": "Sigue el camino con tu dedo, desde el punto hasta la estrella."
+    },
+    {
+      "id": "fin-1",
+      "tipo": "frase",
+      "texto": "¡Terminaste! Ganaste una estrella."
+    },
+    {
+      "id": "fin-2",
+      "tipo": "frase",
+      "texto": "¡Terminaste! Ganaste dos estrellas."
+    },
+    {
+      "id": "fin-3",
+      "tipo": "frase",
+      "texto": "¡Terminaste! Ganaste tres estrellas."
+    },
+    {
+      "id": "fin-repaso",
+      "tipo": "frase",
+      "texto": "¡Qué buen repaso!"
+    },
+    {
+      "id": "puntos-3",
+      "tipo": "frase",
+      "texto": "Ganaste 3 puntos."
+    },
+    {
+      "id": "puntos-6",
+      "tipo": "frase",
+      "texto": "Ganaste 6 puntos."
+    },
+    {
+      "id": "puntos-9",
+      "tipo": "frase",
+      "texto": "Ganaste 9 puntos."
+    },
+    {
+      "id": "puntos-10",
+      "tipo": "frase",
+      "texto": "Ganaste 10 puntos."
+    },
+    {
+      "id": "puntos-12",
+      "tipo": "frase",
+      "texto": "Ganaste 12 puntos."
+    },
+    {
+      "id": "puntos-13",
+      "tipo": "frase",
+      "texto": "Ganaste 13 puntos."
+    },
+    {
+      "id": "puntos-15",
+      "tipo": "frase",
+      "texto": "Ganaste 15 puntos."
+    },
+    {
+      "id": "puntos-16",
+      "tipo": "frase",
+      "texto": "Ganaste 16 puntos."
+    },
+    {
+      "id": "puntos-18",
+      "tipo": "frase",
+      "texto": "Ganaste 18 puntos."
+    },
+    {
+      "id": "puntos-19",
+      "tipo": "frase",
+      "texto": "Ganaste 19 puntos."
+    },
+    {
+      "id": "puntos-20",
+      "tipo": "frase",
+      "texto": "Ganaste 20 puntos."
+    },
+    {
+      "id": "puntos-21",
+      "tipo": "frase",
+      "texto": "Ganaste 21 puntos."
+    },
+    {
+      "id": "puntos-22",
+      "tipo": "frase",
+      "texto": "Ganaste 22 puntos."
+    },
+    {
+      "id": "puntos-23",
+      "tipo": "frase",
+      "texto": "Ganaste 23 puntos."
+    },
+    {
+      "id": "puntos-24",
+      "tipo": "frase",
+      "texto": "Ganaste 24 puntos."
+    },
+    {
+      "id": "puntos-25",
+      "tipo": "frase",
+      "texto": "Ganaste 25 puntos."
+    },
+    {
+      "id": "puntos-26",
+      "tipo": "frase",
+      "texto": "Ganaste 26 puntos."
+    },
+    {
+      "id": "puntos-27",
+      "tipo": "frase",
+      "texto": "Ganaste 27 puntos."
+    },
+    {
+      "id": "puntos-28",
+      "tipo": "frase",
+      "texto": "Ganaste 28 puntos."
+    },
+    {
+      "id": "puntos-29",
+      "tipo": "frase",
+      "texto": "Ganaste 29 puntos."
+    },
+    {
+      "id": "puntos-30",
+      "tipo": "frase",
+      "texto": "Ganaste 30 puntos."
+    },
+    {
+      "id": "puntos-31",
+      "tipo": "frase",
+      "texto": "Ganaste 31 puntos."
+    },
+    {
+      "id": "puntos-32",
+      "tipo": "frase",
+      "texto": "Ganaste 32 puntos."
+    },
+    {
+      "id": "puntos-33",
+      "tipo": "frase",
+      "texto": "Ganaste 33 puntos."
+    },
+    {
+      "id": "puntos-34",
+      "tipo": "frase",
+      "texto": "Ganaste 34 puntos."
+    },
+    {
+      "id": "puntos-35",
+      "tipo": "frase",
+      "texto": "Ganaste 35 puntos."
+    },
+    {
+      "id": "puntos-36",
+      "tipo": "frase",
+      "texto": "Ganaste 36 puntos."
+    },
+    {
+      "id": "puntos-38",
+      "tipo": "frase",
+      "texto": "Ganaste 38 puntos."
+    },
+    {
+      "id": "puntos-39",
+      "tipo": "frase",
+      "texto": "Ganaste 39 puntos."
+    },
+    {
+      "id": "puntos-40",
+      "tipo": "frase",
+      "texto": "Ganaste 40 puntos."
+    },
+    {
+      "id": "puntos-42",
+      "tipo": "frase",
+      "texto": "Ganaste 42 puntos."
+    },
+    {
+      "id": "puntos-43",
+      "tipo": "frase",
+      "texto": "Ganaste 43 puntos."
+    },
+    {
+      "id": "puntos-46",
+      "tipo": "frase",
+      "texto": "Ganaste 46 puntos."
+    },
+    {
+      "id": "puntos-50",
+      "tipo": "frase",
+      "texto": "Ganaste 50 puntos."
+    },
+    {
+      "id": "casa",
+      "tipo": "frase",
+      "texto": "Esta es tu casa. Toca lo que quieras poner."
+    },
+    {
+      "id": "obj-cojin",
+      "tipo": "frase",
+      "texto": "Cojín de pez. Cuesta cuarenta puntos."
+    },
+    {
+      "id": "obj-lampara",
+      "tipo": "frase",
+      "texto": "Lámpara de luna. Cuesta ochenta puntos."
+    },
+    {
+      "id": "obj-cuadro",
+      "tipo": "frase",
+      "texto": "Cuadro de estambre. Cuesta ciento veinte puntos."
+    },
+    {
+      "id": "comprar",
+      "tipo": "frase",
+      "texto": "Toca la palomita si lo quieres."
+    },
+    {
+      "id": "comprado",
+      "tipo": "frase",
+      "texto": "¡Ya es tuyo! Ahora toca dónde lo quieres poner."
+    },
+    {
+      "id": "mover",
+      "tipo": "frase",
+      "texto": "Toca dónde lo quieres poner."
+    },
+    {
+      "id": "faltan",
+      "tipo": "frase",
+      "texto": "Todavía te faltan puntos. Juega otra ronda."
+    },
+    {
+      "id": "pal-gato",
+      "tipo": "palabra",
+      "texto": "Gato."
+    },
+    {
+      "id": "pal-pato",
+      "tipo": "palabra",
+      "texto": "Pato."
+    },
+    {
+      "id": "pal-sol",
+      "tipo": "palabra",
+      "texto": "Sol."
+    },
+    {
+      "id": "pal-luna",
+      "tipo": "palabra",
+      "texto": "Luna."
+    },
+    {
+      "id": "pal-cuna",
+      "tipo": "palabra",
+      "texto": "Cuna."
+    },
+    {
+      "id": "pal-pez",
+      "tipo": "palabra",
+      "texto": "Pez."
+    },
+    {
+      "id": "pal-raton",
+      "tipo": "palabra",
+      "texto": "Ratón."
+    },
+    {
+      "id": "pal-boton",
+      "tipo": "palabra",
+      "texto": "Botón."
+    },
+    {
+      "id": "pal-mesa",
+      "tipo": "palabra",
+      "texto": "Mesa."
+    },
+    {
+      "id": "pal-casa",
+      "tipo": "palabra",
+      "texto": "Casa."
+    },
+    {
+      "id": "pal-taza",
+      "tipo": "palabra",
+      "texto": "Taza."
+    },
+    {
+      "id": "pal-flor",
+      "tipo": "palabra",
+      "texto": "Flor."
+    },
+    {
+      "id": "pal-tambor",
+      "tipo": "palabra",
+      "texto": "Tambor."
+    },
+    {
+      "id": "pal-abeja",
+      "tipo": "palabra",
+      "texto": "Abeja."
+    },
+    {
+      "id": "pal-oso",
+      "tipo": "palabra",
+      "texto": "Oso."
+    },
+    {
+      "id": "pal-mano",
+      "tipo": "palabra",
+      "texto": "Mano."
+    },
+    {
+      "id": "fon-a",
+      "tipo": "fonema",
+      "ipa": "a",
+      "texto": "/a/",
+      "aprobado": false
+    },
+    {
+      "id": "fon-e",
+      "tipo": "fonema",
+      "ipa": "e",
+      "texto": "/e/",
+      "aprobado": false
+    },
+    {
+      "id": "fon-i",
+      "tipo": "fonema",
+      "ipa": "i",
+      "texto": "/i/",
+      "aprobado": false
+    },
+    {
+      "id": "fon-o",
+      "tipo": "fonema",
+      "ipa": "o",
+      "texto": "/o/",
+      "aprobado": false
+    },
+    {
+      "id": "fon-u",
+      "tipo": "fonema",
+      "ipa": "u",
+      "texto": "/u/",
+      "aprobado": false
+    },
+    {
+      "id": "fon-m",
+      "tipo": "fonema",
+      "ipa": "m",
+      "texto": "/m/",
+      "aprobado": false
+    },
+    {
+      "id": "fon-p",
+      "tipo": "fonema",
+      "ipa": "p",
+      "texto": "/p/",
+      "aprobado": false
+    },
+    {
+      "id": "fon-s",
+      "tipo": "fonema",
+      "ipa": "s",
+      "texto": "/s/",
+      "aprobado": false
+    },
+    {
+      "id": "fon-l",
+      "tipo": "fonema",
+      "ipa": "l",
+      "texto": "/l/",
+      "aprobado": false
+    }
+  ]
+}

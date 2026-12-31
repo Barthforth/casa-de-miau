@@ -1,0 +1,281 @@
+{
+  "mundo": "lenguajes",
+  "revisarSEP": true,
+  "rondas": [
+    {
+      "id": "rimas",
+      "nombre": "nombre-rimas",
+      "ejercicios": [
+        {
+          "id": "rima-1",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": [
+            "rima-gato"
+          ],
+          "opciones": [
+            "pato",
+            "sol"
+          ],
+          "correcta": "pato",
+          "explicacion": [
+            "pal-gato",
+            "pal-pato",
+            "suenan-igual"
+          ],
+          "estimulo": "gato"
+        },
+        {
+          "id": "rima-2",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": [
+            "rima-luna"
+          ],
+          "opciones": [
+            "cuna",
+            "pez"
+          ],
+          "correcta": "cuna",
+          "explicacion": [
+            "pal-luna",
+            "pal-cuna",
+            "suenan-igual"
+          ],
+          "estimulo": "luna"
+        },
+        {
+          "id": "rima-3",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": [
+            "rima-raton"
+          ],
+          "opciones": [
+            "boton",
+            "mesa"
+          ],
+          "correcta": "boton",
+          "explicacion": [
+            "pal-raton",
+            "pal-boton",
+            "suenan-igual"
+          ],
+          "estimulo": "raton"
+        },
+        {
+          "id": "rima-4",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": [
+            "rima-casa"
+          ],
+          "opciones": [
+            "taza",
+            "flor"
+          ],
+          "correcta": "taza",
+          "explicacion": [
+            "pal-casa",
+            "pal-taza",
+            "suenan-igual"
+          ],
+          "estimulo": "casa"
+        },
+        {
+          "id": "rima-5",
+          "tipo": "elegir",
+          "habilidad": "rimas",
+          "instruccion": [
+            "rima-flor"
+          ],
+          "opciones": [
+            "tambor",
+            "luna"
+          ],
+          "correcta": "tambor",
+          "explicacion": [
+            "pal-flor",
+            "pal-tambor",
+            "suenan-igual"
+          ],
+          "estimulo": "flor"
+        }
+      ]
+    },
+    {
+      "id": "sonidos",
+      "nombre": "nombre-sonidos",
+      "ejercicios": [
+        {
+          "id": "sonido-1",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": [
+            "empieza-con",
+            "fon-a"
+          ],
+          "opciones": [
+            "abeja",
+            "luna"
+          ],
+          "correcta": "abeja",
+          "explicacion": [
+            "fon-a",
+            "pal-abeja"
+          ]
+        },
+        {
+          "id": "sonido-2",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": [
+            "empieza-con",
+            "fon-o"
+          ],
+          "opciones": [
+            "oso",
+            "taza"
+          ],
+          "correcta": "oso",
+          "explicacion": [
+            "fon-o",
+            "pal-oso"
+          ]
+        },
+        {
+          "id": "sonido-3",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": [
+            "empieza-con",
+            "fon-m"
+          ],
+          "opciones": [
+            "mesa",
+            "sol"
+          ],
+          "correcta": "mesa",
+          "explicacion": [
+            "fon-m",
+            "pal-mesa"
+          ]
+        },
+        {
+          "id": "sonido-4",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": [
+            "empieza-con",
+            "fon-s"
+          ],
+          "opciones": [
+            "sol",
+            "mano"
+          ],
+          "correcta": "sol",
+          "explicacion": [
+            "fon-s",
+            "pal-sol"
+          ]
+        },
+        {
+          "id": "sonido-5",
+          "tipo": "elegir",
+          "habilidad": "sonido-inicial",
+          "instruccion": [
+            "empieza-con",
+            "fon-l"
+          ],
+          "opciones": [
+            "luna",
+            "pato"
+          ],
+          "correcta": "luna",
+          "explicacion": [
+            "fon-l",
+            "pal-luna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trazos",
+      "nombre": "nombre-trazos",
+      "ejercicios": [
+        {
+          "id": "trazo-vertical",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": [
+            "trazo-vertical"
+          ],
+          "trazos": [
+            "M200 60 L200 340"
+          ],
+          "explicacion": [
+            "trazo-ayuda"
+          ]
+        },
+        {
+          "id": "trazo-horizontal",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": [
+            "trazo-horizontal"
+          ],
+          "trazos": [
+            "M60 200 L340 200"
+          ],
+          "explicacion": [
+            "trazo-ayuda"
+          ]
+        },
+        {
+          "id": "trazo-ondas",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": [
+            "trazo-ondas"
+          ],
+          "trazos": [
+            "M50 200 C83 100 117 100 150 200 S217 300 250 200 S317 100 350 200"
+          ],
+          "explicacion": [
+            "trazo-ayuda"
+          ]
+        },
+        {
+          "id": "trazo-circulo",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": [
+            "trazo-circulo"
+          ],
+          "trazos": [
+            "M200 60 A140 140 0 1 0 200 340 A140 140 0 1 0 200 60"
+          ],
+          "explicacion": [
+            "trazo-ayuda"
+          ]
+        },
+        {
+          "id": "trazo-letra-o",
+          "tipo": "trazar",
+          "habilidad": "trazo",
+          "instruccion": [
+            "trazo-letra-o",
+            "fon-o"
+          ],
+          "trazos": [
+            "M200 90 A95 110 0 1 0 200 310 A95 110 0 1 0 200 90"
+          ],
+          "explicacion": [
+            "trazo-ayuda"
+          ],
+          "letra": "o"
+        }
+      ]
+    }
+  ]
+}

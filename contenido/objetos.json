@@ -1,0 +1,62 @@
+{
+  "objetos": [
+    {
+      "id": "cojin-pez",
+      "nombre": "obj-cojin",
+      "precio": 40,
+      "imagen": "muebles/cojin-pez.svg",
+      "ancho": 0.15,
+      "proporcion": 0.75,
+      "zona": {
+        "x": [
+          0.2,
+          0.8
+        ],
+        "y": [
+          0.8,
+          0.93
+        ]
+      }
+    },
+    {
+      "id": "lampara-luna",
+      "nombre": "obj-lampara",
+      "precio": 80,
+      "imagen": "muebles/lampara-luna.svg",
+      "ancho": 0.075,
+      "proporcion": 1.25,
+      "zona": {
+        "x": [
+          0.675,
+          0.86
+        ],
+        "y": [
+          0.147,
+          0.147
+        ]
+      },
+      "repisas": [
+        0.147,
+        0.322
+      ]
+    },
+    {
+      "id": "cuadro-estambre",
+      "nombre": "obj-cuadro",
+      "precio": 120,
+      "imagen": "muebles/cuadro-estambre.svg",
+      "ancho": 0.13,
+      "proporcion": 1,
+      "zona": {
+        "x": [
+          0.7,
+          0.85
+        ],
+        "y": [
+          0.59,
+          0.61
+        ]
+      }
+    }
+  ]
+}

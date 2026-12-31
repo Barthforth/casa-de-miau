@@ -1,0 +1,100 @@
+{
+  "palabras": [
+    {
+      "id": "gato",
+      "texto": "gato",
+      "busqueda": "cat face portrait",
+      "ilustracion": "ilustraciones/gato.svg"
+    },
+    {
+      "id": "pato",
+      "texto": "pato",
+      "busqueda": "duck",
+      "ilustracion": "ilustraciones/pato.svg"
+    },
+    {
+      "id": "sol",
+      "texto": "sol",
+      "busqueda": "sun sky",
+      "ilustracion": "ilustraciones/sol.svg"
+    },
+    {
+      "id": "luna",
+      "texto": "luna",
+      "busqueda": "full moon",
+      "ilustracion": "img/stickers/luna.webp"
+    },
+    {
+      "id": "cuna",
+      "texto": "cuna",
+      "busqueda": "baby crib",
+      "ilustracion": "ilustraciones/cuna.svg"
+    },
+    {
+      "id": "pez",
+      "texto": "pez",
+      "busqueda": "goldfish",
+      "ilustracion": "img/stickers/pez.webp"
+    },
+    {
+      "id": "raton",
+      "texto": "ratón",
+      "busqueda": "house mouse animal",
+      "ilustracion": "ilustraciones/raton.svg"
+    },
+    {
+      "id": "boton",
+      "texto": "botón",
+      "busqueda": "sewing button",
+      "ilustracion": "ilustraciones/boton.svg"
+    },
+    {
+      "id": "mesa",
+      "texto": "mesa",
+      "busqueda": "wooden table",
+      "ilustracion": "ilustraciones/mesa.svg"
+    },
+    {
+      "id": "casa",
+      "texto": "casa",
+      "busqueda": "house facade",
+      "ilustracion": "ilustraciones/casa.svg"
+    },
+    {
+      "id": "taza",
+      "texto": "taza",
+      "busqueda": "coffee mug",
+      "ilustracion": "ilustraciones/taza.svg"
+    },
+    {
+      "id": "flor",
+      "texto": "flor",
+      "busqueda": "daisy flower",
+      "ilustracion": "img/stickers/flor.webp"
+    },
+    {
+      "id": "tambor",
+      "texto": "tambor",
+      "busqueda": "drum instrument",
+      "ilustracion": "ilustraciones/tambor.svg"
+    },
+    {
+      "id": "abeja",
+      "texto": "abeja",
+      "busqueda": "honey bee",
+      "ilustracion": "ilustraciones/abeja.svg"
+    },
+    {
+      "id": "oso",
+      "texto": "oso",
+      "busqueda": "brown bear",
+      "ilustracion": "ilustraciones/oso.svg"
+    },
+    {
+      "id": "mano",
+      "texto": "mano",
+      "busqueda": "open hand palm",
+      "ilustracion": "ilustraciones/mano.svg"
+    }
+  ]
+}

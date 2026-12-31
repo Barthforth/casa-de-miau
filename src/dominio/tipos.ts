@@ -18,7 +18,7 @@ export type DatosEvento =
       habilidad: string;
       intentos: number;
       conPista: boolean;
-      puntos: number;
+      puntos: 0 | 3 | 6 | 10;
     }
   | { tipo: "ronda"; ronda: string; estrellas: 1 | 2 | 3 }
   | { tipo: "compra"; objeto: string; precio: number }

@@ -14,7 +14,7 @@ const evento = (datos: DatosEvento, fecha = ++n, id = `e${++n}`): Evento => ({
   dia: "2030-01-01",
   ...datos,
 });
-const gana = (puntos: number, fecha?: number, id?: string) =>
+const gana = (puntos: 0 | 3 | 6 | 10, fecha?: number, id?: string) =>
   evento(
     { tipo: "ejercicio", ejercicio: "x", habilidad: "h", intentos: 1, conPista: false, puntos },
     fecha,
@@ -22,6 +22,8 @@ const gana = (puntos: number, fecha?: number, id?: string) =>
   );
 const compra = (objeto: string, precio: number, fecha?: number, id?: string) =>
   evento({ tipo: "compra", objeto, precio }, fecha, id);
+
+const cinco = [1, 2, 3, 4, 5].map((i) => gana(10, i, `g${i}`));
 
 describe("puntuación", () => {
   it("da 10, 6 y 3", () => {
@@ -46,12 +48,12 @@ describe("puntuación", () => {
 
 describe("saldo", () => {
   it("separa el saldo del total ganado", () => {
-    const e = calcularEstado([gana(50, 1), compra("cojin", 40, 2)]);
+    const e = calcularEstado([...cinco, compra("cojin", 40, 9)]);
     expect(e).toMatchObject({ total: 50, saldo: 10, objetos: ["cojin"] });
   });
   it("cobra una vez un objeto repetido", () => {
-    const e = calcularEstado([gana(100, 1), compra("cojin", 40, 2), compra("cojin", 40, 3)]);
-    expect(e).toMatchObject({ saldo: 60, objetos: ["cojin"] });
+    const e = calcularEstado([...cinco, compra("cojin", 40, 9), compra("cojin", 40, 10)]);
+    expect(e).toMatchObject({ saldo: 10, objetos: ["cojin"] });
   });
   it("conserva la última posición y las mejores estrellas", () => {
     const e = calcularEstado([
@@ -66,12 +68,11 @@ describe("saldo", () => {
 });
 
 describe("combinación de tabletas", () => {
-  const comun = gana(100, 1, "comun");
-  const a = [comun, compra("cojin", 80, 2, "a1"), gana(10, 5, "a2")];
-  const b = [comun, compra("lampara", 80, 3, "b1"), gana(6, 4, "b2")];
+  const a = [...cinco, compra("cojin", 40, 10, "a1"), gana(10, 13, "a2")];
+  const b = [...cinco, compra("lampara", 40, 11, "b1"), gana(6, 12, "b2")];
   it("no duplica puntos ni crea deuda", () => {
     const e = calcularEstado(combinar(a, b));
-    expect(e.total).toBe(116);
+    expect(e.total).toBe(66);
     expect(e.objetos).toEqual(["cojin", "lampara"]);
     expect(e.saldo).toBe(16);
   });
